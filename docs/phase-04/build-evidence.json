@@ -1,0 +1,31 @@
+{
+  "source_commit": null,
+  "source_commit_note": "The original checkout has no commit. No commit or push was requested for Phase 04.",
+  "source_digest": "2e86eadaaada58080d0ed22ee1cb8f4f286ab014bb4e320ada4d0abeea284a67",
+  "source_digest_definition": "Sorted repository-relative Swift paths plus each file SHA256 under Sources, Packages/MorrowCore/Sources, Packages/MorrowCore/Tests, and UITests.",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "ui_runtime": "arm64 macOS 27.2.1",
+  "minimum_macos": "14.0",
+  "signature": "ad-hoc, strict verification passed; not Developer ID/notarized",
+  "phase04_ui_results": [
+    "build/Phase04-Final-UI.xcresult",
+    "build/Phase04-Final-Search.xcresult",
+    "build/Phase04-Final-Fallback.xcresult"
+  ],
+  "native_probe": "docs/phase-04/native-probe.json",
+  "browser_observations": "docs/phase-04/browser-opening.json",
+  "artifacts": {
+    "Debug launcher": {
+      "path": "build/Phase04DerivedData/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow",
+      "sha256": "e3c83f8b4a7fd09af5691d8960612559cac1483b5ce8e75329b93aa227ee6ddd"
+    },
+    "Debug implementation": {
+      "path": "build/Phase04DerivedData/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow.debug.dylib",
+      "sha256": "0eb7b5ec7e7ab53433e61ea66409b709ddc94d6d709822bc2f106546bad1277b"
+    },
+    "Release": {
+      "path": "build/Phase04DerivedData/Build/Products/Release/Morrow.app/Contents/MacOS/Morrow",
+      "sha256": "fde2748b8f1f07675f19d4c24bc3e1b76511cb093d5e6d7aff50dafd712eb013"
+    }
+  }
+}

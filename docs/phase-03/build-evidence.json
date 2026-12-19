@@ -1,0 +1,24 @@
+{
+  "source_commit": null,
+  "source_commit_note": "The checkout still has its original untracked implementation; no commit or push was requested for this phase.",
+  "source_digest": "e2aec4ab4295d436ed3aee7b7b17eb785b3599b0138b37b34841ad32756370f0",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "ui_runtime": "arm64 macOS 27.2.1",
+  "native_provider_checks": "docs/phase-03/native-provider-probe.json",
+  "native_keychain_gate": "Blocked by errSecMissingEntitlement (-34018); user deferred Apple account/signing setup.",
+  "google_project": "morrow-clove-dev-6f81",
+  "calendar_api_enabled": true,
+  "google_grant_completed": false,
+  "client_configuration_in_git": false,
+  "client_configuration_mode": "0600",
+  "binaries": {
+    "Debug": {
+      "path": "build/Phase03DerivedData/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow",
+      "sha256": "bf58d68d87a071555364396fdd65a4788c45d7f9a5761caf812d28cafa771bd3"
+    },
+    "Release": {
+      "path": "build/Phase03DerivedData/Build/Products/Release/Morrow.app/Contents/MacOS/Morrow",
+      "sha256": "327c81f2c2fb6de3cf1da0b9c304ff75a9acee1e912c79c8360efa376329ec7b"
+    }
+  }
+}

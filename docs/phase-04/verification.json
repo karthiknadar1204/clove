@@ -1,0 +1,237 @@
+{
+  "phase": "04",
+  "checked_at": "2026-11-24T04:13:47.847390+00:00",
+  "source_digest": "2e86eadaaada58080d0ed22ee1cb8f4f286ab014bb4e320ada4d0abeea284a67",
+  "implementation_checks_passed": true,
+  "phase_acceptance_complete": false,
+  "checks": [
+    {
+      "name": "phase-boundary",
+      "status": "passed",
+      "evidence": "Phase 05 through 12 remain not started"
+    },
+    {
+      "name": "approved-inputs-unchanged",
+      "status": "passed",
+      "evidence": "34 files unchanged"
+    },
+    {
+      "name": "google-meet-first-scope",
+      "status": "passed",
+      "evidence": "docs/phase-04/scope-and-architecture.md"
+    },
+    {
+      "name": "six-phase04-routes",
+      "status": "passed",
+      "evidence": [
+        ".opening",
+        ".linkChoices",
+        ".routing",
+        ".linkRules",
+        ".shortcuts",
+        ".shortcutConflict"
+      ]
+    },
+    {
+      "name": "installed-skills",
+      "status": "passed",
+      "evidence": "build/phase04-verification-20261124-094318/installed-skills.log"
+    },
+    {
+      "name": "domain-tests",
+      "status": "passed",
+      "evidence": "build/phase04-verification-20261124-094318/domain-tests.log"
+    },
+    {
+      "name": "phase04-behavior-coverage",
+      "status": "passed",
+      "evidence": {
+        "tests": 74,
+        "suites": 11
+      }
+    },
+    {
+      "name": "native-debug",
+      "status": "passed",
+      "evidence": "build/phase04-verification-20261124-094318/native-debug.log"
+    },
+    {
+      "name": "native-release",
+      "status": "passed",
+      "evidence": "build/phase04-verification-20261124-094318/native-release.log"
+    },
+    {
+      "name": "universal-release",
+      "status": "passed",
+      "evidence": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    {
+      "name": "menu-bar-and-baseline",
+      "status": "passed",
+      "evidence": "LSUIElement, macOS 14, Calendar usage description"
+    },
+    {
+      "name": "release-excludes-test-adapters",
+      "status": "passed",
+      "evidence": []
+    },
+    {
+      "name": "release-signature",
+      "status": "passed",
+      "evidence": "build/phase04-verification-20261124-094318/release-signature.log"
+    },
+    {
+      "name": "five-phase04-ui-scenarios",
+      "status": "passed",
+      "evidence": {
+        "testMultipleLinksChooseAndRememberAcrossRestart": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-UI.xcresult"
+        },
+        "testOpeningFailureOffersExplicitFallbackAndCopy": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-Fallback.xcresult"
+        },
+        "testOrdinaryLinkUsesOpenAndInvalidRuleDoesNotSave": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-Search.xcresult"
+        },
+        "testShortcutConflictRetainsWorkingGlobalShortcut": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-Fallback.xcresult"
+        },
+        "testBrowserPreferencePersistsAndRecordingCancelsWithoutLosingDraft": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-UI.xcresult"
+        }
+      }
+    },
+    {
+      "name": "four-prior-phase-ui-regressions",
+      "status": "passed",
+      "evidence": {
+        "Phase02UITests/testSavedLinksCreateRestartEditDeleteWithCalendarDenied()": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-UI.xcresult"
+        },
+        "Phase02UITests/testSearchDetailsHideRestoreAndMonthNavigation()": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-Search.xcresult"
+        },
+        "Phase03UITests/testCancelAuthorizationKeepsEmptyAccountsAndStaysInPopover()": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-UI.xcresult"
+        },
+        "Phase03UITests/testWrongAccountReconnectPreservesOriginalConnection()": {
+          "result": "Passed",
+          "bundle": "build/Phase04-Final-UI.xcresult"
+        }
+      }
+    },
+    {
+      "name": "native-shortcuts-url-safety-and-wake",
+      "status": "passed",
+      "evidence": {
+        "all_passed": true,
+        "checks": {
+          "bindings_restored_after_registry_restart": true,
+          "missing_profile_requires_fallback": true,
+          "native_conflict_rejected": true,
+          "native_hotkey_registration": true,
+          "native_launcher_blocks_http": true,
+          "previous_binding_retained": true,
+          "registered_carbon_handler_dispatch": true,
+          "restored_carbon_handler_dispatch": true,
+          "wake_draft_persisted": true,
+          "wake_notification_preserves_draft": true,
+          "wake_notification_refreshes_calendar": true
+        },
+        "installed_browser_destinations": 3,
+        "physical_sleep_tested": false,
+        "private_contents_recorded": false,
+        "probe": "phase04-native"
+      }
+    },
+    {
+      "name": "observed-native-browser-opening",
+      "status": "passed",
+      "evidence": {
+        "checked_at": "2026-11-24T04:13:18.482682+00:00",
+        "real_launcher": true,
+        "checks": {
+          "safari_current_session": true,
+          "chrome_application": true,
+          "chrome_profile": true,
+          "system_default": true
+        },
+        "observations": [
+          {
+            "route": "Safari current session",
+            "entry": "Morrow Search row Join Google Meet, with --real-browser and controlled Calendar data",
+            "sample_url": "https://meet.google.com/test-a-one",
+            "observed": "Safari displayed Google Meet Invalid video call name. Morrow displayed Opened."
+          },
+          {
+            "route": "Google Chrome application",
+            "entry": "Native BrowserLauncher API probe in the Debug app",
+            "sample_url": "https://meet.google.com/abc-mnop-xyz",
+            "observed": "Chrome tab 10506144 displayed Check your meeting code."
+          },
+          {
+            "route": "Available Chrome profile",
+            "entry": "Native BrowserLauncher API probe, explicit local profile metadata discovery",
+            "sample_url": "https://meet.google.com/abc-mnop-xyz",
+            "observed": "Chrome tab 10506148 displayed Check your meeting code."
+          },
+          {
+            "route": "System default browser",
+            "entry": "Native BrowserLauncher API probe in the Debug app",
+            "sample_url": "https://meet.google.com/abc-mnop-xyz",
+            "observed": "Chrome tab 10506152 displayed Check your meeting code."
+          }
+        ],
+        "api_reports": {
+          "chrome": {
+            "joined": false,
+            "os_request_accepted": true,
+            "probe": "phase04-browser",
+            "selection": "chrome",
+            "url": "https://meet.google.com/abc-mnop-xyz"
+          },
+          "profile": {
+            "joined": false,
+            "os_request_accepted": true,
+            "probe": "phase04-browser",
+            "selection": "profile",
+            "url": "https://meet.google.com/abc-mnop-xyz"
+          },
+          "system": {
+            "joined": false,
+            "os_request_accepted": true,
+            "probe": "phase04-browser",
+            "selection": "system",
+            "url": "https://meet.google.com/abc-mnop-xyz"
+          }
+        },
+        "joined_a_call": false,
+        "created_calendar_event": false,
+        "google_identity_verified": false,
+        "camera_or_microphone_permissions_granted": false,
+        "limitation": "OS URL delivery only. Sample codes do not establish a live meeting or account admission."
+      }
+    },
+    {
+      "name": "prior-google-authorization",
+      "status": "pending",
+      "evidence": "Phase 03 Keychain -34018 with ad-hoc signing. User deferred Apple account/signing. Real grant and restart reuse remain pending."
+    },
+    {
+      "name": "manual-runtime-qualification",
+      "status": "pending",
+      "evidence": "Physical sleep/wake, physical cross-app keys, VoiceOver, other displays/Spaces, Intel, and older macOS remain manual. Synthetic wake and Carbon handler dispatch are reported separately."
+    }
+  ]
+}

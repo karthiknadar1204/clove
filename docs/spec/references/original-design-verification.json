@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-18",
+  "screens": 64,
+  "navigationTargets": 393,
+  "staticChecks": "pass",
+  "browserScreensAt320": 64,
+  "horizontalOverflowFailures": 0,
+  "compactEditorDesktop": {
+    "width": 720,
+    "height": 713
+  },
+  "liveProviderTests": false,
+  "noPersonalCalendarAccess": true,
+  "screenshots": [
+    "agenda-preview.jpg",
+    "schedule-preview.jpg",
+    "narrow-preview.jpg"
+  ]
+}

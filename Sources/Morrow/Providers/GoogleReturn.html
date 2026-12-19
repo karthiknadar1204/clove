@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="{{status}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>{{heading}} · Morrow</title>
+<style>
+  :root {
+    --canvas: #f8f8fc;
+    --wash: #eae5ff;
+    --card: #fff;
+    --ink: #292936;
+    --muted: #656275;
+    --accent: #6b57cf;
+    --rule: #e9e8f1;
+    --key: #f8f8fb;
+    --sky: #cdc7ff;
+    --horizon: #fff1e0;
+    --ridge: #c2b7f3;
+    --slope: #a696e6;
+    --meadow: #8978d5;
+    --pine: #6452b3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #1b1c24;
+      --wash: #302b49;
+      --card: #292a35;
+      --ink: #f4f2fc;
+      --muted: #c0bdcf;
+      --accent: #bcaaff;
+      --rule: #41414f;
+      --key: #343541;
+      --sky: #43397e;
+      --horizon: #d4a2cc;
+      --ridge: #7868b7;
+      --slope: #6153a1;
+      --meadow: #483c84;
+      --pine: #322b60;
+    }
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    background: radial-gradient(ellipse at 50% 42%, var(--wash), transparent 65%), var(--canvas);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: min(100%, 496px) }
+  .brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 26px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.055em;
+  }
+  .brand svg { width: 34px; height: 34px; color: var(--accent) }
+  article {
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 26px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px rgb(100 85 150 / 9%), 0 4px 10px rgb(52 42 93 / 4%), 0 22px 65px -26px rgb(52 42 93 / 24%);
+  }
+  .landscape { display: block; width: 100%; height: clamp(136px, 35vw, 174px) }
+  .approved .retry, .incomplete .check { display: none }
+  .copy { padding: 31px clamp(18px, 6vw, 44px) 29px }
+  h1 {
+    font-size: clamp(1.4rem, 5.8vw, 1.83rem);
+    font-weight: 700;
+    letter-spacing: -.042em;
+    line-height: 1.18;
+    margin: 0;
+    text-wrap: balance;
+  }
+  p { max-width: 35ch; text-wrap: balance; margin: 12px auto 0; color: var(--muted) }
+  footer {
+    margin: 0 7%;
+    padding: 19px 0 21px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .keys { display: flex; gap: 4px }
+  kbd {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    min-width: 25px;
+    font: 500 13px/1 system-ui, sans-serif;
+    background: var(--key);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 0 var(--rule);
+    border-radius: 6px;
+  }
+  @media (max-height: 510px) {
+    body { padding-block: 16px }
+    .brand { margin-bottom: 14px }
+    .landscape { height: 128px }
+    .copy { padding-block: 20px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 36 36" stroke="currentColor" stroke-width="2.8" fill="none">
+      <circle cx="18" cy="18" r="4.1"/>
+      <circle cx="6" cy="18" r="4.1"/><circle cx="30" cy="18" r="4.1"/>
+      <circle cx="12" cy="7.6" r="4.1"/><circle cx="24" cy="7.6" r="4.1"/>
+      <circle cx="12" cy="28.4" r="4.1"/><circle cx="24" cy="28.4" r="4.1"/>
+    </svg>
+    morrow
+  </div>
+  <article>
+    <svg class="landscape" aria-hidden="true" viewBox="0 0 496 174" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset=".84" stop-color="var(--horizon)"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="#fff" stop-opacity=".83"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <path id="fir" d="M0 0l-5 14 2-1-5 12 4-2-7 14h10v6h2v-6h10L4 23l4 2-5-12 2 1Z"/>
+        <path id="star" d="M0-6Q.7-.7 5 0 .7.7 0 6-.7.7-5 0-.7-.7 0-6"/>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h496v174H0z"/>
+      <circle fill="url(#glow)" cx="248" cy="87" r="145"/>
+      <g fill="#fff">
+        <use href="#star" x="120" y="51"/><use href="#star" x="351" y="31"/>
+        <use href="#star" transform="translate(383 84) scale(.7)"/>
+        <use href="#star" transform="translate(166 79) scale(.68)"/>
+        <circle cx="74" cy="28" r="1.6"/><circle cx="152" cy="22" r="1.2"/>
+        <circle cx="320" cy="64" r="1.5"/><circle cx="416" cy="41" r="1.6"/>
+        <circle cx="108" cy="86" r="1"/><circle cx="374" cy="52" r="1"/>
+      </g>
+      <g fill="none" stroke="white" stroke-width="1.3">
+        <circle cx="248" cy="81" r="68" opacity=".36"/>
+        <circle cx="248" cy="81" r="53" opacity=".62"/>
+      </g>
+      <circle cx="248" cy="81" r="41" fill="white" opacity=".5"/>
+      <circle cx="248" cy="81" r="35" fill="white"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        <path class="check" stroke="#6b57cf" d="m233 81 10 10 20-21"/>
+        <path class="retry" stroke="#a85b22" d="M248 65v19m0 11v.5"/>
+      </g>
+      <path fill="var(--ridge)" d="M0 94Q28 79 75 100T145 112Q178 103 210 123T292 126Q326 114 349 99T398 94Q432 104 496 67V174H0Z"/>
+      <path fill="var(--slope)" d="M0 86C75 100 68 123 155 130S260 168 338 128 425 121 496 88V174H0Z"/>
+      <path fill="var(--meadow)" d="M0 130Q39 103 111 135C194 172 235 145 294 146S382 104 496 136V174H0Z"/>
+      <g fill="var(--pine)">
+        <use href="#fir" transform="translate(29 96) scale(1.25)"/><use href="#fir" x="51" y="116"/>
+        <use href="#fir" transform="translate(68 129) scale(.74)"/><use href="#fir" transform="translate(89 138) scale(.53)"/>
+        <use href="#fir" transform="translate(402 137) scale(.5)"/><use href="#fir" transform="translate(417 124) scale(.8)"/>
+        <use href="#fir" transform="translate(436 109) scale(.99)"/><use href="#fir" transform="translate(464 85) scale(1.32)"/>
+        <path d="M0 128C50 130 83 157 148 158Q228 160 261 175H0ZM496 119Q454 127 410 151T262 175H496Z"/>
+      </g>
+    </svg>
+    <div class="copy">
+      <h1>{{heading}}</h1>
+      <p>{{message}}</p>
+    </div>
+    <footer>
+      You can close this tab
+      <span class="keys" role="img" aria-label="Command W"><kbd>⌘</kbd><kbd>W</kbd></span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

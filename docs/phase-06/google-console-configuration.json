@@ -1,0 +1,27 @@
+{
+  "observed_on": "2026-11-24",
+  "project_id": "morrow-clove-dev-6f81",
+  "audience": "External",
+  "publishing_status": "Testing",
+  "test_user_count": 2,
+  "observed_save_confirmation": "Data access changes saved!",
+  "non_sensitive_scopes": [
+    "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "openid"
+  ],
+  "sensitive_scopes": [
+    "https://www.googleapis.com/auth/calendar.events.owned",
+    "https://www.googleapis.com/auth/calendar.events.readonly",
+    "https://www.googleapis.com/auth/meetings.space.created"
+  ],
+  "restricted_scopes": [],
+  "native_google_grant_created": true,
+  "public_verification_submitted": false,
+  "evidence_screenshot": "build/phase06/google-scopes-saved.jpg",
+  "evidence_sha256": "9e7648e37acd79d56918c38cdece4b63a30fc38d75033789a0d587d0b474f368",
+  "native_google_grant_scope": "Primary: Calendar reads, Meet creation, owned-event writes, openid and email. Secondary: Calendar reads, openid and email.",
+  "additional_native_creation_scopes_granted": true,
+  "test_users_evidence_screenshot": "build/phase06/google-two-testers.jpg",
+  "test_users_evidence_sha256": "ffed6a9ff321a5f3640b115ff1b3f9ff79714d107ffd26bd3c5f079f17ea4f92"
+}

@@ -1,0 +1,417 @@
+{
+  "source_repository": "twostraws/Swift-Agent-Skills",
+  "source_revision": "a6d22db7216206f75e8e391e78b26a7500ae7aa2",
+  "entries": [
+    {
+      "title": "SwiftUI Pro",
+      "url": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "repo": "twostraws/SwiftUI-Agent-Skill",
+      "installed_skills": [
+        "swiftui-pro"
+      ],
+      "status": "installed",
+      "resolved_repository": "twostraws/SwiftUI-Agent-Skill",
+      "revision": "f2920b63995263f57b3e198674e89a602efba6d2"
+    },
+    {
+      "title": "SwiftUI UI Patterns",
+      "url": "https://github.com/Dimillian/Skills",
+      "repo": "Dimillian/Skills",
+      "installed_skills": [
+        "swiftui-ui-patterns"
+      ],
+      "status": "installed",
+      "resolved_repository": "Dimillian/Skills",
+      "revision": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84"
+    },
+    {
+      "title": "SwiftUI Design Principles",
+      "url": "https://github.com/arjitj2/swiftui-design-principles",
+      "repo": "arjitj2/swiftui-design-principles",
+      "installed_skills": [
+        "swiftui-design-principles"
+      ],
+      "status": "installed",
+      "resolved_repository": "arjitj2/swiftui-design-principles",
+      "revision": "791d22d73f844167a3872530e3941185b730d8be"
+    },
+    {
+      "title": "SwiftUI View Refactor",
+      "url": "https://github.com/Dimillian/Skills",
+      "repo": "Dimillian/Skills",
+      "installed_skills": [
+        "swiftui-view-refactor"
+      ],
+      "status": "installed",
+      "resolved_repository": "Dimillian/Skills",
+      "revision": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84"
+    },
+    {
+      "title": "SwiftData Pro",
+      "url": "https://github.com/twostraws/SwiftData-Agent-Skill",
+      "repo": "twostraws/SwiftData-Agent-Skill",
+      "installed_skills": [
+        "swiftdata-pro"
+      ],
+      "status": "installed",
+      "resolved_repository": "twostraws/SwiftData-Agent-Skill",
+      "revision": "8051f177a0076e7fd45bdf4ee687b070ba58fdc6"
+    },
+    {
+      "title": "SwiftData Expert",
+      "url": "https://github.com/vanab/swiftdata-agent-skill",
+      "repo": "vanab/swiftdata-agent-skill",
+      "installed_skills": [
+        "swiftdata-expert-skill"
+      ],
+      "status": "installed",
+      "resolved_repository": "vanab/SwiftData-agent-skill",
+      "revision": "4819a5381fa5fdce894451822917b1135c19e050"
+    },
+    {
+      "title": "SwiftData Testing",
+      "url": "https://github.com/akshaypimprikar/ios-swiftdata-testing-agent-skill",
+      "repo": "akshaypimprikar/ios-swiftdata-testing-agent-skill",
+      "installed_skills": [
+        "swiftdata-testing"
+      ],
+      "status": "installed",
+      "resolved_repository": "akshaypimprikar/ios-swiftdata-testing-agent-skill",
+      "revision": "e8a98757b3e62e9dcfce0ce08e50ee40137c2b22"
+    },
+    {
+      "title": "Swift Concurrency Pro",
+      "url": "https://github.com/twostraws/Swift-Concurrency-Agent-Skill",
+      "repo": "twostraws/Swift-Concurrency-Agent-Skill",
+      "installed_skills": [
+        "swift-concurrency-pro"
+      ],
+      "status": "installed",
+      "resolved_repository": "twostraws/Swift-Concurrency-Agent-Skill",
+      "revision": "bee3f69ba17142da148d3c5406f148ed62592b69"
+    },
+    {
+      "title": "Swift Concurrency Expert",
+      "url": "https://github.com/Dimillian/Skills",
+      "repo": "Dimillian/Skills",
+      "installed_skills": [
+        "swift-concurrency-expert"
+      ],
+      "status": "installed",
+      "resolved_repository": "Dimillian/Skills",
+      "revision": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84"
+    },
+    {
+      "title": "Swift Concurrency Expert",
+      "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+      "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
+      "installed_skills": [
+        "swift-concurrency"
+      ],
+      "status": "installed",
+      "resolved_repository": "AvdLee/Swift-Concurrency-Agent-Skill",
+      "revision": "3b1580d8398e0b5408b3bf0bada0e941a1cfc642"
+    },
+    {
+      "title": "Swift Testing Pro",
+      "url": "https://github.com/twostraws/Swift-Testing-Agent-Skill",
+      "repo": "twostraws/Swift-Testing-Agent-Skill",
+      "installed_skills": [
+        "swift-testing-pro"
+      ],
+      "status": "installed",
+      "resolved_repository": "twostraws/Swift-Testing-Agent-Skill",
+      "revision": "2d6bba14a3c8bf3694f218b92fffe617c41ae43e"
+    },
+    {
+      "title": "Swift Testing Agent Skill",
+      "url": "https://github.com/bocato/swift-testing-agent-skill",
+      "repo": "bocato/swift-testing-agent-skill",
+      "installed_skills": [
+        "swift-testing"
+      ],
+      "status": "installed",
+      "resolved_repository": "bocato/swift-testing-agent-skill",
+      "revision": "c2dd1b051c8359fa29acdbf0ceb0c6b0e8341a1c"
+    },
+    {
+      "title": "Swift Testing Expert",
+      "url": "https://github.com/AvdLee/Swift-Testing-Agent-Skill",
+      "repo": "AvdLee/Swift-Testing-Agent-Skill",
+      "installed_skills": [
+        "swift-testing-expert"
+      ],
+      "status": "installed",
+      "resolved_repository": "AvdLee/Swift-Testing-Agent-Skill",
+      "revision": "798e9b1a2bcac164d4f0c781908199e754f0bab6"
+    },
+    {
+      "title": "Swift API Design Guidelines Agent Skill",
+      "url": "https://github.com/Erikote04/Swift-API-Design-Guidelines-Agent-Skill",
+      "repo": "Erikote04/Swift-API-Design-Guidelines-Agent-Skill",
+      "installed_skills": [
+        "swift-api-design-guidelines-skill"
+      ],
+      "status": "installed",
+      "resolved_repository": "Erikote04/Swift-API-Design-Guidelines-Agent-Skill",
+      "revision": "36cdc1b5680f5d6c5c52c353a6857d176f4929e8"
+    },
+    {
+      "title": "Swift FormatStyle Skill",
+      "url": "https://github.com/n0an/Swift-FormatStyle-Agent-Skill",
+      "repo": "n0an/Swift-FormatStyle-Agent-Skill",
+      "installed_skills": [
+        "swift-format-style"
+      ],
+      "status": "installed",
+      "resolved_repository": "n0an/Swift-FormatStyle-Agent-Skill",
+      "revision": "5cda783ac709f26893bbbfb61b31c930c1e6a300"
+    },
+    {
+      "title": "iOS Accessibility Agent Skill",
+      "url": "https://github.com/dadederk/iOS-Accessibility-Agent-Skill",
+      "repo": "dadederk/iOS-Accessibility-Agent-Skill",
+      "installed_skills": [
+        "ios-accessibility"
+      ],
+      "status": "installed",
+      "resolved_repository": "dadederk/iOS-Accessibility-Agent-Skill",
+      "revision": "dcc3a36ce1d0099341d545c1af4eb5a8c989bf66"
+    },
+    {
+      "title": "Swift Accessibility Skill",
+      "url": "https://github.com/PasqualeVittoriosi/swift-accessibility-skill",
+      "repo": "PasqualeVittoriosi/swift-accessibility-skill",
+      "installed_skills": [
+        "swift-accessibility-skill"
+      ],
+      "status": "installed",
+      "resolved_repository": "PasqualeVittoriosi/swift-accessibility-skill",
+      "revision": "3791850af76f11cffa552b3394f2b8732d7ce3c7"
+    },
+    {
+      "title": "Apple Accessibility Skills",
+      "url": "https://github.com/rgmez/apple-accessibility-skills",
+      "repo": "rgmez/apple-accessibility-skills",
+      "installed_skills": [
+        "appkit-accessibility-auditor",
+        "swiftui-accessibility-auditor",
+        "uikit-accessibility-auditor"
+      ],
+      "status": "installed",
+      "resolved_repository": "rgmez/apple-accessibility-skills",
+      "revision": "2fff4d8bcf82d5f1a99e31ac8fda72698d5ff3a3"
+    },
+    {
+      "title": "App Intents Skill",
+      "url": "https://github.com/n0an/App-Intents-Agent-Skill",
+      "repo": "n0an/App-Intents-Agent-Skill",
+      "installed_skills": [
+        "app-intents"
+      ],
+      "status": "installed",
+      "resolved_repository": "n0an/App-Intents-Agent-Skill",
+      "revision": "28542b9668390a09fea33c33edadd88d7e68f1d8"
+    },
+    {
+      "title": "App Store Connect CLI",
+      "url": "https://github.com/rudrankriyam/app-store-connect-cli-skills",
+      "repo": "rudrankriyam/app-store-connect-cli-skills",
+      "installed_skills": [
+        "asc-ad-hoc-distribution",
+        "asc-analytics-reports",
+        "asc-app-create-ui",
+        "asc-apple-ads",
+        "asc-aso-audit",
+        "asc-build-lifecycle",
+        "asc-cli-usage",
+        "asc-crash-triage",
+        "asc-id-resolver",
+        "asc-in-app-events",
+        "asc-localize-metadata",
+        "asc-metadata-sync",
+        "asc-notarization",
+        "asc-ppp-pricing",
+        "asc-release-flow",
+        "asc-revenuecat-catalog-sync",
+        "asc-screenshot-resize",
+        "asc-shots-pipeline",
+        "asc-signing-setup",
+        "asc-submission-health",
+        "asc-subscription-localization",
+        "asc-testflight-orchestration",
+        "asc-wall-submit",
+        "asc-whats-new-writer",
+        "asc-workflow",
+        "asc-xcode-build"
+      ],
+      "status": "installed",
+      "resolved_repository": "rorkai/app-store-connect-cli-skills",
+      "revision": "13194595ab6e438f3d2695101d654510c527731d"
+    },
+    {
+      "title": "App Store Changelog",
+      "url": "https://github.com/Dimillian/Skills",
+      "repo": "Dimillian/Skills",
+      "installed_skills": [
+        "app-store-changelog"
+      ],
+      "status": "installed",
+      "resolved_repository": "Dimillian/Skills",
+      "revision": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84"
+    },
+    {
+      "title": "App Store ASO Optimization",
+      "url": "https://github.com/timbroddin/app-store-aso-skill",
+      "repo": "timbroddin/app-store-aso-skill",
+      "installed_skills": [
+        "app-store-aso"
+      ],
+      "status": "installed",
+      "resolved_repository": "TimBroddin/app-store-aso-skill",
+      "revision": "3f0b917384ae245e34bd6cb7fe716d0995a64f4e"
+    },
+    {
+      "title": "App Store Review",
+      "url": "https://github.com/3paws-ai/mobile-ai-skills/tree/main/skills/appstore-review",
+      "repo": "3paws-ai/mobile-ai-skills",
+      "installed_skills": [
+        "appstore-review"
+      ],
+      "status": "installed",
+      "resolved_repository": "3paws-ai/mobile-ai-skills",
+      "revision": "6d3570eab02b57d8f8269ef11a1ef8ffcb1c8553"
+    },
+    {
+      "title": "Swift Architecture Skill",
+      "url": "https://github.com/efremidze/swift-architecture-skill",
+      "repo": "efremidze/swift-architecture-skill",
+      "installed_skills": [
+        "swift-architecture-skill"
+      ],
+      "status": "installed",
+      "resolved_repository": "efremidze/swift-architecture-skill",
+      "revision": "60e177612f4ed9dc7799b3674830e594c76fa00c"
+    },
+    {
+      "title": "Background Execution Skill",
+      "url": "https://github.com/n0an/Background-Execution-Agent-Skill",
+      "repo": "n0an/Background-Execution-Agent-Skill",
+      "installed_skills": [
+        "background-execution"
+      ],
+      "status": "installed",
+      "resolved_repository": "n0an/Background-Execution-Agent-Skill",
+      "revision": "a29ddf879308bc6cb0d5add020533701baa7fe67"
+    },
+    {
+      "title": "Core Data Expert",
+      "url": "https://github.com/AvdLee/Core-Data-Agent-Skill",
+      "repo": "AvdLee/Core-Data-Agent-Skill",
+      "installed_skills": [
+        "core-data-expert"
+      ],
+      "status": "installed",
+      "resolved_repository": "AvdLee/Core-Data-Agent-Skill",
+      "revision": "855ca7d0df50e82b00c12881dd9cd23c19ef5f49"
+    },
+    {
+      "title": "Swift FocusEngine Pro",
+      "url": "https://github.com/mhaviv/Swift-FocusEngine-Agent-Skill",
+      "repo": "mhaviv/Swift-FocusEngine-Agent-Skill",
+      "installed_skills": [
+        "swift-focusengine-pro"
+      ],
+      "status": "installed",
+      "resolved_repository": "mhaviv/Swift-FocusEngine-Agent-Skill",
+      "revision": "903d58d0ed03d4b85251d34dd96687eb822b3291"
+    },
+    {
+      "title": "Observability Skill",
+      "url": "https://github.com/n0an/Observability-Agent-Skill",
+      "repo": "n0an/Observability-Agent-Skill",
+      "installed_skills": [
+        "observability"
+      ],
+      "status": "installed",
+      "resolved_repository": "n0an/Observability-Agent-Skill",
+      "revision": "4ab4f371b03b2015767fbe9da7d4321293bfc377"
+    },
+    {
+      "title": "SwiftUI Performance Audit",
+      "url": "https://github.com/Dimillian/Skills",
+      "repo": "Dimillian/Skills",
+      "installed_skills": [
+        "swiftui-performance-audit"
+      ],
+      "status": "installed",
+      "resolved_repository": "Dimillian/Skills",
+      "revision": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84"
+    },
+    {
+      "title": "Swift Security Expert",
+      "url": "https://github.com/ivan-magda/swift-security-skill",
+      "repo": "ivan-magda/swift-security-skill",
+      "installed_skills": [
+        "swift-security-expert"
+      ],
+      "status": "installed",
+      "resolved_repository": "ivan-magda/swift-security-skill",
+      "revision": "bda2e0ccee6a64d45ec2b93790d0876c90e4eb89"
+    },
+    {
+      "title": "iOS Code Audit",
+      "url": "https://github.com/jazzychad/ios-code-audit",
+      "repo": "jazzychad/ios-code-audit",
+      "installed_skills": [
+        "ios-code-audit"
+      ],
+      "status": "installed",
+      "resolved_repository": "jazzychad/ios-code-audit",
+      "revision": "34edb296a150915f8fcca69f27543af0c231c616"
+    },
+    {
+      "title": "iOS Simulator Skill",
+      "url": "https://github.com/conorluddy/ios-simulator-skill",
+      "repo": "conorluddy/ios-simulator-skill",
+      "installed_skills": [
+        "ios-simulator-skill"
+      ],
+      "status": "installed",
+      "resolved_repository": "conorluddy/ios-simulator-skill",
+      "revision": "86fb9ba90a438bd2ee7ab640165bd77da396d941"
+    },
+    {
+      "title": "Figma to SwiftUI Skill",
+      "url": "https://github.com/daetojemax/figma-to-swiftui-skill",
+      "repo": "daetojemax/figma-to-swiftui-skill",
+      "installed_skills": [],
+      "status": "link_only",
+      "resolved_repository": "daetojemax/figma-to-swiftui-skill",
+      "revision": "f3636af7770407e82ab5ec305367396c24e92563",
+      "reason": "SKILL.md exists, but no license or redistribution declaration is present. Retained as a source link only."
+    },
+    {
+      "title": "Writing for Interfaces Skill",
+      "url": "https://github.com/andrewgleave/skills/tree/main/writing-for-interfaces",
+      "repo": "andrewgleave/skills",
+      "installed_skills": [
+        "writing-for-interfaces"
+      ],
+      "status": "installed",
+      "resolved_repository": "andrewgleave/skills",
+      "revision": "d6c72b885a1902d4b74d4bd9beca80f2a1b96b51"
+    },
+    {
+      "title": "Widgets Skill",
+      "url": "https://github.com/n0an/Widgets-Agent-Skill",
+      "repo": "n0an/Widgets-Agent-Skill",
+      "installed_skills": [
+        "widgets"
+      ],
+      "status": "installed",
+      "resolved_repository": "n0an/Widgets-Agent-Skill",
+      "revision": "06567e152df00df1db50a2935bbe62fda9e27c19"
+    }
+  ]
+}

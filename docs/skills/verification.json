@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-12-19T07:06:30.207686+00:00",
+  "passed": true,
+  "unique_installed_skills": 121,
+  "source_repositories_preserved": 32,
+  "catalog_entries_resolved": 35,
+  "link_only_entries": 1,
+  "checked_file_hashes": 1227,
+  "checked_local_skill_links": 91,
+  "upstream_extension_keys_preserved": {
+    "agents": 1,
+    "author": 2,
+    "color": 1,
+    "context": 1,
+    "disable-model-invocation": 57,
+    "icon": 1,
+    "last_verified": 1,
+    "paths": 1,
+    "tags": 2,
+    "trigger": 1,
+    "version": 3
+  },
+  "phase_01_untouched": false,
+  "mode": "inventory-only",
+  "authorized_phase": "10",
+  "third_party_scripts_executed": false,
+  "global_skills_or_model_configuration_changed": false,
+  "limitations": [
+    "Static package validation and file integrity, not a guarantee of instruction quality.",
+    "Third-party frontmatter extensions are preserved. Unsupported host-specific fields may be ignored.",
+    "External CLIs, APIs, model roles, hooks, and provider-specific workflows were not activated or runtime-tested."
+  ],
+  "errors": [],
+  "command": "build/skill-install/venv/bin/python scripts/verify_skills.py --inventory-only"
+}

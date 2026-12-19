@@ -1,0 +1,113 @@
+{
+  "updated_on": "2026-12-19",
+  "authorized_phase": "10",
+  "phase_01_started": true,
+  "initial_repository_state": {
+    "empty": true,
+    "base_commit": null
+  },
+  "approved_spec_snapshot": "docs/spec",
+  "phases": [
+    {
+      "id": "00",
+      "title": "Fix the product contract and prepare development access",
+      "status": "complete",
+      "completion_record": "docs/phase-00/README.md",
+      "verification": "docs/phase-00/verification.json"
+    },
+    {
+      "id": "01",
+      "title": "Build the native menu-bar shell",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-01/README.md",
+      "verification": "docs/phase-01/verification.json",
+      "acceptance_gate": "Final native UI run blocked by a macOS system permission dialog. VoiceOver and physical monitor/Spaces checks remain pending."
+    },
+    {
+      "id": "02",
+      "title": "Make the local calendar and saved links work",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-02/README.md",
+      "verification": "docs/phase-02/verification.json",
+      "acceptance_gate": "Implementation, five controlled UI scenarios, and native EventKit read verified. Gallery rerun blocked by a macOS system dialog. Native deny/restore and dedicated all-day/same-title test-calendar checks remain manual; Phase 01 hardware/VoiceOver checks are unchanged."
+    },
+    {
+      "id": "03",
+      "title": "Build local provider connections and authorization",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-03/README.md",
+      "verification": "docs/phase-03/verification.json",
+      "acceptance_gate": "Development signing, native Keychain, real two-account Calendar reads/restart, forced Google refresh, cancellation, wrong-account rejection, and Google-side secondary revocation/reconnection are verified in the Phase 06 follow-up. Live granular-scope denial and physical runtime checks retain their separate status."
+    },
+    {
+      "id": "04",
+      "title": "Finish joining, routing, and shortcuts",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-04/README.md",
+      "verification": "docs/phase-04/verification.json",
+      "acceptance_gate": "Implementation checks pass: 74 core tests, five Phase 04 UI scenarios and four prior-phase regressions across the combined and focused runs, eleven native API checks, real Safari/Chrome/profile/default URL delivery, and Debug/universal Release builds. Physical sleep/wake, physical cross-app keys, VoiceOver, other displays/Spaces, Intel, and older macOS remain manual. Phase 03 signing/Keychain and the real Google grants were subsequently verified in Phase 06."
+    },
+    {
+      "id": "05",
+      "title": "Prove Dodo checkout and license keys in sandbox",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-05/README.md",
+      "verification": "docs/phase-05/verification.json",
+      "acceptance_gate": "Real Dodo sandbox checkout, receipt/key delivery, instance limits, validation, deactivation and revocation were verified in Phase 05. The Phase 06 signed follow-up now verifies actual native activation and Keychain reuse after restart. The sandbox key was re-enabled for that check; the old disposable revocation instance was removed. Separate expired-key and physical runtime checks remain pending."
+    },
+    {
+      "id": "06",
+      "title": "Connect Google Calendar and Google Meet",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-06/README.md",
+      "verification": "docs/phase-06/verification.json",
+      "acceptance_gate": "Google Meet-only implementation and controlled suites pass. The signed native app verifies Keychain, real Dodo sandbox activation/restart, both Google development capability grants, standalone Meet creation, event create/edit with a test guest, two-account Calendar reads/restart, forced refresh, secondary revocation/reconnection, and same-event reconciliation after an injected lost response to a real insert. Google accepted the invitation request and the invited Calendar copy was observed; email delivery is not asserted. Live granular-scope denial and reviewer recording remain pending. Public approval remains Phase 10. No later phase implementation has started."
+    },
+    {
+      "id": "07",
+      "title": "Add Zoom and Microsoft without mixing their limits",
+      "status": "deferred_for_google_meet_only",
+      "acceptance_gate": "Zoom and Microsoft are outside the first release by the user scope decision."
+    },
+    {
+      "id": "08",
+      "title": "Complete scheduling, editing, recurrence, and Reminders",
+      "status": "complete",
+      "completion_record": "docs/phase-08/README.md",
+      "verification": "docs/phase-08/verification.json",
+      "acceptance_gate": "Phase 08 functional acceptance verified: core suite, ten controlled Phase 08 UI cases and five retained regressions, actual Google invitations/scheduling, native Calendar CRUD/all-day/recurrence/serialized identity, native Reminders and actual-permission fixture isolation. Final signed Debug and universal Release artifacts pass; live sales remain disabled. Public approval and inherited release/hardware qualifications remain separate. Stop before Phase 09."
+    },
+    {
+      "id": "09",
+      "title": "Finish reminders, attention controls, and native polish",
+      "status": "implemented_verification_pending",
+      "completion_record": "docs/phase-09/README.md",
+      "verification": "docs/phase-09/verification.json",
+      "acceptance_gate": "Phase 09 implementation and functional acceptance verified: 212 core tests, 40 native-adapter checks, 21 controlled app-coordinator checks, two signed UI cases, direct native compact/private/full-screen UI checks, actual notification delivery and login registration/restoration, and one actual Google event producing exactly one native notification and browser opening after two fresh rereads. Test event, draft and preferences restored. Debug/universal Release, secret exclusion and all 34 approved input hashes pass. Five automated compact UI cases remain unverified after the XCTest startup/transition limitation; owner-controlled lock/sleep, multiple displays/Spaces, VoiceOver and battery qualification remain pending."
+    },
+    {
+      "id": "10",
+      "title": "Build the shared brand website, provider approval, and SEO",
+      "status": "in_progress",
+      "acceptance_gate": "The local Next.js preview covers six public routes. Production build, lint, type checking, 15 browser tests and a configured-domain sitemap check passed. A Ridge Test Mode USD 9.00 order issued a non-expiring key. Signed Mac activation, Keychain reload, validation, two slots, third activation rejection, release, replacement and cleanup passed. The existing meetpaw grant revalidated and its original Keychain entry stayed unchanged. Eight licensing UI tests passed. Public hosting, support contact, download, Google review, alerts and Search Console remain pending. Live checkout is disabled."
+    },
+    {
+      "id": "11",
+      "title": "Qualify the signed release and enable live license sales",
+      "status": "not_started"
+    },
+    {
+      "id": "12",
+      "title": "Operate license support and improve from evidence",
+      "status": "not_started"
+    }
+  ],
+  "phase_02_started": true,
+  "phase_03_started": true,
+  "phase_04_started": true,
+  "phase_05_started": true,
+  "phase_06_started": true,
+  "phase_08_started": true,
+  "phase_09_started": true,
+  "phase_10_started": true
+}

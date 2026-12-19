@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-18",
+  "scope": "Visual redesign of the existing Morrow menu-bar prototype. Original retained.",
+  "preview": "../design/Approved-Menu-Bar-Prototype.html",
+  "features": {
+    "originalScreens": 64,
+    "redesignedScreens": 64,
+    "sameScreenIds": true,
+    "validNavigationTargets": 406
+  },
+  "design": {
+    "accentLight": "#6b57cf",
+    "accentDark": "#bcaaff",
+    "popoverWidth": 432,
+    "agendaHeight": 677,
+    "calendarHeight": 707,
+    "menuBarAnchored": true
+  },
+  "checks": {
+    "desktopScreens": 64,
+    "narrow320Screens": 64,
+    "layoutFailures": 0,
+    "primaryLightAndDarkViews": true,
+    "popoverToggleAndOutsideDismissal": true,
+    "savedLinkCopyAndOpen": true,
+    "providerSelectionAndCreationPreview": true,
+    "monthNavigationAndNovember30": true,
+    "consoleErrorsOrWarnings": 0
+  },
+  "references": [
+    "https://www.notion.com/product/calendar",
+    "https://sindresorhus.com/dato",
+    "https://manual.raycast.com/snippets",
+    "https://flexibits.com/fantastical"
+  ],
+  "limitations": "UI prototype with fictional data and simulated provider outcomes. No new live integrations."
+}

@@ -1,0 +1,624 @@
+{
+  "approved_count": 64,
+  "proposed_count": 15,
+  "coverage": "Native DEBUG layouts; live behavior belongs to each functional owner phase.",
+  "screens": [
+    {
+      "id": "welcome",
+      "name": "Welcome",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "source",
+      "name": "Choose a source",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "permission",
+      "name": "Calendar permission",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "permission-denied",
+      "name": "Calendar permission denied",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "provider-picker",
+      "name": "Connect a provider",
+      "approved": true,
+      "functional_owner_phase": 3,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "auth",
+      "name": "Browser authorization",
+      "approved": true,
+      "functional_owner_phase": 3,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "calendar-pick",
+      "name": "Choose calendars",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "ready",
+      "name": "Ready and optional reminders",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "today",
+      "name": "Today agenda",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "MeetingsView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "month",
+      "name": "Expanded calendar",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "CalendarView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "tomorrow",
+      "name": "Another day",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "CalendarView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "event",
+      "name": "Meeting details",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "EventDetailPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "read-only",
+      "name": "Read-only or unsupported event",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "EventDetailPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "no-link",
+      "name": "Event without a call link",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "EventDetailPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "search",
+      "name": "Search meetings and rooms",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SearchPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "search-empty",
+      "name": "No search results",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SearchPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "empty",
+      "name": "Empty day",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "MeetingsView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "offline",
+      "name": "Offline with cached agenda",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "MeetingsView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "instant",
+      "name": "Start an instant call",
+      "approved": true,
+      "functional_owner_phase": 6,
+      "renderer": "CallPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "generating",
+      "name": "Creating a meeting",
+      "approved": true,
+      "functional_owner_phase": 6,
+      "renderer": "CallPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "created",
+      "name": "Link created",
+      "approved": true,
+      "functional_owner_phase": 6,
+      "renderer": "CallPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "creation-error",
+      "name": "Creation failure",
+      "approved": true,
+      "functional_owner_phase": 6,
+      "renderer": "CallPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "opening",
+      "name": "Opening the right call",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "CallPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "rooms",
+      "name": "Saved rooms",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "RoomsView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "room-editor",
+      "name": "Save or edit a room",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "schedule",
+      "name": "New meeting",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "conflict",
+      "name": "Conflict detection",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "timezones",
+      "name": "Compare time zones",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "recurrence",
+      "name": "Repeat rule",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "review",
+      "name": "Review and send invitations",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "saved",
+      "name": "Meeting saved",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "editing",
+      "name": "Edit an owned meeting",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "series",
+      "name": "Choose recurrence scope",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "delete",
+      "name": "Cancel a meeting",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "partial",
+      "name": "Partial creation recovery",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "reminder",
+      "name": "Small meeting reminder",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "ReminderPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "full-alert",
+      "name": "Optional full-screen reminder",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "ReminderPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "active",
+      "name": "Scheduled meeting in progress",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "MeetingsView",
+      "route_file": "Sources/Morrow/Presentation/ScreenContent.swift"
+    },
+    {
+      "id": "notification-blocked",
+      "name": "Notifications disabled",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "ReminderPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "auto-open",
+      "name": "Confirm automatic opening",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "ReminderPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "accounts",
+      "name": "Account management",
+      "approved": true,
+      "functional_owner_phase": 3,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "reconnect",
+      "name": "Reconnect or admin approval",
+      "approved": true,
+      "functional_owner_phase": 3,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "disconnect",
+      "name": "Disconnect a source",
+      "approved": true,
+      "functional_owner_phase": 3,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "calendar-settings",
+      "name": "Calendar visibility and filtering",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "routing",
+      "name": "Browser and app destinations",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "link-rules",
+      "name": "Custom meeting-link rules",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "shortcuts",
+      "name": "Keyboard shortcuts",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "shortcut-conflict",
+      "name": "Shortcut conflict",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "notifications",
+      "name": "Reminder preferences",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "appearance",
+      "name": "Appearance and title privacy",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "general",
+      "name": "General preferences",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy and local data",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "diagnostics",
+      "name": "Sync health and redacted diagnostics",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "update",
+      "name": "Updates and restart recovery",
+      "approved": true,
+      "functional_owner_phase": 11,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "reminders",
+      "name": "Apple Reminders list",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "new-reminder",
+      "name": "Create a reminder",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "quick-add",
+      "name": "Natural-language quick add",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "link-choices",
+      "name": "Choose a detected call link",
+      "approved": true,
+      "functional_owner_phase": 4,
+      "renderer": "EventDetailPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "hidden-events",
+      "name": "Hidden events and restore",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "SettingsPane",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "saved-details",
+      "name": "Saved event receipt",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "EventDetailPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "write-error",
+      "name": "Save rejected or outcome unknown",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "SchedulingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "reminder-permission",
+      "name": "Separate Reminders permission",
+      "approved": true,
+      "functional_owner_phase": 8,
+      "renderer": "OnboardingPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "all-day",
+      "name": "All-day event layout",
+      "approved": true,
+      "functional_owner_phase": 2,
+      "renderer": "ComposerPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "private-alert",
+      "name": "Reminder with hidden title",
+      "approved": true,
+      "functional_owner_phase": 9,
+      "renderer": "ReminderPreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "purchase",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "checkout-pending",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "checkout-canceled",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "checkout-failed",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-entry",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-activating",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-invalid",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-active",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "restore-license",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "device-limit",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-deactivate",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "offline-license",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-recheck-required",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-revoked",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    },
+    {
+      "id": "license-settings",
+      "approved": false,
+      "functional_owner_phase": 5,
+      "renderer": "LicensePreview",
+      "route_file": "Sources/Morrow/Development/FeaturePreview.swift"
+    }
+  ]
+}

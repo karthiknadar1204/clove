@@ -1,0 +1,442 @@
+{
+  "phase": "06",
+  "checked_at": "2026-11-24T09:21:03.696653+00:00",
+  "git_revision": null,
+  "source_state": "Existing checkout; no commit or push requested.",
+  "source_hashes": {
+    "Morrow.xcodeproj/project.pbxproj": "98676bd3998be3f8da98005ebf70085b082b43aaca99a9187d03ce6c6aea0135",
+    "MorrowDebug.entitlements": "0672f83103b450e4e0b5b86e42238d9b9ba39af727de43d185f22ec56143cda5",
+    "Packages/MorrowCore/Sources/CSQLite/module.modulemap": "bbfe59a972a3e8e09e347c04bc22c0eacd2544881af8a4b6068bfc30b38466e8",
+    "Packages/MorrowCore/Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/AgendaProjection.swift": "5adb96afd7372622cf5be10f37a1f5573475ae5699a7c3d4a8d955c75d6047bc",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarOccurrence.swift": "35f525c43b17087f435fa133a752efb014bcd00e700a76e5305699db8ed5f907",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarPermission.swift": "4bb7ea3256566f4c298abbac219c1c78557fb5353cb62e11386d040b7ffa822d",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarSource.swift": "18c327af5d2c02dce44f8a818e61b60840c8165f568d2c8265e56025e20bc385",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CanonicalOccurrence.swift": "dbcf2b1f28322e3c4439efb51ffa37af8aaeacd2c02d36cf20e952d4bc110cb7",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/EventKitCalendarSource.swift": "6df115d6f4b119882253302bb98419dfbcde0345b619deb8c320e3c43a4039b6",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/EventSpan.swift": "bda8ae3d3737f21d54064ff451910a274dd58a86ed5c168aee34be66a60a64d1",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LoadedWindow.swift": "e025bfa1e4bb60c0c67adfdfbb69ed6e496e9ce90537f42dd4316b002520a0e7",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalDataError.swift": "78af95994cad9cb45733816fe015b2ea21d125be503b0ac627410ffe72d7487d",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalDay.swift": "48ea52fdc66f54ef350b0518bcf64d478170984d3a489b933a26b014671a9dad",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalRefreshService.swift": "48165c8c58de3527dcd83b382e8d0631688aa4a0cbc055509ff5c58ea444d1ff",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/OccurrenceIdentity.swift": "fafba30b18ac8bbea9306679ec6d19ffe43d637bdd9e4842c49f1307fbd79fbe",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/ProviderOccurrenceIdentity.swift": "8b1c7d76ffcf7a12923ae7ce98b65614dab81a2dd36ed6494436d2c3640e4a61",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/RedactedDiagnostics.swift": "ed82d3042ac48972c9a39d6a67c5a8dc5628b50c9ed6b31104c95cbb72258da3",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/RefreshFailure.swift": "69bb19e433f8a24d8fb8587f67adbc0f75a902877ab87e2373c3dfa6a2a0259a",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceCalendar.swift": "271b1a51bae93b65b1a6e6d449d94380fe6047117921b1781a0269fac78c6157",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceFailureRecord.swift": "e604e6d00b2bd823495a54f262bd434d27bfad2dcd4b4d04240938a5e4bd335a",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceFetchResult.swift": "eb61c99ab8388e93d1327c6aa5c98681752bf8c824e0c3268a43b66519745c11",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceSnapshot.swift": "9a4cf5b14ce8e70e7a528bc5bc17fa78c37bd7dcfaaa26cde287e31e1638a8f3",
+    "Packages/MorrowCore/Sources/MorrowCore/CalendarMonth.swift": "1f9f30699907e581abaf08979a19e5bfe07935b2e4606eea3b203d08e26a74ab",
+    "Packages/MorrowCore/Sources/MorrowCore/ContentState.swift": "a087171ca40c4696054c650ccff698a6b7f4705fea220917e0f2f289d8948f9d",
+    "Packages/MorrowCore/Sources/MorrowCore/DismissalReason.swift": "6e4787fffa9940469990b89128aeecf65d9419235f9066951ae6a4086ec7390c",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleAccess.swift": "91d89a9d73b3f62ed1b44c329fe27d1603efc0f41dec1033cca181e1cc251a1d",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleAgenda.swift": "a493d3dd820ca076b8f2378311498f6f29085b3aaec00543176c0fdf87cf3260",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarAssociation.swift": "21de9f3192d0b12712ee2062cc27d07c1994b66937ae17fa382bafe2d8257355",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarCache.swift": "5484d3f5b922b4cf8db12893a2575053e33db22bc6c8ed6c8ab82494a3a2a02e",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarIdentity.swift": "536f66cfc19e65afd09d059e13e5f1758db20c54fefeced3ab8c540f7c26a16f",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCapability.swift": "e8856a96a629459fbff465ed6c813022a6e4abbb410338c659f1a1296e8411a1",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleChangeCursor.swift": "34556e340c74907921fbc0bf3e502bc130a474a8310f5f211c6268b85fd79f3c",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCreationOperation.swift": "c69931be9726143a4caf9db7981114ec47292b1512ad6e9dc65fd3876ee55ad0",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleEventDraft.swift": "bbfb048787b7de7d248b10274758e2a20b47c7cc2a409a204eaa01f98cbe0186",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleEventRecord.swift": "96072d94cda996c0b24f7f04b9bc4a9beea40c5b51c982c8402c9d5fef6f367d",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleMeetSpace.swift": "b72681182f8b7876b1d79693eb5df477f0cf4c05364b42cb390d6ae1352a87b4",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleRedirectPolicy.swift": "6246231429d96aaaee6b65eac45e495a70dce4d075d7d29398b5d55e3f50612b",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceAPI.swift": "596c4524a72d57787167019b8f832c7c745da93cdc9af392b7e78a56b679de03",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceClient.swift": "6c799a52189176e434abf030a568ad55b695a3d595dcd50004d6b688ece3c7af",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceService.swift": "ca48a5099e56530fd98341878aae014925c2ab8e4b5b5bd49b0fa6e3d2eaf820",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/LocalStore+Google.swift": "d702f59007d681e91c6c9122e0247652cca5de09e974f501f0cd4a8019f86197",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/DodoLicenseClient.swift": "5d4b435fae173d041aa39c3ab51d9269bb7a3b05b19867373dd99e63157abd9d",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseActivation.swift": "f98c07872695e0a2d4d18b13f4eb7b91f78ceed95ed6c53f9f17dd575dbe6730",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseClockSample.swift": "6f48825dae54fdd4d5343a9e8d0e8293298f8bb9e53560a0f3a0c56581edc035",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseConfiguration.swift": "fee65c717905974566611a0d16a2c216a68d4f0a2ee2fb6fc2fc243b3fa141b1",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseFailure.swift": "ad7aa353af8f3c0ea884d876c677c17816a711d5d4d8f461a0fd5edf5bb41bf9",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseGrant.swift": "b1f03fe62ac3977e001520b317994e148b68737e9dc549cd5ab5f85e2d0fe3f8",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseJournal.swift": "9de45b9d43724c563a28d35734cf628b87d53871d203c6acf6399452219e57f5",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseKey.swift": "7a740910a2c92a24bc298e1aed5dc82a842ac875030353db0846395f655273ef",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseManager.swift": "0bebf35c94b75704b21be152ae11d6806d843df9846f69d359b49c52d15d9980",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseService.swift": "5dbcc0d471356d260d7dc745e45ea0e72b6b9a56b8e5b71d74f18df3e12d9398",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseSnapshot.swift": "197383a8fa61175721505b105d6c035482421da871493accfac7757ef8d427dc",
+    "Packages/MorrowCore/Sources/MorrowCore/MainTab.swift": "8d4876d92c41bcfb489a73727029d6709a7453f5a4f00de0588d0eaa16b0f859",
+    "Packages/MorrowCore/Sources/MorrowCore/MeetingDraft.swift": "9dcbf0795685cf4f44b143d91ebaba903492b4a7dadca62e1a60e622929c7650",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/BrowserRoute.swift": "bf583ec0a5f2acfefd69c629970af3c6f28aadfcecfbe47bd5c452b55df770a7",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/MeetLinkRule.swift": "9c0f397ec1f0a8c017d34e03ead6cd91303f2eac33972284cde1cea0bfbdcf38",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/MeetLinks.swift": "741c66923757fa69aa8316e036ccff13ffe47bf4115a2406d0effc0f74af7878",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/ShortcutChord.swift": "4debfbc42f1b324474bfd83cecbefe6c98ad66abb5ec2d88300ff15489b298ec",
+    "Packages/MorrowCore/Sources/MorrowCore/PopoverGeometry.swift": "992be17b36d85fcf5d91577865a8cb680ee8ab34a54d17525d9933fad16fa025",
+    "Packages/MorrowCore/Sources/MorrowCore/PopoverPolicy.swift": "7d271cd25e4c62ea5489bdeae63e799553c0f081a7b87dc0669b5c8383cac9bc",
+    "Packages/MorrowCore/Sources/MorrowCore/ProviderKind.swift": "1cbbfa777e70f286ff57c98a2bb101829c70002dab588f1dc27c36a47faf0473",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/GoogleCalendarConnectionAPI.swift": "755eb23138025fb18dc2be4c3be8c1de6ce194d9a6031209f79c6ddb316a07f6",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/GoogleDesktopConfiguration.swift": "53e36f0ccbad8b5d282269950b46a8e2af9caa1ac366bf62bec16edabf790f2d",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/KeychainCredentialStore.swift": "894d59084bc2fe4471d2d96c425090f234311375d317791b0a49c37ff809b625",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/ProviderConnection.swift": "a8f3a74d4a21e3c1555650802ec04821f5ecf13e7e444e4ca1cd04dfcdc387ed",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/ProviderConnectionManager.swift": "fe096d130aa3d6cb6eeab233f67a6ca2abc1054166821c77cbb0d3d00e932bec",
+    "Packages/MorrowCore/Sources/MorrowCore/RoomDraft.swift": "7b827b8e99fd203967656dfd830b1676d0121c20f6d45ab1227c579e3740f442",
+    "Packages/MorrowCore/Sources/MorrowCore/Rooms/MeetingURL.swift": "b85f844fcb312dd6cb6d06a4ab7a744323aa2e699a757e7a960b600ee9242f22",
+    "Packages/MorrowCore/Sources/MorrowCore/Rooms/SavedRoom.swift": "75034ff26ae0732852bffe4fba57e7c8ad2d6b4dcf1dcdc56c380ce39e74e7e6",
+    "Packages/MorrowCore/Sources/MorrowCore/ScreenID.swift": "367be8acda41fa49331988bac7ca467c7cadeea7ec24aef01cfd28994c46641a",
+    "Packages/MorrowCore/Sources/MorrowCore/ShellModel.swift": "0d7ce104870e916d5fb72f6e74e8537f351fd19319e71fd963a18c36b4f30eb5",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/LocalState.swift": "5945492af45b09f14a61d2d658580f54378b14852138ebb5a07a2827225f0d55",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/LocalStore.swift": "1bec7acbf8eee935cf88feb32134d751911c8631ae035eb1766a32412c0a9fed",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/SQLiteDatabase.swift": "691fc836cb5fa8a3ef6c8d5a5d382a3e28e138a8f2212cacfa55cfd71b2fb714",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/SQLiteValue.swift": "6714d5d6f9c17feaed8f89909e58ea9f020bbb4bb417896ea5bebacd569649c4",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/ControlledCalendarSource.swift": "778a7710dd1211f76a38a622c121d766802c72e58cb44bd83435bd636d618e8d",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/LocalRefreshTests.swift": "d123ca67a8deed858bc202f94aee6272958ab4148ca3763cc4fc2c830dbe7685",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/OccurrenceTests.swift": "47ab8a39dbddbea382cae9b742291283d961e23573bc2cdc8577ff62f8c1539a",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/CalendarMonthTests.swift": "a479dddcc790e0ed732787769f292debe9d1330b55ab921a7c009b55a6d99d3b",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleAPITests.swift": "8065ece56e24aa8f398e77a9b3a04ed412e4a30f2e7fff3abc701f6d6d3040b4",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleAgendaTests.swift": "9331768f563fd1e0e76927c96e3b04e1bc84ab03575730190902571da7cc2661",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleTestFixture.swift": "45582de1b5c2687b1b872253b317866a1e67e4008d12c1faeb9e9a85be4b1a04",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleWorkflowTests.swift": "6bf5ffe48c239ad679217801e589188e62a73a3bfce233dbcc37f18ca70d33be",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/DodoLicenseClientTests.swift": "3e964b1aa20c62e092286194da7072ab6662ff511271bf2a5783a703a0295531",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/DodoSandboxAcceptanceTests.swift": "1edeaea8b0e2b74e5c7fac964e0132082360409f40037f501dd4c32e08126a9f",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/LicenseManagerTests.swift": "116195d342045f28601a7841bc62d4ad0e6c5d8744904f4fe13fae8fe3c2bedc",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/LocalFixture.swift": "084edd9bafd218fc011cf5f57383cbe0e3c9a3d0b65db355616aa12d0d2ca27f",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Meetings/MeetingFlowTests.swift": "fc6c39e012d88ac5858ed151f44ad5a203d001b1cd2fb94925fa8ef352bf125e",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/PopoverGeometryTests.swift": "c7a57a418eeb78e73cbe313fe1e84722e99d7bf66c7383ac3e80c2f1d6689aae",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/PopoverPolicyTests.swift": "b2185ec932ac7c9c6446557febb7b81331f8d83c57e8401203b073097fcf8948",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Providers/GoogleConnectionAPITests.swift": "8cc471839439b7ab85524aa5dbbafb66b34f6cbee71fef4b9c8eb45b60c5fc54",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Providers/ProviderConnectionTests.swift": "037b7ff9a1d2e20ddcae9aef270f9fe0f69a926ea35744badc21e303884c1356",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Rooms/MeetingURLTests.swift": "f94fba80c0e1595b9a140e6fa6574723caddfbefcb697819cd523a911edba582",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/ShellModelTests.swift": "f1e470808205e7f0878dafbc6b95f50ea44264a0e80e41ecb80f674cf2c96a03",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Storage/LocalStoreTests.swift": "d9d46f3a97901874a607b92d8c1f4f9257bc761e0056a32978f6e200f10186b3",
+    "Sources/Morrow/App/AppAppearance.swift": "2c67f177576c695b4920ed6fe1c9a4bc6b46873424502c17df7fcc895912f1bd",
+    "Sources/Morrow/App/AppDelegate.swift": "0ca60fdd6290673506961bed7731b20a4287c06aaf30689b63394ae57482a2c8",
+    "Sources/Morrow/App/MorrowApp.swift": "0ccbca5685ede6219e89a7b0eca463ccf3ea3947b9271fdf407595d9dbd610bd",
+    "Sources/Morrow/App/ShellSession.swift": "9d232f1730e4b3a0bef8094c244d6e38bd5144f3322116cc6939170f85641a31",
+    "Sources/Morrow/Calendar/CalendarView.swift": "bcfd160047a259f626a8adab0e33cfc9c13b1b61519cfd0d7ae4e86c32f19990",
+    "Sources/Morrow/Design/DetailPair.swift": "e4c1d63709ff1f4a67c3d92ab4c58c82a12bc39ed8af5807741bad47d26f0232",
+    "Sources/Morrow/Design/FormField.swift": "0fa79252685895ff22caf554caa44c0526c653d1d5d4a8a3aab8db4a128012ed",
+    "Sources/Morrow/Design/HeadingView.swift": "66dbed154c38c5100ab534ae4c7eb8723d5ee238eed046ac3fa541f860c12f70",
+    "Sources/Morrow/Design/IconButton.swift": "356408340a57eeb39817558c0367c2576b9ce85c5ab696faea2e21bc771083a4",
+    "Sources/Morrow/Design/MorrowButtonStyle.swift": "bec6db8284d6e9fcada1b2b274a18a45405a1d836bee408d40061dab44d8a995",
+    "Sources/Morrow/Design/MorrowFont.swift": "b7016395f15a02f58d7f599af4a8feb7f53be715b7479e558590eda5b6b808e8",
+    "Sources/Morrow/Design/NoteView.swift": "1f225c39bb5e8bffeed6cfb5bbf8624ad59223044388c8ddc1fda87df104dbbf",
+    "Sources/Morrow/Design/Palette.swift": "326e3cb807cb594c448d20ad6d4a8b2577e0d303508678befe3914f6d4fb5f71",
+    "Sources/Morrow/Design/TextScaleKey.swift": "0335dbbc5437c62d3d3f40690f2ea998d06f7957cade605369e6d5d807336b58",
+    "Sources/Morrow/Development/CallPreview.swift": "3242b6cbcf375df990a5b7eccd07ec35ee526216a017d599c4bb40ae59ddacb5",
+    "Sources/Morrow/Development/ComposerPreview.swift": "50e3ec2ea0e5701bd0168542918a297c1d97b6be06b91c80a81c743837d11d52",
+    "Sources/Morrow/Development/DevelopmentBrowserLauncher.swift": "b6864d249da4346e35706da8895da95502edc9aaf9fa747642049171bb49355a",
+    "Sources/Morrow/Development/DevelopmentCalendarSource.swift": "414debdb98f85097327f4f07bf3d9d6f9661db346dfbc87252bc6656a348e87c",
+    "Sources/Morrow/Development/DevelopmentCredentialStore.swift": "9b5cf3ae2da12ede0d44e208749ab5de11189d6883d85838e375b63ce977305a",
+    "Sources/Morrow/Development/DevelopmentFixtures.swift": "87c2e1607456c50449b96d141ff8a83c81ca9c609376df96e5ec84e459fa7da1",
+    "Sources/Morrow/Development/DevelopmentGoogleClient.swift": "fcab4ab8aef0a77613247c50feb50781277353b78bfd3de2690c5ad07dbbbfe1",
+    "Sources/Morrow/Development/DevelopmentGoogleWorkspaceClient.swift": "52cbfecc4c62186736556a578d6a6a563300c9d64d7364842843f65b06fced97",
+    "Sources/Morrow/Development/DevelopmentLicenseClient.swift": "6bb7272f75985c6ad441eb2b9651a080616673ae757d77cfbb54bbda2efab657",
+    "Sources/Morrow/Development/EventDetailPreview.swift": "4becd4a05d9e2ad2b48ecda137aab8b7100b4c95e8ea4d7be571ef63b88e8236",
+    "Sources/Morrow/Development/FeaturePreview.swift": "84eabf57bbfb0c1598695ebc44dee5cae32cac2b83490d8780e4d7fdf5ef0da2",
+    "Sources/Morrow/Development/LicensePreview.swift": "bea768376461226c1c501c63b580136d699b141e8f455378d09d71d1b7999f32",
+    "Sources/Morrow/Development/NativeEventKitProbe.swift": "6f5d65f987c299513723b890267c0dd2ee1550ecd03108b021fa41e19e3e121c",
+    "Sources/Morrow/Development/NativeGoogleTimeoutProbe.swift": "d7035d0d2333c8995a36edfe47320a20016fbde202e096aaa45088c77bbc9f53",
+    "Sources/Morrow/Development/NativeLicenseProbe.swift": "afcf0fcbddf1cacf3bd597f2aacbca356b8b24be8092204d5cadb85a75a30f9a",
+    "Sources/Morrow/Development/NativeMeetingProbe.swift": "c8aad743ab7e5feee5f19b87474a552bf4b62974f064ab2441d77893d17acdb2",
+    "Sources/Morrow/Development/NativeProviderProbe.swift": "de0ba968c61871eb2b7ae3bf2b09b2e6aa24e7889868fa7cc82c799a859bb41e",
+    "Sources/Morrow/Development/NativeReadAcceptanceProbe.swift": "6dd542965c26895f644498b859239a50801d69b908b76de9837be87107e22edf",
+    "Sources/Morrow/Development/OnboardingPreview.swift": "142c997b3e0b2584e444ea1fd42d06d32a1283c068eec8a3e87379923a3f47de",
+    "Sources/Morrow/Development/PreviewGalleryModel.swift": "39bae9d1a0030afd5cee2610b6e546f369500bfeb286e8f8401b485e3b7957fb",
+    "Sources/Morrow/Development/PreviewGalleryView.swift": "418346df9d81fa48e52c70a8ff28820f9d16244f85c7c61f825d03ee2e1b24cc",
+    "Sources/Morrow/Development/ReminderPreview.swift": "6de0365693b9b442e9588d3fc4431c48bad72bc77ad15f266a4d2bd72e8aac3d",
+    "Sources/Morrow/Development/SchedulingPreview.swift": "38e891e881ac4d4b2115700aa596fdf7bc810e24bbb4fc4440b4d7ba45d2bbd7",
+    "Sources/Morrow/Development/ScreenCatalog.swift": "d909254ae0adaa06820fab6d97196acc8637690b05fbef54c901eda45f19e758",
+    "Sources/Morrow/Development/ScreenDescriptor.swift": "616e5d1bbdabe8a59520a00cbd3fb74d1fa04d309c89dc4d831114309732ed65",
+    "Sources/Morrow/Development/SearchPreview.swift": "2c73f8999db61372da5d25561111d1cbf162ef43bc3bfa36de41906cc854a43e",
+    "Sources/Morrow/Development/SettingsPane.swift": "06aca34c042456015558b0748e1bf79acc2f9a911085e68467547a3f5c9e7e80",
+    "Sources/Morrow/Google/GoogleAssociationView.swift": "85ca8c54d5f6c3e25c7e996a798558d030d7e0bf64e6045382751da424410ec4",
+    "Sources/Morrow/Google/GoogleCreationView.swift": "8a0afea86f03f9b1f7960f6b4c92d7cf5e1293b03b823965283d01e4006f82b9",
+    "Sources/Morrow/Google/GoogleEventComposer.swift": "a7be3f0b476fc48795df7f40fd2fade46a7ce1d2d639bf79687e726a85166afb",
+    "Sources/Morrow/Google/GoogleWorkspace.swift": "99e17eca4b3ede4995e91d44e04ac5bcf75e8e3a98ec45b2026c20bec89eb9d7",
+    "Sources/Morrow/Licensing/LicenseFlowView.swift": "e8025c8c831df8069490b903b8abba81de5fbc0c8d366272111b999958fafaed",
+    "Sources/Morrow/Licensing/LicenseKeyField.swift": "7c7ec19d7b68c78f63c9c9291e0d4570a71f1ae015ea56727358a5d63ab0d6a8",
+    "Sources/Morrow/Licensing/LicenseSecureTextField.swift": "bd490a4f58bccd668c4c510bc80815ed2d65af7938aa3ac039763e43952d676c",
+    "Sources/Morrow/Licensing/LicenseWorkspace.swift": "df2e8b3a06984e8c5ca3cf2ae5a226783f4a8395b20efa6a22e3975749d1f3b9",
+    "Sources/Morrow/Local/LocalEventText.swift": "9ff5885f609acba2b0a5812885a093627d878c9b503305fe02600d834bea9c32",
+    "Sources/Morrow/Local/LocalWorkspace.swift": "d17e92a81c2757f15d265609603a634b651ba060525c60c084656498f1fb2c8a",
+    "Sources/Morrow/LocalViews/LocalAgendaView.swift": "9d15f27a9816a22e93e50dfabd8b3f7831591e9dbc66952280a1127d07a7272d",
+    "Sources/Morrow/LocalViews/LocalCalendarToggle.swift": "306a0f4349fed6a6d102de9156d94175935d83642d80c5ec19b598e129acd128",
+    "Sources/Morrow/LocalViews/LocalCalendarView.swift": "e98f8ffe80254d9ff9b5078c9860182b48679b24e0851e9505d8880c3ff32293",
+    "Sources/Morrow/LocalViews/LocalEventDetails.swift": "12feb615db8a571ddb1613d0c3545c288ef06bca341b21b24b5378e28648b11d",
+    "Sources/Morrow/LocalViews/LocalEventRow.swift": "b9612785f0179ad458744e571fca674a9f5458d1101f2ac0074fe9e693d69c93",
+    "Sources/Morrow/LocalViews/LocalNextCard.swift": "3c0b0ed124c26fa757a506772e704a6882c05ea1dd07da8a21673d84d6209707",
+    "Sources/Morrow/LocalViews/LocalOnboardingView.swift": "38e5ece97038af0433d363ae45d45c89a1fcb5825701345fbde3984ac4c2d313",
+    "Sources/Morrow/LocalViews/LocalRoomCard.swift": "0041724461598cb2f21bdeed3127ea73534d0938b72a1ed2c96379ae14969245",
+    "Sources/Morrow/LocalViews/LocalRoomEditor.swift": "245291e30129d7928c054aad7310c515bf948c4382b49fe631cb3e30c1c3a51d",
+    "Sources/Morrow/LocalViews/LocalRoomsView.swift": "e4b93e60dbe820a3c390e1e9737009f75c33322fd8c1264e792425c1f078c9e2",
+    "Sources/Morrow/LocalViews/LocalScreenContent.swift": "5fdbc844ab2a6c84dc59988ce981126a45eef4015b9ec47a648205d86f3a7eb3",
+    "Sources/Morrow/LocalViews/LocalSearchView.swift": "29050c586130ab266a4416ac72787a9da37afa7f2dbe98f648e66d7a15006249",
+    "Sources/Morrow/LocalViews/LocalSettingsView.swift": "6e4d7cce6d09a3ddcf5d0d7eefd1da07dfccfa6d37e6fa8dcaf597c440fe3fe3",
+    "Sources/Morrow/LocalViews/PopoverSearchField.swift": "e0bc8aca7924fcdac83badc95c3dcb7d6c1b816f32ba3d4af221af347c32f798",
+    "Sources/Morrow/Meetings/BrowserCatalog.swift": "0d7cbf61785ff01c331a79213428a94c2e2544831bb25919eb8d43b3d237018a",
+    "Sources/Morrow/Meetings/BrowserLauncher.swift": "067b0d50d3b67da1c4465c98cd6881b155e22dab0f0184f4337d8e74bc0e1fdc",
+    "Sources/Morrow/Meetings/EventRow.swift": "1db9930b6c820a39c76be19d63038cf1a657a48510aa6837048467075ce2c318",
+    "Sources/Morrow/Meetings/MeetingFlowView.swift": "4a5edd5b724f1b8c4275f78cf0eb4a95934844a8606d7720f613ba8c7b8ca869",
+    "Sources/Morrow/Meetings/MeetingWorkspace.swift": "c115d72bad675a151e8ba5e71974d772caf53676c260d4e71a82ddeec08b0bb6",
+    "Sources/Morrow/Meetings/MeetingsView.swift": "8da62993d8c8f72fb5c44c0ef37a8dabfc3394ee2b8d270a65c26b8d4918992c",
+    "Sources/Morrow/Meetings/RoutingSettingsView.swift": "7b60fb22e6ca35a2a159c19e762cbc7b321a2f574269032a57b2b86794ecaf88",
+    "Sources/Morrow/Meetings/UpNextCard.swift": "f5cd6611546bef5329a694056ce18c0749810e3d65d7fb22a07dbef74a748da4",
+    "Sources/Morrow/Presentation/AgendaItem.swift": "9d2590b4d911afd467c96909c31e75e81db31fcea9a0aca58615fb17f515e048",
+    "Sources/Morrow/Presentation/CompanionWindow.swift": "b25e8a1d364300ab25bf51bb10ee41a4d59b8d0da36f9021e7a17681081ddf2f",
+    "Sources/Morrow/Presentation/CompanionWindows.swift": "e3cd78d88a62c3e25bbcca2f1fc69ae6aad5a51f3994ccfa56fb728e67dd2c50",
+    "Sources/Morrow/Presentation/MainTabs.swift": "4cabfdfffd1a7bbee8dfa8c618c762992641faf9475f8a4a0c3a70c0fa657f69",
+    "Sources/Morrow/Presentation/MenuBarController.swift": "36359398e15ff7403c6b469bb4a22163f8928ba1d40fc5094665508c9a2eea17",
+    "Sources/Morrow/Presentation/PopoverRoot.swift": "934092438b1923d7e2889662694a3ff4889b6806066c84fc888ff821b6c0e07e",
+    "Sources/Morrow/Presentation/RoomItem.swift": "20914c908871db675e1da1fc3651a5b867a8567db32288b1d8e2d09b3d166c5c",
+    "Sources/Morrow/Presentation/ScreenContent.swift": "3f448f2ea288fa07ffbed1b0c74590bc7d855dcc970e9fb6105e12734b543bc4",
+    "Sources/Morrow/Presentation/ShellHeader.swift": "8aea7efd3083976a26ffe7d593f3969dad825484837cb62964b49da780f63f34",
+    "Sources/Morrow/Presentation/ShellSurface.swift": "fbb212cb448490b2d1b18f5b5aa37367f6f9c780f6b625259443ae8b7fd4dab0",
+    "Sources/Morrow/Providers/GoogleOAuthClient.swift": "0c2cfd271e93c05233d686a4708a2a0e286c89ba1db6c6a0f240739a1f9cf33e",
+    "Sources/Morrow/Providers/ProviderConnectionView.swift": "050e18054f911076f3ecc35f1294b566c1cce0200b9b96b30b37992d1c34b5c9",
+    "Sources/Morrow/Providers/ProviderWorkspace.swift": "ac699d94c479f3b803d9efc9cddc7c004b2279c9e0989757edcfadce051ef7ce",
+    "Sources/Morrow/Rooms/RoomCard.swift": "f3b045e220c8563701ef18f0f5c050b5954a015c7302abbb66b5729afe8aca25",
+    "Sources/Morrow/Rooms/RoomsView.swift": "15901cc7ececdf1b927e3b4db890eb65475264cec07c0274435d36d7d48501d7",
+    "Sources/Morrow/Rooms/SavedLinkForm.swift": "69959de5d56acfb802d59f090c4aca2a0d0bd363baa40899c1db7d04136d4613",
+    "Sources/Morrow/Settings/SettingsWindowView.swift": "c6ca054a27006ecc8f15f1f7628ba0d25c250a206a22f3a6ab517d3912e7566b",
+    "Sources/Morrow/Shortcuts/GlobalShortcuts.swift": "a2fe2883022a51af37386708f93078655dd6424932874341cebb8e748639a241",
+    "Sources/Morrow/Shortcuts/ShortcutSettingsView.swift": "0a3fd5470a9774bdad07bb85054a96668520e2e520ab16e8d9e8e4e93fe7c10c",
+    "UITests/AccessibilityUITests.swift": "1fc6a50e9a0b702abd16ef8d706c555fd5b79fab7b2b0ba75213e2e0343512a7",
+    "UITests/AppearanceUITests.swift": "cef7f491ac05896a262ee730c2fa2fdc4998eff2b8bef80e7a2b4c18af9f68bd",
+    "UITests/MorrowShellUITests.swift": "228588b6b4b44da1727314f2865d994b0e488d1aa5c03bd881d6af875b350e04",
+    "UITests/MorrowUITestCase.swift": "027aabbe06e3eed5b0a026f9e583c54d9f65166c6caaf5e10d75d91723952137",
+    "UITests/Phase02UITests.swift": "4fca1d222afdb6e4401db4556d34865e485b964218d5277c772ebce01eb6e971",
+    "UITests/Phase03UITests.swift": "9e9a9709667b246b3e50a70c4f68ac1e2e5c7c56a6d225adc2cd4fe8867b3ca1",
+    "UITests/Phase04UITests.swift": "6c5dceb365628cd2cfd4473049ad14a0f9224e231eed3cb9c6049319f7d995da",
+    "UITests/Phase05UITests.swift": "47d3ad3334a83a448b4cd3364d96a61b1fbff2c9ff79bec08d6a2c2c689c866e",
+    "UITests/Phase06UITests.swift": "d1331f7f5e6dad9c1d96dcf3fe1b675a14ffd7eb5544f42be7ec0e6d27950420",
+    "UITests/PopoverTestSupport.swift": "dcb0588242234413eb49cb3a5e8d6254e6d3a59133559dba74a69c7a03a92065",
+    "UITests/ScreenGalleryUITests.swift": "3a308fbbdccf0c4c52230138ff9ee26adf6648dcce3930d856704980dbed278d",
+    "UITests/VoiceOverUITests.swift": "329d6e0f813e9f1f7be9ffc1ecc1fc7b5f95df248d31f4e0acdee2c86037b904",
+    "scripts/check_local_secret_exclusion.py": "c7bb9f826bc5d736ac9a98115d5f6b59911d2ed0eb3fb7bb734f4418a7b8be60",
+    "scripts/verify_phase06.py": "6170d2357176861b4f5fe86a4dfcc67ca83c56e8ce0c3866a5a2a0af11901292"
+  },
+  "build_artifacts": {
+    "build/Phase06Signed/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow": "0561ce91ee3274114fcc7fb8d99338efe37e51e34045275c269da3340eafcadc",
+    "build/Phase06Signed/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow.debug.dylib": "9a20dc6886fe60b223bd344c0787ac5b1579131048359e6df5e5d09bc0278e4a",
+    "build/Phase06Release/Build/Products/Release/Morrow.app/Contents/MacOS/Morrow": "ee8a2b7c067e35a8db2f2c31b8f92a5bb9d9df17253caca84c9e269aecdd8e29"
+  },
+  "ui_bundles": [
+    "build/phase06/UI-regressions.xcresult",
+    "build/phase06/UI-license-regression.xcresult"
+  ],
+  "checks": [
+    {
+      "name": "phase-boundary",
+      "status": "passed",
+      "evidence": "Phase 07 through 12 remain not started; Google Meet only."
+    },
+    {
+      "name": "approved-inputs-unchanged",
+      "status": "passed",
+      "evidence": "34 original hashes unchanged"
+    },
+    {
+      "name": "dodo-licensing-preserved",
+      "status": "passed",
+      "evidence": "18 licensing source hashes unchanged from Phase 05"
+    },
+    {
+      "name": "core-tests",
+      "status": "passed",
+      "evidence": {
+        "log": "build/phase06/core-tests.log",
+        "tests": 128,
+        "suites": 18,
+        "skipped": 1,
+        "dodo_live_acceptance": false
+      }
+    },
+    {
+      "name": "seven-google-ui-scenarios",
+      "status": "passed",
+      "evidence": {
+        "testInstantMeetCopyAndExplicitSaveRoomStayInPopover": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testDirectGoogleAgendaWorksWithAppleCalendarPermissionDenied": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testOptionalMeetConsentPreservesReadConnectionAndReturnsToCreation": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testUnknownInstantResultDoesNotOfferBlindRetry": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testCalendarTimeoutFindsExistingEventAndThenEditsTheSameEvent": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testPendingConferenceCanBeCheckedWithoutCreatingAnotherEvent": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "testWriteDenialKeepsConnectionAndOffersTheDraft": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        }
+      }
+    },
+    {
+      "name": "four-prior-phase-regressions",
+      "status": "passed",
+      "evidence": {
+        "Phase02UITests/testSavedLinksCreateRestartEditDeleteWithCalendarDenied()": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "Phase03UITests/testCancelAuthorizationKeepsEmptyAccountsAndStaysInPopover()": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "Phase04UITests/testMultipleLinksChooseAndRememberAcrossRestart()": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-regressions.xcresult"
+        },
+        "Phase05UITests/testPurchaseCheckoutCancelAndFailureStayCompact()": {
+          "result": "Passed",
+          "bundle": "build/phase06/UI-license-regression.xcresult"
+        }
+      }
+    },
+    {
+      "name": "debug-build",
+      "status": "passed",
+      "evidence": "build/Phase06Signed/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow"
+    },
+    {
+      "name": "release-build",
+      "status": "passed",
+      "evidence": "build/phase06/release-final.log"
+    },
+    {
+      "name": "universal-release",
+      "status": "passed",
+      "evidence": "x86_64 arm64"
+    },
+    {
+      "name": "release-excludes-google-fixtures",
+      "status": "passed",
+      "evidence": "Debug fixture selectors and server excluded"
+    },
+    {
+      "name": "google-api-enablement",
+      "status": "passed",
+      "evidence": "build/phase06/enabled-services-after.txt; this is service enablement, not user consent."
+    },
+    {
+      "name": "observed-development-consent-configuration",
+      "status": "passed",
+      "evidence": "Observed development-scope save; docs/phase-06/google-console-configuration.json and its screenshot hash. A later native read grant is recorded separately; no public submission."
+    },
+    {
+      "name": "native-appauth-boundaries",
+      "status": "passed",
+      "evidence": {
+        "bounded_loopback": true,
+        "fresh_state": true,
+        "invalid_state_rejected": true,
+        "no_network_token_exchange": true,
+        "pkce_s256": true,
+        "valid_callback_accepted": true,
+        "wrong_redirect_rejected": true
+      }
+    },
+    {
+      "name": "native-data-protection-keychain",
+      "status": "passed",
+      "evidence": {
+        "checks": {
+          "keychain_add_read": true,
+          "keychain_scoped_delete": true,
+          "keychain_update_read": true
+        },
+        "final_delete_lookup_status": -25300,
+        "report": "build/phase06/native-provider-probe-signed.json"
+      }
+    },
+    {
+      "name": "real-google-read-and-keychain-restart",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase06/native-read-restart.json",
+        "accounts": 2,
+        "calendars": 4,
+        "read_only": true
+      }
+    },
+    {
+      "name": "native-dodo-test-activation-restart",
+      "status": "passed",
+      "evidence": "Actual purchased sandbox key, native Keychain, and real Dodo validation; no bypass."
+    },
+    {
+      "name": "real-google-multi-account-create-edit-invite",
+      "status": "passed",
+      "evidence": "Native UI create/edit, real Google GET after restart, and invited Calendar copy in the second account. Email delivery is not asserted."
+    },
+    {
+      "name": "real-google-expiry-and-revocation-recovery",
+      "status": "passed",
+      "evidence": {
+        "refresh_report": "build/phase06/native-read-restart.json",
+        "human_observed_recovery_screenshots": [
+          "build/phase06/secondary-google-revoked.png",
+          "build/phase06/secondary-google-restored.png"
+        ]
+      }
+    },
+    {
+      "name": "native-read-preserves-retained-draft",
+      "status": "passed",
+      "evidence": "build/phase06/native-read-restart.json; both new draft-preservation regression cases fail before the store fix and pass after it."
+    },
+    {
+      "name": "real-google-insert-response-loss-reconciliation",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase06/native-timeout-reconciliation.json",
+        "failure_injection": "The real insert succeeds, then its response is discarded locally."
+      }
+    },
+    {
+      "name": "live-granular-scope-denial",
+      "status": "pending",
+      "evidence": "Controlled denial tests pass. Native cancellation and wrong-account rejection are observed; a live granular-scope denial is not asserted."
+    },
+    {
+      "name": "real-oauth-review-demonstration",
+      "status": "pending",
+      "evidence": "Recording requires the signed native client and real eligible test accounts."
+    },
+    {
+      "name": "public-google-approval",
+      "status": "pending",
+      "evidence": "Phase 10; no public submission made."
+    },
+    {
+      "name": "credential-exclusion",
+      "status": "passed",
+      "evidence": {
+        "passed": true,
+        "values_omitted": true,
+        "checked_at": "2026-11-24T09:19:50.252842+00:00",
+        "candidate_and_binary_files_checked": 1583,
+        "matching_paths": {
+          "google_desktop_client_secret": [],
+          "actual_sandbox_license_key": []
+        },
+        "scope": "Known Desktop client secret and purchased sandbox license key in nonignored repository files and exact Debug/Release binaries.",
+        "binary_sha256": {
+          "build/Phase06Signed/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow": "0561ce91ee3274114fcc7fb8d99338efe37e51e34045275c269da3340eafcadc",
+          "build/Phase06Signed/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow.debug.dylib": "9a20dc6886fe60b223bd344c0787ac5b1579131048359e6df5e5d09bc0278e4a",
+          "build/Phase06Release/Build/Products/Release/Morrow.app/Contents/MacOS/Morrow": "ee8a2b7c067e35a8db2f2c31b8f92a5bb9d9df17253caca84c9e269aecdd8e29"
+        },
+        "google_desktop_client_secret_absent": true,
+        "actual_sandbox_license_key_absent": true
+      }
+    }
+  ],
+  "implementation_checks_passed": true,
+  "phase_acceptance_complete": false
+}

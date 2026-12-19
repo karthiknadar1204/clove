@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-23",
+  "repository": "https://github.com/karthiknadar1204/clove.git",
+  "working_product_name": "Morrow",
+  "repository_name": "clove",
+  "brand_name_finalized": false,
+  "development_bundle_id": "com.karthiknadar.clove.dev",
+  "bundle_id_status": "Local development choice only. Not registered with Apple and not a release identifier.",
+  "deployment": {
+    "minimum_macos_proposed": "14.0",
+    "architectures_proposed": [
+      "arm64",
+      "x86_64"
+    ],
+    "shipping_support_confirmed": false,
+    "release_requirement": "Verify runtime behavior on supported macOS versions and both hardware targets before promising compatibility."
+  },
+  "design": {
+    "form": "menu-bar",
+    "approved": true,
+    "screen_count": 64,
+    "reference_width_points": 432,
+    "light_accent": "#6b57cf",
+    "dark_accent": "#bcaaff",
+    "primary_sections": [
+      "Meetings",
+      "Calendar",
+      "Saved links"
+    ],
+    "prototype": "docs/spec/design/Approved-Menu-Bar-Prototype.html",
+    "screen_map": "docs/spec/references/screen-map.json",
+    "additional_license_states_require_visual_review": true,
+    "quick_tasks": "In-popover at 432 points; compact forms and progressive disclosure",
+    "latest_interaction_decision": "docs/phase-02/menu-bar-design-update.md",
+    "provider_scope_decision": "docs/phase-04/scope-and-architecture.md"
+  },
+  "architecture": {
+    "version": "dodo-license-keys-v2",
+    "language": "Swift",
+    "ui": [
+      "SwiftUI",
+      "AppKit"
+    ],
+    "local_database": "SQLite",
+    "secret_storage": "Keychain",
+    "preferences": "UserDefaults",
+    "cloud_database": null,
+    "app_account": false,
+    "app_login": false,
+    "custom_license_server": false,
+    "custom_signed_receipts": false,
+    "provider_connections_preserved": true,
+    "providers": [
+      "EventKit",
+      "Google Calendar",
+      "Google Meet",
+      "Zoom",
+      "Microsoft Graph"
+    ],
+    "initial_meeting_provider": "Google Meet only"
+  },
+  "commercial": {
+    "price_usd": 9,
+    "billing": "one-time",
+    "license_authority": "Dodo Payments",
+    "checkout": "Dodo-hosted static payment link",
+    "fulfillment": "Automatic License Key entitlement",
+    "activation": "Public /licenses/activate with business and product binding",
+    "validation": "Public /licenses/validate with license key and activation instance",
+    "deactivation": "Public /licenses/deactivate for the current installation",
+    "merchant_credentials_in_app": false,
+    "license_duration": "No expiration",
+    "active_mac_limit": 2,
+    "network_offline_grace_days": 30,
+    "current_environment": "Dodo test mode only"
+  },
+  "unresolved_policies": {
+    "activation_limit": {
+      "status": "approved",
+      "active_macs": 2
+    },
+    "offline_grace": {
+      "status": "approved",
+      "days": 30,
+      "requires_previous_successful_online_check": true
+    },
+    "license_duration": {
+      "status": "approved",
+      "duration": "No expiration"
+    },
+    "trial": "undecided",
+    "included_updates": "undecided",
+    "refund_policy": "undecided",
+    "support_commitment": "undecided"
+  },
+  "distribution": {
+    "initial_design": "Direct Mac download with signing and notarization",
+    "website_strategy": "One shared brand domain with separate app pages",
+    "website_phase": "10",
+    "app_store": "Later decision with a separate compliant purchase and update assessment"
+  },
+  "phase_boundary": "06"
+}

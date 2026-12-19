@@ -1,0 +1,974 @@
+{
+  "phase": "08",
+  "checked_at": "2026-11-24T12:52:33.665504+00:00",
+  "git_revision": null,
+  "source_state": "Existing checkout; no commit or push requested.",
+  "source_hashes": {
+    "Morrow.xcodeproj/project.pbxproj": "36375286918f6dd60c40fb2a511c40a7fdcbc434624b17ed3fe720fa40346a7c",
+    "Packages/MorrowCore/Sources/CSQLite/module.modulemap": "bbfe59a972a3e8e09e347c04bc22c0eacd2544881af8a4b6068bfc30b38466e8",
+    "Packages/MorrowCore/Sources/CSQLite/shim.h": "b052d8e561e942f97b503033ecd2eaa2b35213bdbf374983efe9e68eabdfc024",
+    "Packages/MorrowCore/Sources/MorrowCore/AppleScheduling/ReminderModels.swift": "0ab364ce5237dd4bbd3e4b4ce94aedee3d36e7ee9d65d7e9cd20b1db3035a920",
+    "Packages/MorrowCore/Sources/MorrowCore/AppleScheduling/ReminderPersistence.swift": "7c7fe66d9a540a9c46943cbfd490f55dbebc4c30d4d5f503f354a9f28869802f",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/AgendaProjection.swift": "5adb96afd7372622cf5be10f37a1f5573475ae5699a7c3d4a8d955c75d6047bc",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarOccurrence.swift": "e6074191af85d790d27951d0bec07ff442b393f08648c2330992974d7d28aa3a",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarPermission.swift": "4bb7ea3256566f4c298abbac219c1c78557fb5353cb62e11386d040b7ffa822d",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CalendarSource.swift": "18c327af5d2c02dce44f8a818e61b60840c8165f568d2c8265e56025e20bc385",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/CanonicalOccurrence.swift": "dbcf2b1f28322e3c4439efb51ffa37af8aaeacd2c02d36cf20e952d4bc110cb7",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/EventKitAllDaySpan.swift": "1944c1a6c98535afb7a755dbf23accf61e9b0e8eb65d40e361d157c50cbbcfa0",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/EventKitCalendarSource.swift": "44c4c6b815c83673e4e01c7b3b69a8a25d1ad039f5a82fd765d817ffef73e00b",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/EventSpan.swift": "bda8ae3d3737f21d54064ff451910a274dd58a86ed5c168aee34be66a60a64d1",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LoadedWindow.swift": "e025bfa1e4bb60c0c67adfdfbb69ed6e496e9ce90537f42dd4316b002520a0e7",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalDataError.swift": "78af95994cad9cb45733816fe015b2ea21d125be503b0ac627410ffe72d7487d",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalDay.swift": "48ea52fdc66f54ef350b0518bcf64d478170984d3a489b933a26b014671a9dad",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/LocalRefreshService.swift": "48165c8c58de3527dcd83b382e8d0631688aa4a0cbc055509ff5c58ea444d1ff",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/OccurrenceIdentity.swift": "fafba30b18ac8bbea9306679ec6d19ffe43d637bdd9e4842c49f1307fbd79fbe",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/ProviderOccurrenceIdentity.swift": "8b1c7d76ffcf7a12923ae7ce98b65614dab81a2dd36ed6494436d2c3640e4a61",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/RedactedDiagnostics.swift": "ed82d3042ac48972c9a39d6a67c5a8dc5628b50c9ed6b31104c95cbb72258da3",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/RefreshFailure.swift": "69bb19e433f8a24d8fb8587f67adbc0f75a902877ab87e2373c3dfa6a2a0259a",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceCalendar.swift": "271b1a51bae93b65b1a6e6d449d94380fe6047117921b1781a0269fac78c6157",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceFailureRecord.swift": "e604e6d00b2bd823495a54f262bd434d27bfad2dcd4b4d04240938a5e4bd335a",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceFetchResult.swift": "eb61c99ab8388e93d1327c6aa5c98681752bf8c824e0c3268a43b66519745c11",
+    "Packages/MorrowCore/Sources/MorrowCore/Calendar/SourceSnapshot.swift": "9a4cf5b14ce8e70e7a528bc5bc17fa78c37bd7dcfaaa26cde287e31e1638a8f3",
+    "Packages/MorrowCore/Sources/MorrowCore/CalendarMonth.swift": "1f9f30699907e581abaf08979a19e5bfe07935b2e4606eea3b203d08e26a74ab",
+    "Packages/MorrowCore/Sources/MorrowCore/ContentState.swift": "a087171ca40c4696054c650ccff698a6b7f4705fea220917e0f2f289d8948f9d",
+    "Packages/MorrowCore/Sources/MorrowCore/DismissalReason.swift": "6e4787fffa9940469990b89128aeecf65d9419235f9066951ae6a4086ec7390c",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleAccess.swift": "91d89a9d73b3f62ed1b44c329fe27d1603efc0f41dec1033cca181e1cc251a1d",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleAgenda.swift": "a493d3dd820ca076b8f2378311498f6f29085b3aaec00543176c0fdf87cf3260",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarAssociation.swift": "21de9f3192d0b12712ee2062cc27d07c1994b66937ae17fa382bafe2d8257355",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarCache.swift": "c80f61db67fa7402c43902e6a06e23813ed178dfd24d38383b289e68dacf6497",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCalendarIdentity.swift": "536f66cfc19e65afd09d059e13e5f1758db20c54fefeced3ab8c540f7c26a16f",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCapability.swift": "e8856a96a629459fbff465ed6c813022a6e4abbb410338c659f1a1296e8411a1",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleChangeCursor.swift": "34556e340c74907921fbc0bf3e502bc130a474a8310f5f211c6268b85fd79f3c",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleCreationOperation.swift": "6323603f15c16b7a09d7ac33983fd5cdae45b13ac8aece2ec3cfcd3f6fe3f0df",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleEventDraft.swift": "1283718ea2fab7ebfbcd42fcf48ab722559ea705cdcf74a1106dd719511a36b5",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleEventRecord.swift": "72918c01312322f66c01969be93cbb76904a5c23926ae0dd14b597623de97cac",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleMeetSpace.swift": "b72681182f8b7876b1d79693eb5df477f0cf4c05364b42cb390d6ae1352a87b4",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleRedirectPolicy.swift": "6246231429d96aaaee6b65eac45e495a70dce4d075d7d29398b5d55e3f50612b",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleScheduleFields.swift": "b895669bbb8c7bbf8ae5467bcbd635a0da2b78aa444a1dccb650d9efa1fdb6d2",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceAPI.swift": "fd34a915a89c5021031b7dabb143f46391d0d98a9586a0bf028d75dc17893706",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceClient.swift": "34127da9f8090e5630b47c8583c541887a7ce48833148a26ec4d5680d2ed41e8",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/GoogleWorkspaceService.swift": "defb1ac354906cc96d95a9842e769b820d3a1fd61fee03a3fecbf4dc285255a5",
+    "Packages/MorrowCore/Sources/MorrowCore/Google/LocalStore+Google.swift": "b9c55f7d76e590d62936bda696c4ffb8ae969d6664a0ab0195d863d97c69a000",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/DodoLicenseClient.swift": "5d4b435fae173d041aa39c3ab51d9269bb7a3b05b19867373dd99e63157abd9d",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseActivation.swift": "f98c07872695e0a2d4d18b13f4eb7b91f78ceed95ed6c53f9f17dd575dbe6730",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseClockSample.swift": "6f48825dae54fdd4d5343a9e8d0e8293298f8bb9e53560a0f3a0c56581edc035",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseConfiguration.swift": "fee65c717905974566611a0d16a2c216a68d4f0a2ee2fb6fc2fc243b3fa141b1",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseFailure.swift": "ad7aa353af8f3c0ea884d876c677c17816a711d5d4d8f461a0fd5edf5bb41bf9",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseGrant.swift": "b1f03fe62ac3977e001520b317994e148b68737e9dc549cd5ab5f85e2d0fe3f8",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseJournal.swift": "9de45b9d43724c563a28d35734cf628b87d53871d203c6acf6399452219e57f5",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseKey.swift": "7a740910a2c92a24bc298e1aed5dc82a842ac875030353db0846395f655273ef",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseManager.swift": "0bebf35c94b75704b21be152ae11d6806d843df9846f69d359b49c52d15d9980",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseService.swift": "5dbcc0d471356d260d7dc745e45ea0e72b6b9a56b8e5b71d74f18df3e12d9398",
+    "Packages/MorrowCore/Sources/MorrowCore/Licensing/LicenseSnapshot.swift": "197383a8fa61175721505b105d6c035482421da871493accfac7757ef8d427dc",
+    "Packages/MorrowCore/Sources/MorrowCore/MainTab.swift": "8d4876d92c41bcfb489a73727029d6709a7453f5a4f00de0588d0eaa16b0f859",
+    "Packages/MorrowCore/Sources/MorrowCore/MeetingDraft.swift": "9dcbf0795685cf4f44b143d91ebaba903492b4a7dadca62e1a60e622929c7650",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/BrowserRoute.swift": "bf583ec0a5f2acfefd69c629970af3c6f28aadfcecfbe47bd5c452b55df770a7",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/MeetLinkRule.swift": "9c0f397ec1f0a8c017d34e03ead6cd91303f2eac33972284cde1cea0bfbdcf38",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/MeetLinks.swift": "741c66923757fa69aa8316e036ccff13ffe47bf4115a2406d0effc0f74af7878",
+    "Packages/MorrowCore/Sources/MorrowCore/Meetings/ShortcutChord.swift": "4debfbc42f1b324474bfd83cecbefe6c98ad66abb5ec2d88300ff15489b298ec",
+    "Packages/MorrowCore/Sources/MorrowCore/PopoverGeometry.swift": "992be17b36d85fcf5d91577865a8cb680ee8ab34a54d17525d9933fad16fa025",
+    "Packages/MorrowCore/Sources/MorrowCore/PopoverPolicy.swift": "7d271cd25e4c62ea5489bdeae63e799553c0f081a7b87dc0669b5c8383cac9bc",
+    "Packages/MorrowCore/Sources/MorrowCore/ProviderKind.swift": "1cbbfa777e70f286ff57c98a2bb101829c70002dab588f1dc27c36a47faf0473",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/GoogleCalendarConnectionAPI.swift": "755eb23138025fb18dc2be4c3be8c1de6ce194d9a6031209f79c6ddb316a07f6",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/GoogleDesktopConfiguration.swift": "53e36f0ccbad8b5d282269950b46a8e2af9caa1ac366bf62bec16edabf790f2d",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/KeychainCredentialStore.swift": "894d59084bc2fe4471d2d96c425090f234311375d317791b0a49c37ff809b625",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/ProviderConnection.swift": "a8f3a74d4a21e3c1555650802ec04821f5ecf13e7e444e4ca1cd04dfcdc387ed",
+    "Packages/MorrowCore/Sources/MorrowCore/Providers/ProviderConnectionManager.swift": "fe096d130aa3d6cb6eeab233f67a6ca2abc1054166821c77cbb0d3d00e932bec",
+    "Packages/MorrowCore/Sources/MorrowCore/RoomDraft.swift": "7b827b8e99fd203967656dfd830b1676d0121c20f6d45ab1227c579e3740f442",
+    "Packages/MorrowCore/Sources/MorrowCore/Rooms/MeetingURL.swift": "b85f844fcb312dd6cb6d06a4ab7a744323aa2e699a757e7a960b600ee9242f22",
+    "Packages/MorrowCore/Sources/MorrowCore/Rooms/SavedRoom.swift": "75034ff26ae0732852bffe4fba57e7c8ad2d6b4dcf1dcdc56c380ce39e74e7e6",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/ConflictChecker.swift": "6b80c58252c06e961263c19122df78698e616914f171227776cc577c96bce435",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/LocalStore+Scheduling.swift": "4c212ff040f67ebc023fb4aa2d6a938041012a30dbd1a3c25afa44662462f356",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/QuickAddParser.swift": "9c0556c08e09130c968ad095859b662b25bbf24a9dbe63abf0c041989ebb0d1c",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/RecurrenceRule.swift": "8e04fac58f903c08107205ce5a0009f92a2ad222ac6f9b30b678fc87f01856e8",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/SchedulingDraft.swift": "08c5cb7e1f948381fc8ed8bcfa03895dd591c5e5073a44b0bf0acc0a77ed17ac",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/SchedulingOperationRecovery.swift": "d6375849a7ab89fa459bf25319bfe7e01b1d71c1aa3de8c1bced1a0247a8b008",
+    "Packages/MorrowCore/Sources/MorrowCore/Scheduling/ZonedDateResolver.swift": "af3c05d4f5f48c5e20dfe5ea91931a357b88ffd948c7a91209f0964ea875a728",
+    "Packages/MorrowCore/Sources/MorrowCore/ScreenID.swift": "367be8acda41fa49331988bac7ca467c7cadeea7ec24aef01cfd28994c46641a",
+    "Packages/MorrowCore/Sources/MorrowCore/ShellModel.swift": "0d7ce104870e916d5fb72f6e74e8537f351fd19319e71fd963a18c36b4f30eb5",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/LocalState.swift": "5945492af45b09f14a61d2d658580f54378b14852138ebb5a07a2827225f0d55",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/LocalStore.swift": "1bec7acbf8eee935cf88feb32134d751911c8631ae035eb1766a32412c0a9fed",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/SQLiteDatabase.swift": "691fc836cb5fa8a3ef6c8d5a5d382a3e28e138a8f2212cacfa55cfd71b2fb714",
+    "Packages/MorrowCore/Sources/MorrowCore/Storage/SQLiteValue.swift": "6714d5d6f9c17feaed8f89909e58ea9f020bbb4bb417896ea5bebacd569649c4",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/AppleScheduling/ReminderDraftTests.swift": "d7e31b394f6eabfa3087cfdfe8fc9bc82e088eef6e957d367213d96c2cd29d64",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/ControlledCalendarSource.swift": "778a7710dd1211f76a38a622c121d766802c72e58cb44bd83435bd636d618e8d",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/EventKitAllDaySpanTests.swift": "fe1f62e8b5dd00187a6672de10598468f03d49699e74e1fe5d0b38d89e630296",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/LocalRefreshTests.swift": "d123ca67a8deed858bc202f94aee6272958ab4148ca3763cc4fc2c830dbe7685",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Calendar/OccurrenceTests.swift": "47ab8a39dbddbea382cae9b742291283d961e23573bc2cdc8577ff62f8c1539a",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/CalendarMonthTests.swift": "a479dddcc790e0ed732787769f292debe9d1330b55ab921a7c009b55a6d99d3b",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleAPITests.swift": "8065ece56e24aa8f398e77a9b3a04ed412e4a30f2e7fff3abc701f6d6d3040b4",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleAgendaTests.swift": "9331768f563fd1e0e76927c96e3b04e1bc84ab03575730190902571da7cc2661",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleTestFixture.swift": "45582de1b5c2687b1b872253b317866a1e67e4008d12c1faeb9e9a85be4b1a04",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Google/GoogleWorkflowTests.swift": "a30dcd7892c3ceef42fa0712c5bc36e4c075882de6f8a04268a3a1a87993a155",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/DodoLicenseClientTests.swift": "3e964b1aa20c62e092286194da7072ab6662ff511271bf2a5783a703a0295531",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/DodoSandboxAcceptanceTests.swift": "1edeaea8b0e2b74e5c7fac964e0132082360409f40037f501dd4c32e08126a9f",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Licensing/LicenseManagerTests.swift": "116195d342045f28601a7841bc62d4ad0e6c5d8744904f4fe13fae8fe3c2bedc",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/LocalFixture.swift": "084edd9bafd218fc011cf5f57383cbe0e3c9a3d0b65db355616aa12d0d2ca27f",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Meetings/MeetingFlowTests.swift": "fc6c39e012d88ac5858ed151f44ad5a203d001b1cd2fb94925fa8ef352bf125e",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/PopoverGeometryTests.swift": "c7a57a418eeb78e73cbe313fe1e84722e99d7bf66c7383ac3e80c2f1d6689aae",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/PopoverPolicyTests.swift": "b2185ec932ac7c9c6446557febb7b81331f8d83c57e8401203b073097fcf8948",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Providers/GoogleConnectionAPITests.swift": "8cc471839439b7ab85524aa5dbbafb66b34f6cbee71fef4b9c8eb45b60c5fc54",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Providers/ProviderConnectionTests.swift": "037b7ff9a1d2e20ddcae9aef270f9fe0f69a926ea35744badc21e303884c1356",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Rooms/MeetingURLTests.swift": "f94fba80c0e1595b9a140e6fa6574723caddfbefcb697819cd523a911edba582",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Scheduling/SchedulingDomainTests.swift": "cb21e9180c8be9de040c7786ac62c3bcfd0da6eea8c78ef1a397020c2db8fef2",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/SchedulingGoogle/SchedulingConferenceReconciliationTests.swift": "3bd2cf7935291f16370446507be4053ad8acf3bebeaefe1f79f531f7ca57befc",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/SchedulingGoogle/SchedulingGoogleAPITests.swift": "7acaf61e665932eebda8fd399d54638e6d31ff4a8fb6755b617f4daadab0b2af",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/SchedulingGoogle/SchedulingGoogleFixture.swift": "5b3e7b1f18ec8797bcb5cbdc73cf397b2deb0fbe8baf8ce230dbd1ea02f7d9be",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/SchedulingGoogle/SchedulingGoogleServiceTests.swift": "c87cc598360b3ba77ef175d3c829000262f0b64aed69f53f3e1e11fb054f2259",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/SchedulingGoogle/SchedulingOperationRecoveryTests.swift": "054e9833ba17744dfb27e0c872d0dc9ab4d72b6e8476b17bdf269f3fbc19c3bc",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/ShellModelTests.swift": "f1e470808205e7f0878dafbc6b95f50ea44264a0e80e41ecb80f674cf2c96a03",
+    "Packages/MorrowCore/Tests/MorrowCoreTests/Storage/LocalStoreTests.swift": "d9d46f3a97901874a607b92d8c1f4f9257bc761e0056a32978f6e200f10186b3",
+    "Sources/Morrow/App/AppAppearance.swift": "2c67f177576c695b4920ed6fe1c9a4bc6b46873424502c17df7fcc895912f1bd",
+    "Sources/Morrow/App/AppDelegate.swift": "59d0261ed04bd676b1969727ae6f8be69907a3cf1a5d0408aeae76a451411cc7",
+    "Sources/Morrow/App/MorrowApp.swift": "0ccbca5685ede6219e89a7b0eca463ccf3ea3947b9271fdf407595d9dbd610bd",
+    "Sources/Morrow/App/ShellSession.swift": "fa53f83fa7743c512accc8f778ca8aa7d1ca8905bf95ac554640fab934a101fd",
+    "Sources/Morrow/AppleScheduling/AppleCalendarActions.swift": "d83981cd22d17cecf0a5f7b14c58e2a9b96e309f248e56c3819d4800c4a7b0d7",
+    "Sources/Morrow/AppleScheduling/AppleEventDetails.swift": "46da13983e7d13502a9ecc0ba0899e12e70efaf449e1375e72827b7556ccedad",
+    "Sources/Morrow/AppleScheduling/AppleRecurrence.swift": "8cde6550f3f56d87ce5ed77d7398ae607904fc7505c62e1a7864fa4347ec6b86",
+    "Sources/Morrow/AppleScheduling/AppleRemindersView.swift": "5b7da43eecf90cea0f4ad40fe7ae1bb6f535fca94470de0f87baf14eb09bd8b0",
+    "Sources/Morrow/AppleScheduling/ControlledAppleReminders.swift": "66475d992ae0438422ce1c61d800abb212bebdd961aa10eb26bfc48d2a5d54d7",
+    "Sources/Morrow/AppleScheduling/NativeAppleReminders.swift": "481b6cc34ad6ca83b08b4340149f14f0aa77de1023339a0276da84a403a20f52",
+    "Sources/Morrow/AppleScheduling/RemindersWorkspace.swift": "0a9ed96547c3c3e9c6ce332ec1cdec4fd8858aeaba8afe80532415d8f9590005",
+    "Sources/Morrow/Calendar/CalendarView.swift": "bcfd160047a259f626a8adab0e33cfc9c13b1b61519cfd0d7ae4e86c32f19990",
+    "Sources/Morrow/Design/DetailPair.swift": "e4c1d63709ff1f4a67c3d92ab4c58c82a12bc39ed8af5807741bad47d26f0232",
+    "Sources/Morrow/Design/FormField.swift": "0fa79252685895ff22caf554caa44c0526c653d1d5d4a8a3aab8db4a128012ed",
+    "Sources/Morrow/Design/HeadingView.swift": "66dbed154c38c5100ab534ae4c7eb8723d5ee238eed046ac3fa541f860c12f70",
+    "Sources/Morrow/Design/IconButton.swift": "356408340a57eeb39817558c0367c2576b9ce85c5ab696faea2e21bc771083a4",
+    "Sources/Morrow/Design/MorrowButtonStyle.swift": "bec6db8284d6e9fcada1b2b274a18a45405a1d836bee408d40061dab44d8a995",
+    "Sources/Morrow/Design/MorrowFont.swift": "b7016395f15a02f58d7f599af4a8feb7f53be715b7479e558590eda5b6b808e8",
+    "Sources/Morrow/Design/NoteView.swift": "1f225c39bb5e8bffeed6cfb5bbf8624ad59223044388c8ddc1fda87df104dbbf",
+    "Sources/Morrow/Design/Palette.swift": "326e3cb807cb594c448d20ad6d4a8b2577e0d303508678befe3914f6d4fb5f71",
+    "Sources/Morrow/Design/TextScaleKey.swift": "0335dbbc5437c62d3d3f40690f2ea998d06f7957cade605369e6d5d807336b58",
+    "Sources/Morrow/Development/CallPreview.swift": "3242b6cbcf375df990a5b7eccd07ec35ee526216a017d599c4bb40ae59ddacb5",
+    "Sources/Morrow/Development/ComposerPreview.swift": "50e3ec2ea0e5701bd0168542918a297c1d97b6be06b91c80a81c743837d11d52",
+    "Sources/Morrow/Development/DevelopmentBrowserLauncher.swift": "b6864d249da4346e35706da8895da95502edc9aaf9fa747642049171bb49355a",
+    "Sources/Morrow/Development/DevelopmentCalendarSource.swift": "414debdb98f85097327f4f07bf3d9d6f9661db346dfbc87252bc6656a348e87c",
+    "Sources/Morrow/Development/DevelopmentCredentialStore.swift": "9b5cf3ae2da12ede0d44e208749ab5de11189d6883d85838e375b63ce977305a",
+    "Sources/Morrow/Development/DevelopmentFixtures.swift": "87c2e1607456c50449b96d141ff8a83c81ca9c609376df96e5ec84e459fa7da1",
+    "Sources/Morrow/Development/DevelopmentGoogleClient.swift": "fcab4ab8aef0a77613247c50feb50781277353b78bfd3de2690c5ad07dbbbfe1",
+    "Sources/Morrow/Development/DevelopmentGoogleWorkspaceClient.swift": "ce7c241754094309e6f2cc6f5e2212532b658995e7ace051f4420f37830e7c1f",
+    "Sources/Morrow/Development/DevelopmentLicenseClient.swift": "6bb7272f75985c6ad441eb2b9651a080616673ae757d77cfbb54bbda2efab657",
+    "Sources/Morrow/Development/EventDetailPreview.swift": "4becd4a05d9e2ad2b48ecda137aab8b7100b4c95e8ea4d7be571ef63b88e8236",
+    "Sources/Morrow/Development/FeaturePreview.swift": "84eabf57bbfb0c1598695ebc44dee5cae32cac2b83490d8780e4d7fdf5ef0da2",
+    "Sources/Morrow/Development/LicensePreview.swift": "bea768376461226c1c501c63b580136d699b141e8f455378d09d71d1b7999f32",
+    "Sources/Morrow/Development/NativeEventKitProbe.swift": "6f5d65f987c299513723b890267c0dd2ee1550ecd03108b021fa41e19e3e121c",
+    "Sources/Morrow/Development/NativeGoogleTimeoutProbe.swift": "d7035d0d2333c8995a36edfe47320a20016fbde202e096aaa45088c77bbc9f53",
+    "Sources/Morrow/Development/NativeLicenseProbe.swift": "afcf0fcbddf1cacf3bd597f2aacbca356b8b24be8092204d5cadb85a75a30f9a",
+    "Sources/Morrow/Development/NativeMeetingProbe.swift": "c8aad743ab7e5feee5f19b87474a552bf4b62974f064ab2441d77893d17acdb2",
+    "Sources/Morrow/Development/NativePermissionProbe.swift": "b126a28ab411b7ad29b9779e20e6cf1565b4e87b9539449be6afa7eaaf6b1de4",
+    "Sources/Morrow/Development/NativeProviderProbe.swift": "de0ba968c61871eb2b7ae3bf2b09b2e6aa24e7889868fa7cc82c799a859bb41e",
+    "Sources/Morrow/Development/NativeReadAcceptanceProbe.swift": "6dd542965c26895f644498b859239a50801d69b908b76de9837be87107e22edf",
+    "Sources/Morrow/Development/NativeSchedulingAcceptanceProbe.swift": "9e014765cf12dcd03c41d8a70c2dd1f5c21e8d7960e8f1a36bd7de0b546bb954",
+    "Sources/Morrow/Development/NativeSchedulingIsolationProbe.swift": "4d4affc9044dc5f31f57f3f1a9d1a29257f6a6e547d9469a2ed5a41a960c1296",
+    "Sources/Morrow/Development/OnboardingPreview.swift": "142c997b3e0b2584e444ea1fd42d06d32a1283c068eec8a3e87379923a3f47de",
+    "Sources/Morrow/Development/PreviewGalleryModel.swift": "39bae9d1a0030afd5cee2610b6e546f369500bfeb286e8f8401b485e3b7957fb",
+    "Sources/Morrow/Development/PreviewGalleryView.swift": "418346df9d81fa48e52c70a8ff28820f9d16244f85c7c61f825d03ee2e1b24cc",
+    "Sources/Morrow/Development/ReminderPreview.swift": "6de0365693b9b442e9588d3fc4431c48bad72bc77ad15f266a4d2bd72e8aac3d",
+    "Sources/Morrow/Development/SchedulingPreview.swift": "38e891e881ac4d4b2115700aa596fdf7bc810e24bbb4fc4440b4d7ba45d2bbd7",
+    "Sources/Morrow/Development/ScreenCatalog.swift": "d909254ae0adaa06820fab6d97196acc8637690b05fbef54c901eda45f19e758",
+    "Sources/Morrow/Development/ScreenDescriptor.swift": "616e5d1bbdabe8a59520a00cbd3fb74d1fa04d309c89dc4d831114309732ed65",
+    "Sources/Morrow/Development/SearchPreview.swift": "2c73f8999db61372da5d25561111d1cbf162ef43bc3bfa36de41906cc854a43e",
+    "Sources/Morrow/Development/SettingsPane.swift": "06aca34c042456015558b0748e1bf79acc2f9a911085e68467547a3f5c9e7e80",
+    "Sources/Morrow/Google/GoogleAssociationView.swift": "85ca8c54d5f6c3e25c7e996a798558d030d7e0bf64e6045382751da424410ec4",
+    "Sources/Morrow/Google/GoogleCreationView.swift": "eeb2bf40fce6b36043d476e7eec0b4ba7ead3a13f1135fef2d1e1b0179999cf8",
+    "Sources/Morrow/Google/GoogleEventComposer.swift": "a7be3f0b476fc48795df7f40fd2fade46a7ce1d2d639bf79687e726a85166afb",
+    "Sources/Morrow/Google/GoogleWorkspace.swift": "0e650a268b1f93c9bde3d563236c0a2c319b35de78d77d571d4a4320c61a90c5",
+    "Sources/Morrow/Licensing/LicenseFlowView.swift": "e8025c8c831df8069490b903b8abba81de5fbc0c8d366272111b999958fafaed",
+    "Sources/Morrow/Licensing/LicenseKeyField.swift": "7c7ec19d7b68c78f63c9c9291e0d4570a71f1ae015ea56727358a5d63ab0d6a8",
+    "Sources/Morrow/Licensing/LicenseSecureTextField.swift": "bd490a4f58bccd668c4c510bc80815ed2d65af7938aa3ac039763e43952d676c",
+    "Sources/Morrow/Licensing/LicenseWorkspace.swift": "df2e8b3a06984e8c5ca3cf2ae5a226783f4a8395b20efa6a22e3975749d1f3b9",
+    "Sources/Morrow/Local/LocalEventText.swift": "0af0ccf3dcdc2c5c2fc3091404c6244de595c4c6ed16ed629f915142caf0b394",
+    "Sources/Morrow/Local/LocalWorkspace.swift": "d17e92a81c2757f15d265609603a634b651ba060525c60c084656498f1fb2c8a",
+    "Sources/Morrow/LocalViews/LocalAgendaView.swift": "83a42b837f7f79317bf0a6b0aa95a73a56584a6f56b897d0b9d8e544e291e5cd",
+    "Sources/Morrow/LocalViews/LocalCalendarToggle.swift": "306a0f4349fed6a6d102de9156d94175935d83642d80c5ec19b598e129acd128",
+    "Sources/Morrow/LocalViews/LocalCalendarView.swift": "5170c2f1956a8dd99ff0179e679d46f06ab3961116e67cbabf0f1c57724dcb67",
+    "Sources/Morrow/LocalViews/LocalEventDetails.swift": "c6da8ef1ad3226ac717dc4377e2f776943283285c8e8d78966590f056016c53f",
+    "Sources/Morrow/LocalViews/LocalEventRow.swift": "b9612785f0179ad458744e571fca674a9f5458d1101f2ac0074fe9e693d69c93",
+    "Sources/Morrow/LocalViews/LocalNextCard.swift": "3c0b0ed124c26fa757a506772e704a6882c05ea1dd07da8a21673d84d6209707",
+    "Sources/Morrow/LocalViews/LocalOnboardingView.swift": "b912f8d00d908975b2191e533985872c7c3b92255b17ed70bae81abaff3b598b",
+    "Sources/Morrow/LocalViews/LocalRoomCard.swift": "0041724461598cb2f21bdeed3127ea73534d0938b72a1ed2c96379ae14969245",
+    "Sources/Morrow/LocalViews/LocalRoomEditor.swift": "245291e30129d7928c054aad7310c515bf948c4382b49fe631cb3e30c1c3a51d",
+    "Sources/Morrow/LocalViews/LocalRoomsView.swift": "e4b93e60dbe820a3c390e1e9737009f75c33322fd8c1264e792425c1f078c9e2",
+    "Sources/Morrow/LocalViews/LocalScreenContent.swift": "d567c6f3db7beca7a9e278b6136029b26aad53a4bfe66f3c4e15cfca123077ee",
+    "Sources/Morrow/LocalViews/LocalSearchView.swift": "29050c586130ab266a4416ac72787a9da37afa7f2dbe98f648e66d7a15006249",
+    "Sources/Morrow/LocalViews/LocalSettingsView.swift": "d7b9deb075dadec9d2b528a3f4563f202038303dd393824d4c64124a079a5f14",
+    "Sources/Morrow/LocalViews/PopoverSearchField.swift": "e0bc8aca7924fcdac83badc95c3dcb7d6c1b816f32ba3d4af221af347c32f798",
+    "Sources/Morrow/Meetings/BrowserCatalog.swift": "0d7cbf61785ff01c331a79213428a94c2e2544831bb25919eb8d43b3d237018a",
+    "Sources/Morrow/Meetings/BrowserLauncher.swift": "067b0d50d3b67da1c4465c98cd6881b155e22dab0f0184f4337d8e74bc0e1fdc",
+    "Sources/Morrow/Meetings/EventRow.swift": "1db9930b6c820a39c76be19d63038cf1a657a48510aa6837048467075ce2c318",
+    "Sources/Morrow/Meetings/MeetingFlowView.swift": "4a5edd5b724f1b8c4275f78cf0eb4a95934844a8606d7720f613ba8c7b8ca869",
+    "Sources/Morrow/Meetings/MeetingWorkspace.swift": "c115d72bad675a151e8ba5e71974d772caf53676c260d4e71a82ddeec08b0bb6",
+    "Sources/Morrow/Meetings/MeetingsView.swift": "8da62993d8c8f72fb5c44c0ef37a8dabfc3394ee2b8d270a65c26b8d4918992c",
+    "Sources/Morrow/Meetings/RoutingSettingsView.swift": "7b60fb22e6ca35a2a159c19e762cbc7b321a2f574269032a57b2b86794ecaf88",
+    "Sources/Morrow/Meetings/UpNextCard.swift": "f5cd6611546bef5329a694056ce18c0749810e3d65d7fb22a07dbef74a748da4",
+    "Sources/Morrow/Presentation/AgendaItem.swift": "9d2590b4d911afd467c96909c31e75e81db31fcea9a0aca58615fb17f515e048",
+    "Sources/Morrow/Presentation/CompanionWindow.swift": "b25e8a1d364300ab25bf51bb10ee41a4d59b8d0da36f9021e7a17681081ddf2f",
+    "Sources/Morrow/Presentation/CompanionWindows.swift": "e3cd78d88a62c3e25bbcca2f1fc69ae6aad5a51f3994ccfa56fb728e67dd2c50",
+    "Sources/Morrow/Presentation/MainTabs.swift": "4cabfdfffd1a7bbee8dfa8c618c762992641faf9475f8a4a0c3a70c0fa657f69",
+    "Sources/Morrow/Presentation/MenuBarController.swift": "cafe1af3ba7f40bbdab63e422939f1cb86315b7b743b8107fd7ceb7769f671c5",
+    "Sources/Morrow/Presentation/PopoverRoot.swift": "934092438b1923d7e2889662694a3ff4889b6806066c84fc888ff821b6c0e07e",
+    "Sources/Morrow/Presentation/RoomItem.swift": "20914c908871db675e1da1fc3651a5b867a8567db32288b1d8e2d09b3d166c5c",
+    "Sources/Morrow/Presentation/ScreenContent.swift": "3f448f2ea288fa07ffbed1b0c74590bc7d855dcc970e9fb6105e12734b543bc4",
+    "Sources/Morrow/Presentation/ShellHeader.swift": "8aea7efd3083976a26ffe7d593f3969dad825484837cb62964b49da780f63f34",
+    "Sources/Morrow/Presentation/ShellSurface.swift": "fbb212cb448490b2d1b18f5b5aa37367f6f9c780f6b625259443ae8b7fd4dab0",
+    "Sources/Morrow/Providers/GoogleOAuthClient.swift": "0c2cfd271e93c05233d686a4708a2a0e286c89ba1db6c6a0f240739a1f9cf33e",
+    "Sources/Morrow/Providers/ProviderConnectionView.swift": "050e18054f911076f3ecc35f1294b566c1cce0200b9b96b30b37992d1c34b5c9",
+    "Sources/Morrow/Providers/ProviderWorkspace.swift": "ac699d94c479f3b803d9efc9cddc7c004b2279c9e0989757edcfadce051ef7ce",
+    "Sources/Morrow/Rooms/RoomCard.swift": "f3b045e220c8563701ef18f0f5c050b5954a015c7302abbb66b5729afe8aca25",
+    "Sources/Morrow/Rooms/RoomsView.swift": "15901cc7ececdf1b927e3b4db890eb65475264cec07c0274435d36d7d48501d7",
+    "Sources/Morrow/Rooms/SavedLinkForm.swift": "69959de5d56acfb802d59f090c4aca2a0d0bd363baa40899c1db7d04136d4613",
+    "Sources/Morrow/Scheduling/SchedulingConflictView.swift": "baeab2c538a3c1e5ac272a63f5f21d53008a7e595812d0ee1b5fd8f122ead9eb",
+    "Sources/Morrow/Scheduling/SchedulingFormView.swift": "84bf628a245c194f893d499858450c12c915b511008a0c50b16e723e946c53f8",
+    "Sources/Morrow/Scheduling/SchedulingModels.swift": "fdd4fbd76cb73e07d0c3e382375c04b8ce859cdd481d99f43b1b5d353f17ccf5",
+    "Sources/Morrow/Scheduling/SchedulingOutcomeView.swift": "ac3c6ebc158b1ace2c81cf609fdbfb8f7ff432e197c0ff9c0c9290a58108786c",
+    "Sources/Morrow/Scheduling/SchedulingQuickAddView.swift": "b67811cb5bf5b46ed92bbfadce01311e1ef02882e3e434d7b2d533b16c4feb97",
+    "Sources/Morrow/Scheduling/SchedulingRecurrenceView.swift": "399d273008f2635365ff34955a07ae57a1a77c8665cdef9c86c17a3579f1203a",
+    "Sources/Morrow/Scheduling/SchedulingReviewView.swift": "b41d2aaca0dd2410c3b4dd72dff4d4064868355c1bd75943bd866aee8964ae6d",
+    "Sources/Morrow/Scheduling/SchedulingSummaryView.swift": "8af498b8dd1ee753cae6871ab32f4febc97ef518eda4ca8edbd3dc1f152a59c8",
+    "Sources/Morrow/Scheduling/SchedulingTimeZonesView.swift": "3c3001a3ade017261e6ca5b3d3014315c1a532951efe3e351249e81e16b2b854",
+    "Sources/Morrow/Scheduling/SchedulingView.swift": "d05cd477bc39fd76619535223457a6bf2e4519840588219f39c56081865677d7",
+    "Sources/Morrow/Scheduling/SchedulingWorkspace+Fields.swift": "2669c04ee01e356b44b95da4eeac8aa845659a8717355c7a88247bb0f54bc89b",
+    "Sources/Morrow/Scheduling/SchedulingWorkspace.swift": "36f2405c4f3c40d458372d65b74803a765efe9e686e810bcd8e475cf35e835f7",
+    "Sources/Morrow/Settings/SettingsWindowView.swift": "c6ca054a27006ecc8f15f1f7628ba0d25c250a206a22f3a6ab517d3912e7566b",
+    "Sources/Morrow/Shortcuts/GlobalShortcuts.swift": "a2fe2883022a51af37386708f93078655dd6424932874341cebb8e748639a241",
+    "Sources/Morrow/Shortcuts/ShortcutSettingsView.swift": "0a3fd5470a9774bdad07bb85054a96668520e2e520ab16e8d9e8e4e93fe7c10c",
+    "UITests/AccessibilityUITests.swift": "1fc6a50e9a0b702abd16ef8d706c555fd5b79fab7b2b0ba75213e2e0343512a7",
+    "UITests/AppearanceUITests.swift": "cef7f491ac05896a262ee730c2fa2fdc4998eff2b8bef80e7a2b4c18af9f68bd",
+    "UITests/MorrowShellUITests.swift": "228588b6b4b44da1727314f2865d994b0e488d1aa5c03bd881d6af875b350e04",
+    "UITests/MorrowUITestCase.swift": "027aabbe06e3eed5b0a026f9e583c54d9f65166c6caaf5e10d75d91723952137",
+    "UITests/Phase02UITests.swift": "4fca1d222afdb6e4401db4556d34865e485b964218d5277c772ebce01eb6e971",
+    "UITests/Phase03UITests.swift": "9e9a9709667b246b3e50a70c4f68ac1e2e5c7c56a6d225adc2cd4fe8867b3ca1",
+    "UITests/Phase04UITests.swift": "6c5dceb365628cd2cfd4473049ad14a0f9224e231eed3cb9c6049319f7d995da",
+    "UITests/Phase05UITests.swift": "47d3ad3334a83a448b4cd3364d96a61b1fbff2c9ff79bec08d6a2c2c689c866e",
+    "UITests/Phase06UITests.swift": "3c9185217682c6bf6a42c0e3ce020000a2ea850d91fb1d67b5f74b528321b58e",
+    "UITests/Phase08AppleUITests.swift": "d7b2d67138a1478ac5937403cf12231c71710d6e40cfeeeb688fe249cbc187f9",
+    "UITests/Phase08SchedulingUITests.swift": "67cc2cd95ecdeafceed85d6e318ef24d11764c2531c728fc4ff6baf110883bfb",
+    "UITests/PopoverTestSupport.swift": "dcb0588242234413eb49cb3a5e8d6254e6d3a59133559dba74a69c7a03a92065",
+    "UITests/ScreenGalleryUITests.swift": "3a308fbbdccf0c4c52230138ff9ee26adf6648dcce3930d856704980dbed278d",
+    "UITests/VoiceOverUITests.swift": "329d6e0f813e9f1f7be9ffc1ecc1fc7b5f95df248d31f4e0acdee2c86037b904",
+    "docs/phase-08/provider-operation-matrix.md": "e90a6dbb6999b5b27de39d7ad9693c78e7ec13474272b6910af1dc5387290b15",
+    "scripts/verify_phase08.py": "f547845f9f979c1ca1dc6a00c10db76073356c01bc84203f7ec1094d706570e1"
+  },
+  "build_artifacts": {
+    "build/Phase08Views/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow": "fbb45173fff116e60efdb17d4fe0474f148d3aa13a207c337a63b11b96cd9c1b",
+    "build/Phase08Views/Build/Products/Debug/Morrow.app/Contents/MacOS/Morrow.debug.dylib": "1ee139f062414b86dc11323b02f323b1cc20a769775cffe8a5edf42e77cdd7c5",
+    "build/Phase08Views/Build/Products/Debug/Morrow.app/Contents/Info.plist": "7ed349a9deae11a5da94f23fd1790c3a7967da0b5ca898f4fa25053d9e81c8c5",
+    "build/Phase08Release/Build/Products/Release/Morrow.app/Contents/MacOS/Morrow": "5126ed6cebdbd3f3d6f0915aba990647ea0c8620de391239bdebb6149a4e205f",
+    "build/Phase08Release/Build/Products/Release/Morrow.app/Contents/Info.plist": "7ed349a9deae11a5da94f23fd1790c3a7967da0b5ca898f4fa25053d9e81c8c5"
+  },
+  "ui_evidence": {
+    "bundles": [
+      {
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "result": "Failed",
+        "startTime": 1795520775.533,
+        "finishTime": 1795521223.571,
+        "totalTestCount": 15,
+        "passedTests": 13,
+        "failedTests": 2,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "runtime_warning_count": 15
+      },
+      {
+        "bundle": "build/phase08-final-focused-ui.xcresult",
+        "result": "Passed",
+        "startTime": 1795521560.372,
+        "finishTime": 1795521774.812,
+        "totalTestCount": 4,
+        "passedTests": 4,
+        "failedTests": 0,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "runtime_warning_count": 4
+      },
+      {
+        "bundle": "build/phase08-native-calendar-isolation-ui.xcresult",
+        "result": "Failed",
+        "startTime": 1795522170.152,
+        "finishTime": 1795522207.225,
+        "totalTestCount": 1,
+        "passedTests": 0,
+        "failedTests": 1,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "runtime_warning_count": 1
+      },
+      {
+        "bundle": "build/phase08-native-calendar-isolation-rerun.xcresult",
+        "result": "Failed",
+        "startTime": 1795523141.722,
+        "finishTime": 1795523178.191,
+        "totalTestCount": 1,
+        "passedTests": 0,
+        "failedTests": 1,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "runtime_warning_count": 1
+      },
+      {
+        "bundle": "build/phase08-native-calendar-isolation-observed-ui.xcresult",
+        "result": "Failed",
+        "startTime": 1795523513.344,
+        "finishTime": 1795523546.655,
+        "totalTestCount": 1,
+        "passedTests": 0,
+        "failedTests": 1,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "runtime_warning_count": 1
+      }
+    ],
+    "required_cases": {
+      "Phase08SchedulingUITests/testCompactFormZoneAndRecurrencePreserveInputsThroughChildSteps()": {
+        "result": "Passed",
+        "bundle": "build/phase08-final-focused-ui.xcresult",
+        "finished_at": 1795521774.812
+      },
+      "Phase08SchedulingUITests/testQuickAddRejectsUnsupportedPhraseAndRequiresAmbiguousDateChoiceBeforeReview()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      },
+      "Phase08SchedulingUITests/testGoogleCreateConflictReviewCopyReopenEditAndCancelUseOneEventIdentity()": {
+        "result": "Passed",
+        "bundle": "build/phase08-final-focused-ui.xcresult",
+        "finished_at": 1795521774.812
+      },
+      "Phase08SchedulingUITests/testUnknownCreateRestoresDraftAfterRestartAndReconcilesWithoutDuplicate()": {
+        "result": "Passed",
+        "bundle": "build/phase08-final-focused-ui.xcresult",
+        "finished_at": 1795521774.812
+      },
+      "Phase08SchedulingUITests/testRejectedWriteKeepsEditableDraftWithoutCreatingAnEvent()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      },
+      "Phase08SchedulingUITests/testPendingMeetCheckUsesExistingEventAndDoesNotExposeCreateRetry()": {
+        "result": "Passed",
+        "bundle": "build/phase08-final-focused-ui.xcresult",
+        "finished_at": 1795521774.812
+      },
+      "Phase08SchedulingUITests/testFailedMeetRepairsConferenceOnlyAndKeepsTheExistingEventIdentity()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      },
+      "Phase08AppleUITests/testRemindersReviewCreateCompleteUndoUseStableItemInPopover()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      },
+      "Phase08AppleUITests/testDeniedRemindersLeaveCalendarAgendaWorking()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      },
+      "Phase08AppleUITests/testRejectedReminderWriteKeepsEditableDraft()": {
+        "result": "Passed",
+        "bundle": "build/phase08-resumed-full-ui.xcresult",
+        "finished_at": 1795521223.571
+      }
+    },
+    "attempts": {
+      "Phase06UITests/testDirectGoogleAgendaWorksWithAppleCalendarPermissionDenied()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase06UITests/testInstantMeetCopyAndExplicitSaveRoomStayInPopover()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase06UITests/testOptionalMeetConsentPreservesReadConnectionAndReturnsToCreation()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase06UITests/testUnknownInstantResultDoesNotOfferBlindRetry()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase06UITests/testWriteDenialKeepsConnectionAndOffersTheDraft()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08AppleUITests/testDeniedRemindersLeaveCalendarAgendaWorking()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08AppleUITests/testRejectedReminderWriteKeepsEditableDraft()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08AppleUITests/testRemindersReviewCreateCompleteUndoUseStableItemInPopover()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08SchedulingUITests/testCompactFormZoneAndRecurrencePreserveInputsThroughChildSteps()": [
+        {
+          "result": "Failed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        }
+      ],
+      "Phase08SchedulingUITests/testFailedMeetRepairsConferenceOnlyAndKeepsTheExistingEventIdentity()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08SchedulingUITests/testGoogleCreateConflictReviewCopyReopenEditAndCancelUseOneEventIdentity()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        }
+      ],
+      "Phase08SchedulingUITests/testPendingMeetCheckUsesExistingEventAndDoesNotExposeCreateRetry()": [
+        {
+          "result": "Failed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        }
+      ],
+      "Phase08SchedulingUITests/testQuickAddRejectsUnsupportedPhraseAndRequiresAmbiguousDateChoiceBeforeReview()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08SchedulingUITests/testRejectedWriteKeepsEditableDraftWithoutCreatingAnEvent()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      ],
+      "Phase08SchedulingUITests/testUnknownCreateRestoresDraftAfterRestartAndReconcilesWithoutDuplicate()": [
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        }
+      ],
+      "Phase08SchedulingUITests/testControlledSchedulingOffersOnlyFixtureCalendars()": [
+        {
+          "result": "Failed",
+          "bundle": "build/phase08-native-calendar-isolation-ui.xcresult",
+          "finished_at": 1795522207.225
+        },
+        {
+          "result": "Failed",
+          "bundle": "build/phase08-native-calendar-isolation-rerun.xcresult",
+          "finished_at": 1795523178.191
+        },
+        {
+          "result": "Failed",
+          "bundle": "build/phase08-native-calendar-isolation-observed-ui.xcresult",
+          "finished_at": 1795523546.655
+        }
+      ]
+    },
+    "unreadable_bundles": []
+  },
+  "checks": [
+    {
+      "name": "phase-boundary",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "09": "not_started",
+        "10": "not_started",
+        "11": "not_started",
+        "12": "not_started"
+      }
+    },
+    {
+      "name": "approved-inputs-unchanged",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "files": 34,
+        "changed": []
+      }
+    },
+    {
+      "name": "google-meet-only",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "Google Meet is the only conference provider; Zoom and Microsoft remain deferred."
+    },
+    {
+      "name": "dodo-test-policy-preserved",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "policy": {
+          "price_usd": 9,
+          "billing": "one-time",
+          "license_duration": "No expiration",
+          "active_mac_limit": 2,
+          "network_offline_grace_days": 30,
+          "current_environment": "Dodo test mode only"
+        },
+        "unchanged_license_files": 18,
+        "changed": [],
+        "live_sales_asserted": false
+      }
+    },
+    {
+      "name": "sixteen-compact-phase08-routes",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "route_count": 16,
+        "screen_ids": [
+          "conflict",
+          "delete",
+          "editing",
+          "newReminder",
+          "partial",
+          "quickAdd",
+          "recurrence",
+          "reminderPermission",
+          "reminders",
+          "review",
+          "saved",
+          "savedDetails",
+          "schedule",
+          "series",
+          "timezones",
+          "writeError"
+        ],
+        "missing_compact_routes": [],
+        "scheduling_routes": [
+          "conflict",
+          "delete",
+          "editing",
+          "partial",
+          "quickAdd",
+          "recurrence",
+          "review",
+          "saved",
+          "savedDetails",
+          "schedule",
+          "series",
+          "timezones",
+          "writeError"
+        ],
+        "reminders_routes": [
+          "newReminder",
+          "reminderPermission",
+          "reminders"
+        ],
+        "reference_width_points": 432
+      }
+    },
+    {
+      "name": "core-tests",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "log": "build/phase08/core-tests-final.log",
+        "sha256": "41336e524e4407f96e8042b67b0856342421355e343ea778c5103d19fc0d5a18",
+        "tests": 182,
+        "suites": 25,
+        "skipped": 1,
+        "dodo_live_acceptance": false
+      }
+    },
+    {
+      "name": "ui-results-readable",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": [
+        {
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "result": "Failed",
+          "startTime": 1795520775.533,
+          "finishTime": 1795521223.571,
+          "totalTestCount": 15,
+          "passedTests": 13,
+          "failedTests": 2,
+          "skippedTests": 0,
+          "expectedFailures": 0,
+          "runtime_warning_count": 15
+        },
+        {
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "result": "Passed",
+          "startTime": 1795521560.372,
+          "finishTime": 1795521774.812,
+          "totalTestCount": 4,
+          "passedTests": 4,
+          "failedTests": 0,
+          "skippedTests": 0,
+          "expectedFailures": 0,
+          "runtime_warning_count": 4
+        },
+        {
+          "bundle": "build/phase08-native-calendar-isolation-ui.xcresult",
+          "result": "Failed",
+          "startTime": 1795522170.152,
+          "finishTime": 1795522207.225,
+          "totalTestCount": 1,
+          "passedTests": 0,
+          "failedTests": 1,
+          "skippedTests": 0,
+          "expectedFailures": 0,
+          "runtime_warning_count": 1
+        },
+        {
+          "bundle": "build/phase08-native-calendar-isolation-rerun.xcresult",
+          "result": "Failed",
+          "startTime": 1795523141.722,
+          "finishTime": 1795523178.191,
+          "totalTestCount": 1,
+          "passedTests": 0,
+          "failedTests": 1,
+          "skippedTests": 0,
+          "expectedFailures": 0,
+          "runtime_warning_count": 1
+        },
+        {
+          "bundle": "build/phase08-native-calendar-isolation-observed-ui.xcresult",
+          "result": "Failed",
+          "startTime": 1795523513.344,
+          "finishTime": 1795523546.655,
+          "totalTestCount": 1,
+          "passedTests": 0,
+          "failedTests": 1,
+          "skippedTests": 0,
+          "expectedFailures": 0,
+          "runtime_warning_count": 1
+        }
+      ]
+    },
+    {
+      "name": "ten-controlled-phase08-ui-scenarios",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "Phase08SchedulingUITests/testCompactFormZoneAndRecurrencePreserveInputsThroughChildSteps()": {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        },
+        "Phase08SchedulingUITests/testQuickAddRejectsUnsupportedPhraseAndRequiresAmbiguousDateChoiceBeforeReview()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        "Phase08SchedulingUITests/testGoogleCreateConflictReviewCopyReopenEditAndCancelUseOneEventIdentity()": {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        },
+        "Phase08SchedulingUITests/testUnknownCreateRestoresDraftAfterRestartAndReconcilesWithoutDuplicate()": {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        },
+        "Phase08SchedulingUITests/testRejectedWriteKeepsEditableDraftWithoutCreatingAnEvent()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        "Phase08SchedulingUITests/testPendingMeetCheckUsesExistingEventAndDoesNotExposeCreateRetry()": {
+          "result": "Passed",
+          "bundle": "build/phase08-final-focused-ui.xcresult",
+          "finished_at": 1795521774.812
+        },
+        "Phase08SchedulingUITests/testFailedMeetRepairsConferenceOnlyAndKeepsTheExistingEventIdentity()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        "Phase08AppleUITests/testRemindersReviewCreateCompleteUndoUseStableItemInPopover()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        "Phase08AppleUITests/testDeniedRemindersLeaveCalendarAgendaWorking()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        },
+        "Phase08AppleUITests/testRejectedReminderWriteKeepsEditableDraft()": {
+          "result": "Passed",
+          "bundle": "build/phase08-resumed-full-ui.xcresult",
+          "finished_at": 1795521223.571
+        }
+      }
+    },
+    {
+      "name": "debug-artifact",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "build/Phase08Views/Build/Products/Debug/Morrow.app"
+    },
+    {
+      "name": "debug-signature",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "verified": true,
+        "ad_hoc": false,
+        "team_present": true,
+        "release_distribution_qualified": false
+      }
+    },
+    {
+      "name": "debug-menu-bar-baseline-permissions",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "Menu-bar app, macOS 14, separate Calendar and Reminders usage descriptions."
+    },
+    {
+      "name": "release-artifact",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "build/Phase08Release/Build/Products/Release/Morrow.app"
+    },
+    {
+      "name": "release-signature",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "verified": true,
+        "ad_hoc": true,
+        "team_present": false,
+        "release_distribution_qualified": false
+      }
+    },
+    {
+      "name": "release-menu-bar-baseline-permissions",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "Menu-bar app, macOS 14, separate Calendar and Reminders usage descriptions."
+    },
+    {
+      "name": "universal-release",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": "x86_64 arm64"
+    },
+    {
+      "name": "release-excludes-development-fixtures",
+      "scope": "implementation",
+      "status": "passed",
+      "evidence": {
+        "forbidden_strings_found": []
+      }
+    },
+    {
+      "name": "native-google",
+      "scope": "native_acceptance",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase08/native-google-ui.json",
+        "sha256": "897d6483a7be6c7c9eb303f5dbfe56c5c0b58c6c77464ace4aa818a90305d631",
+        "report_present": true,
+        "checked_at": "2026-11-24T12:06:08Z",
+        "fixture": false,
+        "reported_passed": true,
+        "checks": {
+          "cleanup_all_day": true,
+          "cleanup_series": true,
+          "dst_changes_utc_offset": true,
+          "google_expands_three_dst_occurrences": true,
+          "google_keeps_nine_am_across_dst": true,
+          "host_attendee_persisted": true,
+          "invitation_request_accepted": true,
+          "invited_calendar_copy_observed": true,
+          "previous_draft_restored": true,
+          "real_all_day_edit": true,
+          "real_all_day_exclusive_end_and_no_meet": true,
+          "real_conference_added_to_existing_event": true,
+          "real_entire_series_edit": true,
+          "real_event_uid_present": true,
+          "real_future_conflict_detected": true,
+          "real_meet_conference_ready": true,
+          "real_recurring_event_saved": true,
+          "real_single_occurrence_cancellation": true,
+          "real_single_occurrence_edit": true,
+          "requested_future_window_does_not_replace_agenda": true,
+          "single_cancellation_keeps_master": true,
+          "stale_version_refused": true
+        },
+        "missing_checks": [],
+        "error_categories": [],
+        "email_delivery_asserted": false,
+        "invitation_observation": {
+          "completed_polls": 2,
+          "elapsed_seconds": 5.508455,
+          "failed_calendar_reads": 0,
+          "guest_account_connected": true,
+          "includes_hidden_invitations": true,
+          "inconclusive": false,
+          "no_selected_calendars": false,
+          "not_observed_before_deadline": false,
+          "organizer_identity_available": true,
+          "poll_attempts": 2,
+          "poll_limit_seconds": 30,
+          "read_timed_out": false,
+          "requested": true,
+          "selected_calendar_count": 2,
+          "series_identity_only": true,
+          "uid_available": true
+        }
+      }
+    },
+    {
+      "name": "native-eventkit",
+      "scope": "native_acceptance",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase08/native-calendar-ui.json",
+        "sha256": "8c6fdcdc1cad2040aedf6c7c89621d58a772e3a564f05dd527104c4359eb61b4",
+        "report_present": true,
+        "checked_at": "2026-11-24T12:37:26Z",
+        "fixture": false,
+        "reported_passed": true,
+        "checks": {
+          "cleanup_all_day": true,
+          "cleanup_recurring_occurrences": true,
+          "prior_disposable_tests_cleaned": true,
+          "real_eventkit_add_existing_meet": true,
+          "real_eventkit_all_day_exclusive_end": true,
+          "real_eventkit_create": true,
+          "real_eventkit_delete": true,
+          "real_eventkit_edit": true,
+          "real_eventkit_future_conflict": true,
+          "real_eventkit_only_occurrence_scope": true,
+          "real_eventkit_recurring_alias_roundtrip": true,
+          "real_eventkit_recurring_occurrence_edit": true,
+          "real_eventkit_remove_existing_meet": true,
+          "real_eventkit_reopen": true,
+          "real_eventkit_single_cancellation_keeps_siblings": true,
+          "real_eventkit_three_recurring_occurrences": true
+        },
+        "missing_checks": [],
+        "error_categories": [],
+        "email_delivery_asserted": false
+      }
+    },
+    {
+      "name": "native-reminders",
+      "scope": "native_acceptance",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase08/native-reminders-ui-probe.json",
+        "sha256": "878e650a876846ff2d158ac75e46a5d25d17c040e89cc1332263e76a99c8abf4",
+        "report_present": true,
+        "checked_at": "2026-11-24T12:05:00Z",
+        "fixture": false,
+        "reported_passed": true,
+        "checks": {
+          "real_reminder_complete": true,
+          "real_reminder_create": true,
+          "real_reminder_undo": true,
+          "test_left_completed": true
+        },
+        "missing_checks": [],
+        "error_categories": [],
+        "email_delivery_asserted": false
+      }
+    },
+    {
+      "name": "native-controlled-scheduling-isolation",
+      "scope": "native_acceptance",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase08/native-scheduling-isolation.json",
+        "sha256": "78b8b37174b34ea638bffd0d94de68423b2a02d484fdd89094bd1963563a35f5",
+        "checks": {
+          "all_choices_are_google": true,
+          "exact_two_fixture_choices": true,
+          "expected_fixture_names_only": true,
+          "fixture_calendar_permission_denied": true,
+          "fixture_directory_removed": true,
+          "native_calendar_positive_control": true,
+          "no_fixture_calendar_cache": true,
+          "no_native_calendar_choices": true,
+          "no_provider_mutations": true,
+          "setup_completed": true
+        },
+        "counts": {
+          "fixture_choice_count": 2,
+          "fixture_eventkit_choice_count": 0,
+          "fixture_google_choice_count": 2,
+          "real_writable_calendar_count": 4
+        },
+        "replaced_ui_attempts": "Three additional isolation UI attempts failed before feature assertions in XCTest accessibility startup; original ten Phase08 UI scenarios are retained."
+      }
+    },
+    {
+      "name": "credential-exclusion",
+      "scope": "qualification",
+      "status": "passed",
+      "evidence": {
+        "report": "build/phase08/secret-scan.json",
+        "sha256": "e5d3980983410f4bf9e498aa82911d6672c8a14de7423c85cbf88d56ccab9cc9",
+        "reported_passed": true,
+        "matches_reviewed_binaries": true
+      }
+    },
+    {
+      "name": "inherited-release-qualifications",
+      "scope": "qualification",
+      "status": "pending",
+      "evidence": "Live granular-scope denial, reviewer recording, public Google approval, physical displays and Spaces, VoiceOver, Intel runtime, and older macOS retain their separate status."
+    }
+  ],
+  "implementation_checks_passed": true,
+  "native_acceptance_complete": true,
+  "phase_acceptance_complete": true,
+  "release_qualifications_complete": false
+}

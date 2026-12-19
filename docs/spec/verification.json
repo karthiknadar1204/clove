@@ -1,0 +1,29 @@
+{
+  "export_date": "2026-11-23",
+  "master": "Morrow-Complete-Spec.md",
+  "phase_specs": 13,
+  "approved_screens": 64,
+  "assigned_approved_screens": 64,
+  "proposed_commercial_states": 15,
+  "markdown_files": 18,
+  "architecture_version": "dodo-license-keys-v2",
+  "app_login": false,
+  "cloud_database": null,
+  "license_authority": "Dodo Payments",
+  "checked_local_markdown_links": 95,
+  "broken_local_links": [],
+  "master_top_level_headings": 1,
+  "phase_headings": 13,
+  "bash_example_syntax": "passed without execution",
+  "prototype_icons_bundled": "Lucide 1.17.0",
+  "original_artifacts_unchanged": true,
+  "source_sha256": {
+    "outputs/meeting-app-design/analysis.html": "d57faed59cc70cd17185819a1ba52696e99ada7c2ce5aa658292c491357ffb26",
+    "outputs/meeting-app-design/screen-map.json": "61bd57846c9c75c24d737a3e9b11ed879733e3456663851cc7befb278c1f6b62",
+    "outputs/meeting-app-design/build-plan/plan.json": "f807b699c8186b1d8c21efe8e8467d0f2bc637edcad960dfb15ec83005d05327",
+    "design/Approved-Menu-Bar-Fragment.html": "0b39caf5467623120125aacdc0b793d31e21a71d813fa85a1853fdf245f2a044"
+  },
+  "credentials_exported": false,
+  "app_implementation_performed": false,
+  "regeneration_command": "python3 work/meeting-app-plan/export_markdown.py"
+}

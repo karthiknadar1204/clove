@@ -1,0 +1,13 @@
+{
+  "all_day_count" : 0,
+  "backend" : "native_EventKit",
+  "calendar_count" : 6,
+  "generated_at" : "2026-11-23T16:18:11Z",
+  "native_read_completed" : true,
+  "occurrence_count" : 17,
+  "permission" : "fullAccess",
+  "read_only_count" : 9,
+  "recurring_count" : 17,
+  "remote_mutations_performed" : false,
+  "source_count" : 4
+}

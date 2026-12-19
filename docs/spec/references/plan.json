@@ -1,0 +1,1043 @@
+{
+  "working_name": "Morrow",
+  "date": "2026-11-18",
+  "artifact_type": "planning specification",
+  "confirmed": {
+    "form": "menu-bar",
+    "approved_design": true,
+    "database": "local SQLite only",
+    "price_usd": 9,
+    "billing": "one-time",
+    "website_strategy": "one shared brand domain with separate app pages",
+    "priority": "native menu-bar app first",
+    "website_timing": "later launch stage, phase 10",
+    "app_store_timing": "later distribution decision",
+    "cloud_database": null,
+    "app_auth": false,
+    "app_login": false,
+    "licensing": "Dodo-managed license keys",
+    "payments": "Dodo Payments"
+  },
+  "proposed": {
+    "device_limit": 2,
+    "offline_grace_days": 30,
+    "update_rights": "purchased major version",
+    "trial": "undecided",
+    "license_duration": "resolve before entitlement setup; perpetual if approved"
+  },
+  "implemented_app": false,
+  "last_updated": "2026-11-23",
+  "differentiation_status": "discussion proposal within the approved design and feature scope; no market or App Review outcome proven",
+  "service_access_status": {
+    "dodo": {
+      "required": "test-mode merchant setup before licensing tests",
+      "connection_verified_in_this_revision": false
+    }
+  },
+  "phases": [
+    {
+      "number": 0,
+      "id": "00",
+      "title": "Fix the product contract and prepare development access",
+      "result": "The native scope and license-key decision are recorded. Website, domain, and App Store work remain later tasks.",
+      "depends_on": [],
+      "steps": [
+        "Record the working product name, development bundle ID, supported hardware targets, and available local tools. Morrow remains a working name.",
+        "Keep the approved violet menu-bar design and all 64 calendar, meeting, settings, and recovery screens. Provider authorization is still required for connected services.",
+        "Record the confirmed $9 one-time price, Dodo-managed license keys, and no app signup or cloud profile database. Keep local SQLite, Keychain, and UserDefaults.",
+        "Record proposed activation and offline policies. Two active Macs and a 30-day network-failure grace period are recommendations, not approved commercial terms. Resolve them, trial behavior, and update rights before licensing copy is finalized.",
+        "Record the intended user benefit and the overlapping alternatives. Original interaction design and working user value must support later differentiation claims.",
+        "Inventory developer access for Google, Zoom, Microsoft, Dodo test mode, and Apple signing when their phases need it. Do not provision a cloud database or an app-auth service.",
+        "Keep one shared brand domain with separate app pages as the later website strategy. Domain purchase, production provider review, live sales, and App Store submission do not block the native foundation.",
+        "Preserve applicable licenses, notices, and provenance for reused code and assets. Keep the approved prototype and original research unchanged."
+      ],
+      "contracts": [
+        "Dodo is the source of license status and activation limits. The app stores a key, its activation instance, and a minimal validation cache locally.",
+        "There is no Morrow account, profile, account session, purchase database, custom license server, or custom signed receipt in this architecture.",
+        "Provider OAuth connections belong to calendar and meeting features. Removing app login does not remove their scopes, consent, or production approval requirements.",
+        "Basic licensing uses Dodo-hosted payment links, automatic License Key fulfillment, and public licensing endpoints. Merchant API keys remain in trusted operator tools only.",
+        "Direct distribution is the first licensing design. A later Mac App Store release requires a separate store-compatible payment and update assessment."
+      ],
+      "checks": [
+        "The product contract distinguishes confirmed architecture from unresolved commercial policies.",
+        "Native development can start without a domain, public website, or app-account registration.",
+        "The initial differentiation brief names the intended user benefit and the evidence still needed, without promising approval or uniqueness.",
+        "The access inventory identifies the required environments and permissions without containing secrets."
+      ],
+      "evidence": [
+        "Product and architecture decision",
+        "Development access inventory",
+        "Commercial-policy decisions to resolve",
+        "Source-license register"
+      ],
+      "inputs": [
+        "Approved UI and local development tools. Provider accounts and Dodo test access are checked only when their implementation phases need them."
+      ],
+      "screens": [],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 1,
+      "id": "01",
+      "title": "Build the native menu-bar shell",
+      "result": "A real Mac app opens from the status bar and matches the approved visual design using clearly marked development fixtures.",
+      "depends_on": [
+        "00"
+      ],
+      "steps": [
+        "Create the Xcode app and a small domain module. Separate native UI, local storage, calendar providers, provider authorization, and licensing responsibilities.",
+        "Implement NSStatusItem and an AppKit-hosted SwiftUI popover. Primary click opens the agenda. Outside click and Escape close it unless pinned.",
+        "Reproduce the approved spacing, typography, colors, cards, calendar grid, saved-link rows, and light and dark modes. The reference width is 432 points, with height constrained to the actual screen.",
+        "Implement native companion windows for settings, forms, and longer details. Preserve drafts when the popover closes. Avoid a large dashboard window as the default experience.",
+        "Create previews for every approved screen. Route real actions only when their owning phase is implemented. Development fixtures must never appear as customer calendar data.",
+        "Add proposed purchase, license-entry, activation, deactivation, offline, and recovery states in the same visual system. These are additions to the 64 approved screens and need visual review. Do not add app-signup or app-login screens.",
+        "Add keyboard navigation, VoiceOver labels, visible focus, reduced-motion behavior, and usable layouts for smaller displays and long event titles."
+      ],
+      "contracts": [
+        "UI state is explicit: loading, empty, ready, stale, permission denied, and failed are different states.",
+        "MenuBarController owns status-item and popover lifetime. Feature views render state and send actions. Provider requests do not block opening the popover.",
+        "Fixtures are restricted to previews and development builds. A shipping control must perform its stated action or explain a real capability limit."
+      ],
+      "checks": [
+        "Open and close the app from the status item, click outside, pin it, unpin it, and press Escape.",
+        "Move between monitors and Spaces. Check visible placement with a crowded menu bar and both light and dark appearance.",
+        "Compare native Meetings, Calendar, and Saved links screenshots with the approved design at the same size.",
+        "Navigate the main flow without a mouse and read primary actions with VoiceOver.",
+        "The screen inventory contains all 64 approved IDs plus a separately labeled list of proposed license states."
+      ],
+      "evidence": [
+        "Runnable native development build",
+        "Screenshot comparison",
+        "Navigation and accessibility checklist"
+      ],
+      "inputs": [
+        "Xcode is present. Apple account and release-signing credentials have not been checked."
+      ],
+      "screens": [],
+      "proposed_states": [
+        "purchase",
+        "checkout-pending",
+        "checkout-canceled",
+        "checkout-failed",
+        "license-entry",
+        "license-activating",
+        "license-invalid",
+        "license-active",
+        "restore-license",
+        "device-limit",
+        "license-deactivate",
+        "offline-license",
+        "license-recheck-required",
+        "license-revoked",
+        "license-settings"
+      ],
+      "status": "not started"
+    },
+    {
+      "number": 2,
+      "id": "02",
+      "title": "Make the local calendar and saved links work",
+      "result": "The app displays real Apple Calendar events, remembers saved meeting links, and remains useful during a temporary connection failure.",
+      "depends_on": [
+        "01"
+      ],
+      "steps": [
+        "Create versioned SQLite migrations for sources, selected calendars, event snapshots, saved rooms, drafts, sync state, hidden occurrences, and reminder state. Store preferences in UserDefaults and secrets in Keychain.",
+        "Add the calendar usage descriptions and request EventKit full access only after the explanation screen. On macOS 14 or later, write-only access cannot power the agenda.",
+        "Load selected calendars and a bounded date range. Show day and month navigation, details, all-day events, local hiding, and search across the loaded range.",
+        "Persist the last successful snapshot per source. Display its age when refresh fails. A failing account must not erase another account's events.",
+        "Implement saved-link create, edit, delete, validation, and persistence. A saved room is a bookmark, separate from a scheduled calendar event.",
+        "Apply calendar visibility and local title-privacy preferences consistently. Exclude all-day events from the next joinable call.",
+        "Implement source diagnostics and permission recovery. Keep a useful saved-links experience when calendar access is denied."
+      ],
+      "contracts": [
+        "A source occurrence keeps its source, account, calendar, provider event ID, and original occurrence start. A canonical occurrence can reference several source records.",
+        "Deduplication uses reliable provider identifiers and provenance. Similar title and start time alone do not establish that two events are the same.",
+        "A merged row retains the writable source identity. Date-only all-day values remain distinct from timestamps and use provider-specific end-date conversion.",
+        "Local payloads remain local by default. Diagnostics omit event titles, attendees, meeting URLs, and tokens unless a user deliberately includes them."
+      ],
+      "checks": [
+        "Allow, deny, and later restore Calendar permission on the real Mac. Each path remains navigable.",
+        "Create two distinct events with the same title and start time. Both remain visible unless a reliable shared identity proves duplication.",
+        "Create a saved room, restart the app, edit it, and delete it. No remote calendar item changes.",
+        "Disconnect networking or fail one source refresh. Cached events remain visible with a stale label.",
+        "Check a recurring event, a multi-day all-day event, a future date, an empty day, and a calendar with no edit rights.",
+        "Migrate a prior SQLite fixture and verify records survive. Corruption or migration failure produces a recovery path, not silent data loss."
+      ],
+      "evidence": [
+        "Real EventKit agenda demo",
+        "Local persistence and migration checks",
+        "Permission and stale-data recordings"
+      ],
+      "inputs": [
+        "A test calendar with deliberately created sample events. No personal calendar contents are required in reports."
+      ],
+      "screens": [
+        "welcome",
+        "source",
+        "permission",
+        "permission-denied",
+        "calendar-pick",
+        "ready",
+        "today",
+        "month",
+        "tomorrow",
+        "event",
+        "read-only",
+        "no-link",
+        "search",
+        "search-empty",
+        "empty",
+        "offline",
+        "rooms",
+        "room-editor",
+        "calendar-settings",
+        "appearance",
+        "general",
+        "privacy",
+        "diagnostics",
+        "hidden-events",
+        "all-day"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 3,
+      "id": "03",
+      "title": "Build local provider connections and authorization",
+      "result": "A user connects a calendar provider directly, with tokens in Keychain and no Morrow account.",
+      "depends_on": [
+        "02"
+      ],
+      "steps": [
+        "Define source connection identity, granted capabilities, selected calendars, token references, health, and pending authorization state separately from licensing.",
+        "Implement system-browser OAuth with an audited native library, state, PKCE where supported, a bounded callback listener, cancellation, and clear retry behavior.",
+        "Start with a real Google Calendar test connection. Use the supported Desktop client and loopback redirect. Request only the scopes required for the implemented calendar features.",
+        "Read a stable provider account identity for source labels. Multiple connections remain separate. A checkout email or license key never selects or silently changes a calendar account.",
+        "Store provider tokens in Keychain. Rotate refreshed tokens safely, handle persistence errors, and prevent old authorization or refresh results from overwriting a new connection.",
+        "Implement account listing, reconnect, local disconnect, and explicit upstream revocation where supported. Retain other sources, rooms, drafts, and the last good cache.",
+        "Prepare development client registrations and test-user access. Record the data disclosure needed for later public provider verification. No basic app-login client or auth backend is required."
+      ],
+      "contracts": [
+        "The approved auth screen is provider authorization. It is not a customer signup or purchase-owner session.",
+        "Use public installed-app clients and supported redirects. Never place confidential client secrets or merchant API keys in the Mac binary.",
+        "Request provider identity scopes only if needed for that integration. An identity used to label a calendar connection does not create a Morrow account.",
+        "Purchase and licensing state is independent of provider tokens. Disconnecting a provider does not deactivate the product license.",
+        "Public provider approval remains a phase 10 dependency. Eligible test-account flows are sufficient for this development phase."
+      ],
+      "checks": [
+        "Connect a real test calendar and restore the connection after restarting the app without any app-login screen.",
+        "Cancel consent, reject an invalid state or callback, deny a requested capability, and recover from revoked or expired access.",
+        "Connect more than one provider identity without replacing the original connection or mixing calendars.",
+        "Disconnect one source and confirm that other sources, saved rooms, and drafts remain intact.",
+        "Verify provider tokens are in Keychain and absent from logs, exported diagnostics, and plain-text settings."
+      ],
+      "evidence": [
+        "Real provider connection demo",
+        "Native OAuth and Keychain checks",
+        "Connection and permission recovery evidence",
+        "Development client and scope register"
+      ],
+      "inputs": [
+        "Google development project, supported native OAuth client, eligible test accounts, and a test calendar. No app database or app-auth service."
+      ],
+      "screens": [
+        "provider-picker",
+        "auth",
+        "accounts",
+        "reconnect",
+        "disconnect"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 4,
+      "id": "04",
+      "title": "Finish joining, routing, and shortcuts",
+      "result": "The local app is useful day to day: users can find a meeting, choose its destination, and open it from the menu bar.",
+      "depends_on": [
+        "03"
+      ],
+      "steps": [
+        "Extract conference destinations from structured provider data, location, and descriptions. Label ordinary links as Open link rather than Join.",
+        "Validate HTTPS host and path rules. Reject executable schemes, misleading suffix matches, and unsupported destinations.",
+        "Support multiple links per event. Preserve the chosen destination and show which browser or meeting app receives it.",
+        "Implement browser routing and the supported browser-profile choices. Safari uses its current browser session. Keep a safe default-browser fallback.",
+        "Register global and in-app shortcuts. Detect conflicts without replacing a working binding with a failed one.",
+        "Implement local link overrides and reversible hiding. Make clear whether a link changes a local view or the shared provider event.",
+        "Create the first useful internal build. It combines the approved UI, real local events, saved links, local provider connections, and honest capability messages."
+      ],
+      "contracts": [
+        "Opening a URL is the observable success. The app cannot claim that a person entered the call, authenticated to the correct provider account, or was admitted.",
+        "Joining an existing Google Meet, Zoom, or Teams URL does not require hosting-provider OAuth. Creating new meetings does.",
+        "Custom rules extend recognition and routing. They do not grant meeting-creation or calendar-write capabilities."
+      ],
+      "checks": [
+        "Open real test Google Meet, Zoom, and Teams URLs using supported routes, including a missing native-app fallback.",
+        "Check an ordinary URL, several meeting links, malformed input, a deceptive hostname, and a blocked URL scheme.",
+        "Register a conflicting shortcut and confirm the previous shortcut still works.",
+        "Use the app through sleep and wake, close the popover during navigation, and reopen without losing a draft.",
+        "Verify the UI says Opened rather than Joined. It must not imply attendance tracking."
+      ],
+      "evidence": [
+        "First useful internal build",
+        "Link-recognition cases",
+        "Routing and shortcut demo"
+      ],
+      "inputs": [
+        "Installed browser and meeting-app combinations chosen for support. The support list must match what is actually tested."
+      ],
+      "screens": [
+        "opening",
+        "routing",
+        "link-rules",
+        "shortcuts",
+        "shortcut-conflict",
+        "link-choices"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 5,
+      "id": "05",
+      "title": "Prove Dodo checkout and license keys in sandbox",
+      "result": "A customer pays $9, receives a Dodo-issued key, and activates the native app without signup or a licensing backend.",
+      "depends_on": [
+        "04"
+      ],
+      "steps": [
+        "Create a non-recurring $9 test product and attach an automatically fulfilled License Key entitlement in Dodo. Configure the agreed activation limit and license duration. A perpetual key and an offline grace period are different policies.",
+        "Use the Dodo-hosted static payment link for the chosen environment. The Mac opens checkout in the browser. Price and product configuration are managed in Dodo, not trusted from a return URL.",
+        "Let Dodo generate and email the key after successful payment. The app presents Buy, Enter license key, and Help recovering a key. A success redirect only provides a return path.",
+        "Activate a pasted key directly through the public /licenses/activate endpoint. Check the returned business and product identities against the app's configured allowlist before granting access.",
+        "Store the key, license-key reference, activation instance ID, environment, product binding, and last successful validation metadata in Keychain. Handle storage failures explicitly.",
+        "Validate the existing key and activation instance on app launch, on an agreed periodic schedule, and after relevant recovery. Do not create another activation on every launch.",
+        "Use public /licenses/deactivate for the current installation. Distinguish confirmed deactivation from an unknown timeout before discarding the activation ID.",
+        "Implement network-only offline grace after a prior successful online validation. An explicit invalid or revoked result disables cached access immediately when learned. Do not silently extend grace on errors.",
+        "Restore by re-entering the key and using an existing valid local activation where available. For lost keys, lost Macs, or unknown activation outcomes, provide a support path using verified Dodo purchase records in the merchant dashboard.",
+        "Keep full device listing and administrative resets in trusted operator tools. The public activation endpoints do not provide a merchant-level device-management portal, and no merchant key may ship to supply one.",
+        "Test a Dodo sandbox refund or revocation and confirm that the next online validation rejects access. Dodo manages key issuance and status. No custom fulfillment webhook, purchase database, or signed-receipt server is needed for this flow."
+      ],
+      "contracts": [
+        "The native app calls public license activation, validation, and deactivation directly. All merchant management remains outside shipped code.",
+        "Validate with license_key_instance_id as well as the key. Validation alone returns a validity result, so activation must establish the expected business and product binding.",
+        "Initial activation requires connectivity. A local cached validation is not a custom cryptographically signed license. Keychain storage and offline rules are practical controls, not an unbreakable anti-piracy claim.",
+        "The proposed 30-day grace applies only to eligible network failures after successful validation. Detect clock rollback and require online verification. Wrong-product, invalid, expired, or revoked keys do not qualify.",
+        "Treat activation and deactivation timeouts as unknown outcomes. Do not blindly repeat an activation or enable an SDK's automatic mutation retry without proving that it cannot consume extra slots.",
+        "License expiry, activation limits, trial availability, and included update rights must match the entitlement and approved customer-facing policy. The suggested two-Mac limit remains undecided until recorded.",
+        "Direct-distribution licensing does not define the purchasing or copy-protection behavior of a later Mac App Store build."
+      ],
+      "checks": [
+        "Buy the test product and verify that Dodo delivers the key by email. Activate it in the app without signup, an app-login session, or a custom API server.",
+        "Try malformed, disabled, expired, and separate-sandbox-product keys. A valid key for a different business or product must not unlock the app.",
+        "Restart repeatedly and confirm that the stored instance is validated rather than creating extra activations.",
+        "Reach the configured activation limit, deactivate this Mac, and verify that the slot is freed when the result is confirmed.",
+        "Interrupt activation and deactivation responses. Preserve the uncertainty and a recovery path without promising an idempotent API that has not been proved.",
+        "Reinstall or remove local activation data and restore using the key, subject to Dodo's activation limit and the documented recovery path.",
+        "Check offline launch inside and outside the approved grace period, first activation offline, clock rollback, and explicit invalid results. Preserve calendar data and drafts when access requires repair.",
+        "Complete a sandbox refund or merchant revocation and confirm that the next online check disables the key. Never unlock from a payment-success URL alone.",
+        "Inspect the artifact, logs, and diagnostics for merchant API keys, full license keys, tokens, checkout email, and unnecessary customer details."
+      ],
+      "evidence": [
+        "Sandbox purchase and emailed-key evidence",
+        "Correct-product activation and instance-validation checks",
+        "Device-limit and deactivation demo",
+        "Offline and refund recovery results",
+        "Secret-free native artifact check"
+      ],
+      "inputs": [
+        "Dodo test business, product, automatic License Key entitlement, and a buyer email the operator controls. No production change or genuine charge is required."
+      ],
+      "screens": [],
+      "proposed_states": [
+        "purchase",
+        "checkout-pending",
+        "checkout-canceled",
+        "checkout-failed",
+        "license-entry",
+        "license-activating",
+        "license-invalid",
+        "license-active",
+        "restore-license",
+        "device-limit",
+        "license-deactivate",
+        "offline-license",
+        "license-recheck-required",
+        "license-revoked",
+        "license-settings"
+      ],
+      "status": "not started"
+    },
+    {
+      "number": 6,
+      "id": "06",
+      "title": "Connect Google Calendar and Google Meet",
+      "result": "Users can connect a work Google account independently, read its calendars, create a Meet link, and perform the writes supported by the granted permissions.",
+      "depends_on": [
+        "05"
+      ],
+      "steps": [
+        "Create the native provider OAuth client for direct provider access. Use a supported Desktop OAuth flow with the system browser, state, PKCE, and a loopback redirect on a random local port.",
+        "Enable the Calendar and Meet APIs needed by implemented features. Read the current scope definitions and request each permission when the user enables that capability.",
+        "Begin read access with calendar.calendarlist.readonly and calendar.events.readonly when sufficient. Escalate to calendar.events for supported shared-calendar writes, or a narrower owned-events scope if the product deliberately limits writes.",
+        "For direct instant Meet creation, use the documented meetings.space.created scope. Keep an instant meeting space separate from a scheduled calendar event and its conference data.",
+        "Implement account selection, refresh and revocation, calendar selection, pagination, sync cursors, invalid-cursor full resync, and last-good snapshots.",
+        "Implement a real minimal Google event create and edit path for scope verification. Preserve provider event IDs, permission errors, conference status, and the draft after failure.",
+        "Prevent duplication when the same Google calendar is also visible through EventKit. Retain both source identities where needed for a writable operation.",
+        "Record a complete OAuth demonstration for every requested sensitive capability. Prepare scope justifications and the review package. Submit during phase 10 after the public website and domain requirements are ready.",
+        "Complete development testing with eligible test accounts. Track brand verification, production publishing, sensitive-scope approval, and the public OAuth flow as later release checks."
+      ],
+      "contracts": [
+        "Provider refresh tokens stay in the user's Keychain. No app backend stores customers' calendar refresh tokens for this desktop feature set.",
+        "Each connection identifies its account and capabilities. Denied write permission preserves read and join behavior wherever the remaining grant permits it.",
+        "For Calendar writes, event creation, conference readiness, and invitation send requests are separate observable outcomes. Never claim that invitees received an email.",
+        "Only a proved, configured, and approved scope set can be advertised as publicly available. Testing-mode limits and Workspace admin restrictions are real error cases.",
+        "Dodo licensing and Google provider access are independent. The purchase email does not need to match a connected calendar account."
+      ],
+      "checks": [
+        "Use a key bought with one email and connect a different Google calendar account. License activation and provider identity remain independent across restart.",
+        "Cancel consent, deny a scope, revoke a grant, and reconnect. Drafts and other connected sources survive.",
+        "Load more than one response page, handle a cleared sync cursor, and show changed or canceled recurring occurrences.",
+        "Create one Meet space without invitations, then create one test calendar event with a conference and a test guest through the appropriate API.",
+        "Force a create timeout. Reconcile the operation before retrying so the provider receives only one logical event.",
+        "Record development results and the prepared review package. Public approval and the non-test-account flow remain explicit phase 10 release dependencies."
+      ],
+      "evidence": [
+        "Google scope and client register",
+        "Multi-account demo",
+        "Prepared verification package",
+        "Development results and deferred public-review status"
+      ],
+      "inputs": [
+        "Google development project access, test calendars, test users, and API enablement. Domain ownership and public review are later phase 10 prerequisites."
+      ],
+      "screens": [
+        "instant",
+        "generating",
+        "created",
+        "creation-error"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 7,
+      "id": "07",
+      "title": "Add Zoom and Microsoft without mixing their limits",
+      "result": "Zoom and supported Microsoft work or school accounts can host calls, with explicit provider capabilities and recovery states.",
+      "depends_on": [
+        "06"
+      ],
+      "steps": [
+        "Add Zoom first, finish its provider checks, and then add Microsoft. Share the domain model, not assumptions about provider permissions.",
+        "Register Zoom's supported Public Client OAuth with PKCE and its separate public client ID. Use the required user-level scopes and direct token, refresh, and revoke operations without a client secret. Request external distribution approval where required.",
+        "Implement Zoom account identity, token rotation, instant meeting creation, joining links, expiry, and reconnect behavior. A hosted-meetings list is not a user's complete calendar.",
+        "Register the Microsoft native app in Entra and use the provider-supported public-client flow. Add delegated Graph permissions only for the implemented calendar and Teams actions.",
+        "Restrict standalone Teams online-meeting creation to supported work or school accounts. Account licensing, tenant policy, and admin consent can still block an otherwise valid sign-in.",
+        "Keep Outlook calendar events separate from standalone onlineMeeting objects. Use a calendar event API when the feature promises calendar scheduling and invitations.",
+        "Represent supported calendar and conference-provider pairs explicitly. For a Zoom link inside a Google calendar event, record both operations and recover each independently.",
+        "Add provider-specific help text, admin-restriction errors, revoke and disconnect handling, and direct-provider fallbacks."
+      ],
+      "contracts": [
+        "A provider adapter declares read, create, edit, delete, recurring-scope, invitation, and conference capabilities. The UI uses those capabilities.",
+        "Standalone conference creation does not schedule an event or send invitations.",
+        "A partially successful cross-provider operation retains the event and conference identities. Retrying does not create another room or event.",
+        "Use Zoom's documented public-client PKCE and Microsoft's supported native public-client flow. Public IDs may ship. Confidential secrets do not. If a requested capability cannot use a secure native flow, record a separate architecture decision rather than adding an app-account backend implicitly."
+      ],
+      "checks": [
+        "Create and open a Zoom test meeting. Revoke the grant and repair it without affecting a Google connection.",
+        "Create a Teams test meeting with an eligible account. Check personal-account rejection, tenant denial, and missing-consent messages.",
+        "Create an Outlook test calendar event through the calendar API and inspect the actual event and conference outcomes.",
+        "Interrupt a two-provider write after one operation succeeds. Retry only the incomplete operation or offer a deliberate cleanup.",
+        "Check provider pagination, refresh-token replacement, rate-limit handling, and account-scoped diagnostics.",
+        "Confirm developer-portal and distribution status before calling either integration production-ready."
+      ],
+      "evidence": [
+        "Per-provider capability matrix",
+        "Zoom and Microsoft live-test recordings",
+        "Provider distribution-status register"
+      ],
+      "inputs": [
+        "Zoom developer account, Microsoft tenant and test accounts, and any required admin or distribution review. No blanket organization permissions are assumed."
+      ],
+      "screens": [],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 8,
+      "id": "08",
+      "title": "Complete scheduling, editing, recurrence, and Reminders",
+      "result": "The full scheduling UI performs real capability-aware operations and preserves user work through partial failures.",
+      "depends_on": [
+        "07"
+      ],
+      "steps": [
+        "Implement schedule forms with destination calendar, conference host, title, time zone, start, duration, guests, and a review step. Validate rights before enabling a mutation.",
+        "Fetch the requested date range before checking conflicts. Distinguish a confirmed free slot from a partially loaded or stale result.",
+        "Use IANA time zones and the event date for daylight-saving conversion. Show local dates as well as times. Never present time conversion as guest availability.",
+        "Implement supported recurrence rules with an end condition and an occurrence preview. Expose single-occurrence, future-occurrence, or whole-series edits only where the provider supports them.",
+        "Implement create, edit, delete, saved-details, partial-success, and write-error paths. Preserve the original values and provider identity when reopening an existing event.",
+        "Add a bounded local quick-add grammar with an editable preview. An ambiguous date must ask for a choice rather than silently create an event.",
+        "Add optional Apple Reminders through public EventKit APIs with a separate permission request. Support the fields that the public API exposes and direct advanced operations to Apple's app.",
+        "Recheck the complete screen inventory. Previously created previews must now resolve to the real source data and operation outcomes."
+      ],
+      "contracts": [
+        "Mutations have a durable local operation ID, a draft, provider IDs when known, and reconciliation state. Cancellation or a timeout is not automatically safe to retry.",
+        "Conflict checks cover the user's selected, readable calendars over the requested interval. They do not claim all guests are free.",
+        "EventKit operations use public capabilities. Where EventKit cannot create or manage guest invitations, the app offers the provider action instead of a fake invitation control.",
+        "Recurring source IDs and original occurrence starts survive edits and exceptions. The chosen edit scope is repeated in the final confirmation.",
+        "The Reminders integration is optional for the user. It still has a defined implementation phase in the full-scope plan."
+      ],
+      "checks": [
+        "Create, reopen, edit, and delete a real event for every advertised writable provider. Check invited and read-only events too.",
+        "Check a future date outside the default cache window, a stale calendar, an overlap, and a conflict override.",
+        "Check daylight-saving transitions, a meeting spanning midnight, an all-day range, and two displayed time zones with different local dates.",
+        "Edit and cancel a single recurring occurrence. Check supported series scopes and ensure unsupported scopes do not appear.",
+        "Fail conference creation after saving an event. Recover using the existing event ID and preserve the draft after a rejected write.",
+        "Parse supported quick-add phrases and ambiguous input. Review always precedes a provider write.",
+        "Allow and deny Reminders permission, create and complete a reminder, and verify denial leaves calendar use intact."
+      ],
+      "evidence": [
+        "Provider-by-operation acceptance matrix",
+        "Recurrence and time-zone checks",
+        "Partial-write recovery demo",
+        "Public EventKit Reminders demo"
+      ],
+      "inputs": [
+        "Dedicated provider test calendars, test guests who expect invitations, and a test Reminders list."
+      ],
+      "screens": [
+        "schedule",
+        "conflict",
+        "timezones",
+        "recurrence",
+        "review",
+        "saved",
+        "editing",
+        "series",
+        "delete",
+        "partial",
+        "quick-add",
+        "saved-details",
+        "write-error",
+        "reminders",
+        "new-reminder",
+        "reminder-permission"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 9,
+      "id": "09",
+      "title": "Finish reminders, attention controls, and native polish",
+      "result": "Reminders arrive predictably, private titles stay private, and optional automatic behavior respects the user's preferences.",
+      "depends_on": [
+        "08"
+      ],
+      "steps": [
+        "Request notification permission after the user enables reminders. Implement lead times, sound, snooze, dismissal, and a permission-repair screen.",
+        "Deduplicate notifications by canonical occurrence and reminder rule. Reschedule after edits, cancellation, time-zone changes, sleep, and wake.",
+        "Implement opt-in full-screen reminders with Escape and a visible dismiss action. Keep them separate from system notification permission.",
+        "Implement opt-in automatic URL opening per calendar. Prevent duplicate opens after wake or a source merge, and keep manual join available.",
+        "Apply private-title mode to the status item, system notifications, full-screen alerts, and compact states. Explicit detail browsing can reveal the title.",
+        "Show an ongoing block using scheduled times. Do not infer attendance, microphone state, or actual meeting duration.",
+        "Finish launch-at-login, compact status-item settings, pinning behavior, support diagnostics, and appearance checks across displays."
+      ],
+      "contracts": [
+        "Notifications and auto-open actions use separate persisted deduplication records. A hidden or canceled occurrence must not trigger a stale action.",
+        "Lock-screen presentation follows the OS and the user's privacy settings. The app cannot promise that Focus mode will deliver every notification.",
+        "Background timers refresh after wake. They do not continuously poll remote providers to keep a countdown moving."
+      ],
+      "checks": [
+        "Check authorized, denied, and later-disabled notification access. Join remains available in every state.",
+        "Snooze one occurrence, edit its time, cancel it, and wake the Mac near its start. Check the expected reminder count.",
+        "Import the same event from two sources and confirm one alert and one optional auto-open.",
+        "Use private-title mode on the lock screen, status item, system alert, and full-screen alert.",
+        "Test Escape, Return, reduced motion, multiple monitors, and a full-screen foreground app.",
+        "Check idle CPU, refresh frequency, and battery impact on a real Mac. Record the workload and any limitation before making performance claims."
+      ],
+      "evidence": [
+        "Reminder and auto-open recordings",
+        "Privacy and sleep-wake matrix",
+        "Measured native-behavior notes"
+      ],
+      "inputs": [
+        "A Mac that can be locked and put to sleep during testing. No bypass of Focus or system permission settings is assumed."
+      ],
+      "screens": [
+        "reminder",
+        "full-alert",
+        "active",
+        "notification-blocked",
+        "auto-open",
+        "notifications",
+        "private-alert"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 10,
+      "id": "10",
+      "title": "Build the shared brand website, provider approval, and SEO",
+      "result": "After the native app works, its brand page explains the app, offers download and Dodo checkout, and publishes accurate support and privacy information.",
+      "depends_on": [
+        "09"
+      ],
+      "steps": [
+        "Choose one brand domain and separate app paths. Build the portfolio homepage and Morrow page with actual screenshots, features, $9 one-time pricing, system requirements, support, and policies.",
+        "Link Buy to the environment-correct Dodo payment link. Explain emailed-key delivery, where to enter it, how to deactivate this Mac, and how to get help with a missing key or lost device.",
+        "For direct release, link Download to the signed and notarized artifact. Any future App Store button must point to its separate listing and store-compatible build.",
+        "Publish an accurate privacy policy. Describe local calendars, local license data, provider requests, Dodo billing and activation data, diagnostic consent, and deletion or support contacts. There is no app-profile database or app-account deletion flow.",
+        "Complete canonical URLs, public HTML, metadata, internal links, sitemap, mobile layout, and private operator-resource protection.",
+        "Apply ScrollLaunch's AI-readable-site prompt first and citation-data-pages prompt second. Show the route and evidence plan before changes. Do not invent data or imply either prompt guarantees ranking.",
+        "Verify the domain in Search Console, submit the sitemap, and inspect priority pages. Submit Google provider branding and any necessary Calendar or Meet scope verification using the working development demonstrations.",
+        "Check Zoom and Microsoft public-distribution and consent requirements separately. No Google app-account signup client, server callback, or basic-login auth provider is configured.",
+        "Use available hosting health checks and Dodo dashboard or notification settings for operator oversight. Verify a harmless supported alert. Native permission and license failures remain actionable local UI unless a user deliberately shares diagnostics.",
+        "Reuse read-only GumCLI access for totals, pages, queries, and URL inspection. Save a baseline, distinguish empty data from failed access, and choose one useful page improvement.",
+        "Prepare original free distribution material and tagged links when requested. Domain, website, SEO, and submission work remain after the native build."
+      ],
+      "contracts": [
+        "Static pages and Dodo-hosted payment links do not require our own checkout API, customer database, license webhook, or login service.",
+        "Shared brand pages do not merge product licenses or provider credentials. Each app checks its own expected business and product identity.",
+        "Provider OAuth approval remains necessary where applicable even though app login was removed. GumCLI is a separate operator grant.",
+        "Do not log or expose a license key or buyer email in public pages, analytics, exported URLs, or diagnostics. Any return URL carrying sensitive values must be handled and redacted appropriately.",
+        "Public support and privacy URLs must exist before any later App Store submission. Store rules and direct-sale behavior are separate."
+      ],
+      "checks": [
+        "Open the brand page, app page, download, Dodo checkout, support, privacy, and terms while signed out. No app-login gate appears.",
+        "Perform a sandbox purchase, receive the key, and activate the downloadable test build. The checkout return does not unlock the app.",
+        "Verify ordinary canonical HTML remains indexable after the AI-readable exports, and private material is excluded.",
+        "Record the actual Google provider-review state and test the public flow after approval. Do not mark a prepared submission as approved.",
+        "Receive any configured harmless operator alert and verify that native license or provider error paths do not send secrets automatically.",
+        "Capture the real Search Console baseline and first-page decision without treating sparse queries as an access error."
+      ],
+      "evidence": [
+        "Shared-site route and download report",
+        "Checkout-to-key-to-activation demo",
+        "Public provider-review register",
+        "Supported alert evidence",
+        "GumCLI baseline and first page decision"
+      ],
+      "inputs": [
+        "Later domain, DNS, website hosting, Dodo dashboard access, provider-review contacts, and Search Console property access. No app database or customer-auth configuration."
+      ],
+      "screens": [],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 11,
+      "id": "11",
+      "title": "Qualify the signed release and enable live license sales",
+      "result": "The signed download works on a clean Mac, and a live product can issue and validate the correct license keys after authorized go-live.",
+      "depends_on": [
+        "10"
+      ],
+      "steps": [
+        "Run the full native feature matrix with real provider test accounts and Dodo sandbox keys, including permission, multi-source, recurrence, privacy, offline, and license repair paths.",
+        "Archive with Developer ID signing, hardened runtime, secure timestamp, and the required native entitlements. Remove fixtures, debug-only paths, and secrets.",
+        "Submit for notarization, inspect the result, staple the ticket where applicable, and assess the exact downloaded artifact with Gatekeeper.",
+        "Configure signed native updates and test an upgrade from a previous build. Preserve calendar data, provider grants, key, activation ID, and binding metadata.",
+        "Run a signed beta and prepare differentiation evidence using the actual app, original screenshots, accurate notes, and applicable code and asset notices.",
+        "Prepare the live $9 product, automatic License Key entitlement, agreed activation limit and license length, business and product identifiers, and hosted payment link. Test and live resources are distinct.",
+        "Review concrete live configuration before authorized live writes. Any genuine charge or refund requires the specific authorization for that action. If not tested, record real-transaction verification as pending.",
+        "After release authorization, publish the verified download, release notes, and appropriate checkout link. Retain a rollback artifact and support instructions for activation, lost keys, device limits, and failed updates.",
+        "If a Mac App Store release is selected later, assess the separate store build, payment, sandbox, and update rules. Do not submit the direct-download activation and updater design unchanged."
+      ],
+      "contracts": [
+        "No app signup, cloud profile, database migration, custom fulfillment webhook, or signed-license-receipt server is part of release readiness.",
+        "Dodo entitlement configuration determines key expiry and activation limits. A one-time price alone does not imply a perpetual key or lifetime future upgrades.",
+        "Correct-business and correct-product binding is established during activation. Test licenses and live licenses never cross environments.",
+        "Notarization, App Review, code and asset rights, and Google provider approval remain separate checks."
+      ],
+      "checks": [
+        "Download onto a clean Mac, confirm signing and Gatekeeper acceptance, enter a test key, connect a test provider, and perform a real meeting action without app signup.",
+        "Upgrade and reinstall using the documented license-recovery paths. Do not consume extra activations on an ordinary restart or update.",
+        "Reject wrong-product and wrong-environment keys, revoked keys, tampered local state, and an untrusted update. Preserve user data when licensing fails.",
+        "Check approved hardware and macOS targets, native accessibility, sleep and wake, and actual browser or meeting-app fallback.",
+        "Confirm live entitlement and payment-link settings after authorization. Record separately whether a genuine payment and key delivery were tested.",
+        "Demonstrate claimed differentiation in the real build and preserve the source-license register. The release checklist names any pending external review."
+      ],
+      "evidence": [
+        "Signed artifact and checksum",
+        "Notarization and Gatekeeper evidence",
+        "Clean-install, key activation, and update recordings",
+        "Live configuration checklist and transaction status",
+        "Differentiation and license provenance",
+        "Rollback and support guide"
+      ],
+      "inputs": [
+        "Apple signing access, provider approvals, Dodo business readiness, and the specific future go-live and release authorization."
+      ],
+      "screens": [
+        "update"
+      ],
+      "proposed_states": [],
+      "status": "not started"
+    },
+    {
+      "number": 12,
+      "id": "12",
+      "title": "Operate license support and improve from evidence",
+      "result": "Support handles license recovery through Dodo, and product and organic-search work follows observable evidence without a custom account backend.",
+      "depends_on": [
+        "11"
+      ],
+      "steps": [
+        "Use Dodo as the authoritative source for orders, delivered license grants, activation instances, refunds, and revocations. Inspect merchant records through trusted tools only when support needs them.",
+        "Document lost-key assistance, purchase verification, a lost or inaccessible Mac, activation-limit resets, and unknown activation outcomes. Do not build a customer login portal just to provide these initial support paths.",
+        "Verify current-device deactivation, periodic validation, offline grace, provider reconnection, and signed updates continue working in released artifacts.",
+        "Collect only necessary, consented diagnostics. Redact keys, tokens, billing details, event contents, meeting URLs, and raw provider bodies.",
+        "Back up source, signing and update material securely, and keep local SQLite migration recovery tested. A cloud profile-database backup or payment-event replay job is not part of this architecture.",
+        "Use supported hosting and Dodo operator notifications and checks. Do not assume a central server sees every local app failure.",
+        "Measure minimal consented funnel events such as download, checkout click, successful activation, and first useful action. Confirm revenue from Dodo, not client success flags. Account creation is not a funnel step.",
+        "Review indexing in week one, early search signals around day 14, and finalized comparable 28-day data. Choose one product or page improvement at a time.",
+        "Prepare original guides, demonstrations, and free distribution when requested. Scheduled work needs an explicitly configured runner; this plan schedules nothing."
+      ],
+      "contracts": [
+        "Dodo, calendar providers, and artifact hosts still process the data their operations require. No app-login database does not mean no third parties or no privacy disclosure.",
+        "Merchant-side operations, including listing remote devices and resetting activations, require privileged access and must never be enabled by embedding an API key in the app.",
+        "Explicitly revoked or invalid licenses do not regain access through offline grace. Network-only grace is bounded and cannot prove immediate offline revocation.",
+        "Support and licensing repairs do not delete remote meetings or local calendar drafts."
+      ],
+      "checks": [
+        "Complete a recovery exercise for a lost key and an inaccessible Mac using verified merchant records without asking for passwords or payment-card details.",
+        "Check that restart, upgrade, and supported recovery preserve the correct Dodo activation identity and product binding.",
+        "Exercise local storage migration recovery and verify the signed update path on the released build.",
+        "Produce one redacted diagnostic report and one Search Console comparison tied to an actual page or product change.",
+        "Any configured operator check or alert has actual execution and receipt evidence."
+      ],
+      "evidence": [
+        "Dodo-based support runbook",
+        "License and local-storage recovery evidence",
+        "First organic-search review",
+        "Signed-update operations guide"
+      ],
+      "inputs": [
+        "Actual launch date, support contact, and authorized Dodo merchant access for support. No user account or cloud database is required."
+      ],
+      "screens": [],
+      "proposed_states": [],
+      "status": "not started"
+    }
+  ],
+  "proposed_additional_states": [
+    "purchase",
+    "checkout-pending",
+    "checkout-canceled",
+    "checkout-failed",
+    "license-entry",
+    "license-activating",
+    "license-invalid",
+    "license-active",
+    "restore-license",
+    "device-limit",
+    "license-deactivate",
+    "offline-license",
+    "license-recheck-required",
+    "license-revoked",
+    "license-settings"
+  ],
+  "sources": [
+    {
+      "title": "Approved feature and source analysis",
+      "url": "../analysis.html"
+    },
+    {
+      "title": "Approved screen inventory",
+      "url": "../screen-map.json"
+    },
+    {
+      "title": "MeetPaw",
+      "url": "https://github.com/meetnazreen/meetpaw"
+    },
+    {
+      "title": "MeetingBar",
+      "url": "https://github.com/leits/MeetingBar"
+    },
+    {
+      "title": "Calendr",
+      "url": "https://github.com/pakerwreah/Calendr"
+    },
+    {
+      "title": "Itsycal",
+      "url": "https://github.com/sfsam/Itsycal"
+    },
+    {
+      "title": "Punctual",
+      "url": "https://github.com/Chykalophia/Punctual"
+    },
+    {
+      "title": "Google desktop OAuth",
+      "url": "https://developers.google.com/identity/protocols/oauth2/native-app"
+    },
+    {
+      "title": "Calendar scope definitions",
+      "url": "https://developers.google.com/workspace/calendar/api/auth"
+    },
+    {
+      "title": "Meet spaces.create",
+      "url": "https://developers.google.com/workspace/meet/api/reference/rest/v2/spaces/create"
+    },
+    {
+      "title": "Google brand verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+    },
+    {
+      "title": "Google sensitive-scope verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "title": "Microsoft online-meeting creation",
+      "url": "https://learn.microsoft.com/en-us/graph/api/application-post-onlinemeetings?view=graph-rest-1.0"
+    },
+    {
+      "title": "Dodo account MCP",
+      "url": "https://mcp.dodopayments.com/"
+    },
+    {
+      "title": "Dodo CLI",
+      "url": "https://github.com/dodopayments/dodopayments-cli"
+    },
+    {
+      "title": "Google Cloud CLI MCP",
+      "url": "https://docs.cloud.google.com/sdk/use-gcloud-mcp"
+    },
+    {
+      "title": "Google Workspace CLI",
+      "url": "https://github.com/googleworkspace/cli"
+    },
+    {
+      "title": "Vercel MCP",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+    },
+    {
+      "title": "Codex MCP configuration",
+      "url": "https://developers.openai.com/codex/mcp"
+    },
+    {
+      "title": "Apple notarization",
+      "url": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution/"
+    },
+    {
+      "title": "Apple copycat and impersonation guidance",
+      "url": "https://developer.apple.com/help/app-review/guideline-reference/4-1-prevent-copycat-rejection/"
+    },
+    {
+      "title": "Apple App Review Guidelines",
+      "url": "https://developer.apple.com/app-store/review/guidelines/"
+    },
+    {
+      "title": "Apple distribution routes",
+      "url": "https://developer.apple.com/macos/distribution/"
+    },
+    {
+      "title": "App Store support and marketing URLs",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/"
+    },
+    {
+      "title": "App Store privacy-policy URL",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-privacy/"
+    },
+    {
+      "title": "Sparkle",
+      "url": "https://sparkle-project.org/documentation/"
+    },
+    {
+      "title": "ScrollLaunch AI-readable-site prompt",
+      "url": "https://www.scrolllaunch.com/prompts/ai-readable-site.md"
+    },
+    {
+      "title": "ScrollLaunch citation-data prompt",
+      "url": "https://www.scrolllaunch.com/prompts/ai-citation-data-pages.md"
+    },
+    {
+      "title": "Google SEO guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "title": "GumCLI Search Console",
+      "url": "https://gumcli.dev/search-console"
+    },
+    {
+      "title": "Dodo License Key entitlements and public licensing endpoints",
+      "url": "https://docs.dodopayments.com/features/license-keys"
+    },
+    {
+      "title": "Dodo static payment links",
+      "url": "https://github.com/dodopayments/skills/blob/main/dodo-payments/checkout-integration/SKILL.md"
+    },
+    {
+      "title": "Dodo license activation response schema",
+      "url": "https://github.com/dodopayments/dodopayments-typescript/blob/main/src/resources/licenses.ts"
+    },
+    {
+      "title": "Zoom public-client PKCE",
+      "url": "https://developers.zoom.us/docs/integrations/PKCE/"
+    }
+  ],
+  "architecture_version": "dodo-license-keys-v2",
+  "licensing": {
+    "authority": "Dodo Payments",
+    "distribution": "direct Mac download",
+    "checkout": "Dodo-hosted static payment link",
+    "activation": "public /licenses/activate",
+    "validation": "public /licenses/validate with activation instance",
+    "deactivation": "public /licenses/deactivate for this installation",
+    "local_storage": "Keychain",
+    "cloud_database": null,
+    "app_account": null,
+    "custom_license_server": false,
+    "custom_signed_receipts": false
+  },
+  "proposed_state_specs": [
+    {
+      "id": "purchase",
+      "phase": "05",
+      "behavior": "Offer the $9 Dodo-hosted purchase and Enter license key. No signup or mandatory Google app login."
+    },
+    {
+      "id": "checkout-pending",
+      "phase": "05",
+      "behavior": "Explain that the key arrives from Dodo after payment. Return to key entry; do not poll a nonexistent app entitlement endpoint."
+    },
+    {
+      "id": "checkout-canceled",
+      "phase": "05",
+      "behavior": "Return to the app without access or an automatic repeat purchase."
+    },
+    {
+      "id": "checkout-failed",
+      "phase": "05",
+      "behavior": "Explain the failed checkout and allow a deliberate retry of the hosted link."
+    },
+    {
+      "id": "license-entry",
+      "phase": "05",
+      "behavior": "Collect a pasted key, explain Dodo verification, and keep it out of logs and ordinary preferences."
+    },
+    {
+      "id": "license-activating",
+      "phase": "05",
+      "behavior": "Show activation in progress and prevent duplicate actions. Preserve an unknown outcome after timeout."
+    },
+    {
+      "id": "license-invalid",
+      "phase": "05",
+      "behavior": "Distinguish malformed, nonexistent, expired, disabled, and wrong-product keys where the API provides evidence."
+    },
+    {
+      "id": "license-active",
+      "phase": "05",
+      "behavior": "Show active access and this installation's status. Mask the key and retain its activation instance."
+    },
+    {
+      "id": "restore-license",
+      "phase": "05",
+      "behavior": "Re-enter the original key or get purchase-recovery help. Do not offer app-account sign-in or email-only automatic ownership."
+    },
+    {
+      "id": "device-limit",
+      "phase": "05",
+      "behavior": "Explain the activation limit. Offer current-device deactivation or support for a lost or inaccessible device. Do not promise remote device listing from public APIs."
+    },
+    {
+      "id": "license-deactivate",
+      "phase": "05",
+      "behavior": "Confirm Deactivate this Mac and use its key and instance ID. Preserve recovery information if the result is unknown."
+    },
+    {
+      "id": "offline-license",
+      "phase": "05",
+      "behavior": "Use the approved bounded grace after a prior successful check. Explain when online verification is next required."
+    },
+    {
+      "id": "license-recheck-required",
+      "phase": "05",
+      "behavior": "Require a valid online check when grace expires, no valid cache exists, or time rollback is detected. Preserve app data."
+    },
+    {
+      "id": "license-revoked",
+      "phase": "05",
+      "behavior": "Explain confirmed invalidation or refund status and offer recovery or support. No offline-grace override."
+    },
+    {
+      "id": "license-settings",
+      "phase": "05",
+      "behavior": "Show masked license status, last successful check, current-Mac deactivation, and support. Provider connections remain a separate settings area."
+    }
+  ],
+  "approved_screen_owners": {
+    "welcome": "02",
+    "source": "02",
+    "permission": "02",
+    "permission-denied": "02",
+    "calendar-pick": "02",
+    "ready": "02",
+    "today": "02",
+    "month": "02",
+    "tomorrow": "02",
+    "event": "02",
+    "read-only": "02",
+    "no-link": "02",
+    "search": "02",
+    "search-empty": "02",
+    "empty": "02",
+    "offline": "02",
+    "rooms": "02",
+    "room-editor": "02",
+    "calendar-settings": "02",
+    "appearance": "02",
+    "general": "02",
+    "privacy": "02",
+    "diagnostics": "02",
+    "hidden-events": "02",
+    "all-day": "02",
+    "provider-picker": "03",
+    "auth": "03",
+    "accounts": "03",
+    "reconnect": "03",
+    "disconnect": "03",
+    "opening": "04",
+    "routing": "04",
+    "link-rules": "04",
+    "shortcuts": "04",
+    "shortcut-conflict": "04",
+    "link-choices": "04",
+    "instant": "06",
+    "generating": "06",
+    "created": "06",
+    "creation-error": "06",
+    "schedule": "08",
+    "conflict": "08",
+    "timezones": "08",
+    "recurrence": "08",
+    "review": "08",
+    "saved": "08",
+    "editing": "08",
+    "series": "08",
+    "delete": "08",
+    "partial": "08",
+    "quick-add": "08",
+    "saved-details": "08",
+    "write-error": "08",
+    "reminders": "08",
+    "new-reminder": "08",
+    "reminder-permission": "08",
+    "reminder": "09",
+    "full-alert": "09",
+    "active": "09",
+    "notification-blocked": "09",
+    "auto-open": "09",
+    "notifications": "09",
+    "private-alert": "09",
+    "update": "11"
+  }
+}

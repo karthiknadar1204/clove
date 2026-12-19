@@ -1,0 +1,20 @@
+{
+  "all_passed" : true,
+  "checks" : {
+    "bindings_restored_after_registry_restart" : true,
+    "missing_profile_requires_fallback" : true,
+    "native_conflict_rejected" : true,
+    "native_hotkey_registration" : true,
+    "native_launcher_blocks_http" : true,
+    "previous_binding_retained" : true,
+    "registered_carbon_handler_dispatch" : true,
+    "restored_carbon_handler_dispatch" : true,
+    "wake_draft_persisted" : true,
+    "wake_notification_preserves_draft" : true,
+    "wake_notification_refreshes_calendar" : true
+  },
+  "installed_browser_destinations" : 3,
+  "physical_sleep_tested" : false,
+  "private_contents_recorded" : false,
+  "probe" : "phase04-native"
+}

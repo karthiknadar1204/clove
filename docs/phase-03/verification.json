@@ -1,0 +1,175 @@
+{
+  "phase": "03",
+  "checked_at": "2026-11-23T17:24:27.330319+00:00",
+  "source_digest": "e2aec4ab4295d436ed3aee7b7b17eb785b3599b0138b37b34841ad32756370f0",
+  "implementation_checks_passed": true,
+  "phase_acceptance_complete": false,
+  "checks": [
+    {
+      "name": "phase-boundary",
+      "status": "passed",
+      "evidence": "Phase 04\u201312 remain not started"
+    },
+    {
+      "name": "approved-inputs-unchanged",
+      "status": "passed",
+      "evidence": "34 files unchanged"
+    },
+    {
+      "name": "appauth-pinned",
+      "status": "passed",
+      "evidence": {
+        "identity": "appauth-ios",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/openid/AppAuth-iOS.git",
+        "state": {
+          "revision": "a972daac82d449d58ab119e91c68153e29ddac33",
+          "version": "3.0.0"
+        }
+      }
+    },
+    {
+      "name": "five-live-provider-routes",
+      "status": "passed",
+      "evidence": [
+        ".providerPicker",
+        ".auth",
+        ".accounts",
+        ".reconnect",
+        ".disconnect"
+      ]
+    },
+    {
+      "name": "installed-skills",
+      "status": "passed",
+      "evidence": "build/phase03-verification-20261123-225411/installed-skills.log"
+    },
+    {
+      "name": "domain-tests",
+      "status": "passed",
+      "evidence": "build/phase03-verification-20261123-225411/domain-tests.log"
+    },
+    {
+      "name": "phase03-behavior-coverage",
+      "status": "passed",
+      "evidence": {
+        "tests": 62,
+        "suites": 10
+      }
+    },
+    {
+      "name": "native-debug",
+      "status": "passed",
+      "evidence": "build/phase03-verification-20261123-225411/native-debug.log"
+    },
+    {
+      "name": "native-release",
+      "status": "passed",
+      "evidence": "build/phase03-verification-20261123-225411/native-release.log"
+    },
+    {
+      "name": "universal-release",
+      "status": "passed",
+      "evidence": [
+        "x86_64",
+        "arm64"
+      ]
+    },
+    {
+      "name": "menu-bar-and-baseline",
+      "status": "passed",
+      "evidence": "LSUIElement, macOS 14, Calendar usage description"
+    },
+    {
+      "name": "release-excludes-controlled-providers",
+      "status": "passed",
+      "evidence": []
+    },
+    {
+      "name": "release-signature",
+      "status": "passed",
+      "evidence": "build/phase03-verification-20261123-225411/release-signature.log"
+    },
+    {
+      "name": "five-phase03-native-ui-scenarios",
+      "status": "passed",
+      "evidence": {
+        "testCompactConnectionsSelectionAndIsolatedDisconnect": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        },
+        "testCancelAuthorizationKeepsEmptyAccountsAndStaysInPopover": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        },
+        "testDeclinedConsentShowsRecoverableError": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Auth-Return.xcresult"
+        },
+        "testWrongAccountReconnectPreservesOriginalConnection": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Auth-Return.xcresult"
+        },
+        "testMissingDevelopmentClientDoesNotPretendToConnect": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        }
+      }
+    },
+    {
+      "name": "prior-phase-ui-scenarios",
+      "status": "passed",
+      "evidence": {
+        "Phase02UITests/testCorruptionShowsRecoveryWithoutResettingTheFile()": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        },
+        "Phase02UITests/testOnboardingExplanationPrecedesControlledPermissionFlow()": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        },
+        "Phase02UITests/testSavedLinksCreateRestartEditDeleteWithCalendarDenied()": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        },
+        "Phase02UITests/testSearchDetailsHideRestoreAndMonthNavigation()": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Search-Retry.xcresult"
+        },
+        "Phase02UITests/testSourceFailureRetainsCacheAndTitlePrivacyPersists()": {
+          "result": "Passed",
+          "bundle": "build/Phase03-Final.xcresult"
+        }
+      }
+    },
+    {
+      "name": "native-appauth-boundaries",
+      "status": "passed",
+      "evidence": {
+        "bounded_loopback": true,
+        "fresh_state": true,
+        "invalid_state_rejected": true,
+        "no_network_token_exchange": true,
+        "pkce_s256": true,
+        "valid_callback_accepted": true,
+        "wrong_redirect_rejected": true
+      }
+    },
+    {
+      "name": "native-keychain",
+      "status": "blocked",
+      "evidence": {
+        "checks": {
+          "keychain_add_read": false
+        },
+        "status": -34018,
+        "report": "build/phase03/native-provider-probe-final.json"
+      }
+    },
+    {
+      "name": "real-google-restart-and-recovery",
+      "status": "blocked",
+      "evidence": "User deferred Apple account/development signing; no real grant completed"
+    }
+  ]
+}

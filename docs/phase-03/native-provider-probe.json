@@ -1,0 +1,16 @@
+{
+  "all_passed" : false,
+  "checks" : {
+    "bounded_loopback" : true,
+    "fresh_state" : true,
+    "invalid_state_rejected" : true,
+    "keychain_add_read" : false,
+    "no_network_token_exchange" : true,
+    "pkce_s256" : true,
+    "valid_callback_accepted" : true,
+    "wrong_redirect_rejected" : true
+  },
+  "keychain_status" : -34018,
+  "private_contents_recorded" : false,
+  "probe" : "phase03-native"
+}

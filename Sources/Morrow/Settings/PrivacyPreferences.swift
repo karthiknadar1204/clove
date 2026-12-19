@@ -1,0 +1,37 @@
+import SwiftUI
+
+struct PrivacyPreferences: View {
+    let session: ShellSession
+    let workspace: LocalWorkspace
+
+    var body: some View {
+        HeadingView(title: "Privacy", subtitle: "What Morrow stores on this Mac and shares with connected services.")
+        PreferenceGroup(title: "On this Mac") {
+            Label("Calendar data & preferences", systemImage: "internaldrive")
+                .morrowFont(13, weight: .medium)
+            PreferenceCaption(text: "Morrow stores calendar copies, hidden events, drafts and saved links locally. Preferences use macOS settings. Google credentials and your Dodo key have separate Keychain entries.")
+            PreferenceActions {
+                Button("Show local data files", systemImage: "folder", action: workspace.revealData)
+                Button("Calendar privacy settings", systemImage: "arrow.up.right", action: workspace.showPrivacySettings)
+            }
+            .buttonStyle(MorrowButtonStyle())
+        }
+        PreferenceGroup(title: "Connected services") {
+            Label("Calendars & reminders", systemImage: "calendar")
+            PreferenceCaption(text: "Google receives requests to read selected calendars and create Meet links. Confirmed changes go to your chosen Google or Apple calendar. Google handles invitations. Apple Calendar and Reminders can sync separately. Reminders needs its own permission.")
+            Divider()
+            Label("License verification", systemImage: "key")
+            PreferenceCaption(text: "Dodo receives your license key and activation reference. Calendar data stays separate.")
+        }
+        PreferenceGroup(title: "Visibility") {
+            PreferenceCaption(text: "Alerts are scheduled on this Mac. Automatic Meet opening requires your permission for each calendar. Hide titles in Appearance to keep them out of the menu bar and alerts.")
+            PreferenceLink(title: "Title privacy", symbol: "eye.slash", value: session.privateTitles ? "Private" : "Visible") {
+                session.requestSettings(.appearance)
+            }
+            Divider()
+            PreferenceLink(title: "Redacted diagnostics", symbol: "waveform.path.ecg", value: "Review") {
+                session.requestSettings(.diagnostics)
+            }
+        }
+    }
+}

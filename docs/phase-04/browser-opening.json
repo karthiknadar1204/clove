@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-24T04:13:18.482682+00:00",
+  "real_launcher": true,
+  "checks": {
+    "safari_current_session": true,
+    "chrome_application": true,
+    "chrome_profile": true,
+    "system_default": true
+  },
+  "observations": [
+    {
+      "route": "Safari current session",
+      "entry": "Morrow Search row Join Google Meet, with --real-browser and controlled Calendar data",
+      "sample_url": "https://meet.google.com/test-a-one",
+      "observed": "Safari displayed Google Meet Invalid video call name. Morrow displayed Opened."
+    },
+    {
+      "route": "Google Chrome application",
+      "entry": "Native BrowserLauncher API probe in the Debug app",
+      "sample_url": "https://meet.google.com/abc-mnop-xyz",
+      "observed": "Chrome tab 10506144 displayed Check your meeting code."
+    },
+    {
+      "route": "Available Chrome profile",
+      "entry": "Native BrowserLauncher API probe, explicit local profile metadata discovery",
+      "sample_url": "https://meet.google.com/abc-mnop-xyz",
+      "observed": "Chrome tab 10506148 displayed Check your meeting code."
+    },
+    {
+      "route": "System default browser",
+      "entry": "Native BrowserLauncher API probe in the Debug app",
+      "sample_url": "https://meet.google.com/abc-mnop-xyz",
+      "observed": "Chrome tab 10506152 displayed Check your meeting code."
+    }
+  ],
+  "api_reports": {
+    "chrome": {
+      "joined": false,
+      "os_request_accepted": true,
+      "probe": "phase04-browser",
+      "selection": "chrome",
+      "url": "https://meet.google.com/abc-mnop-xyz"
+    },
+    "profile": {
+      "joined": false,
+      "os_request_accepted": true,
+      "probe": "phase04-browser",
+      "selection": "profile",
+      "url": "https://meet.google.com/abc-mnop-xyz"
+    },
+    "system": {
+      "joined": false,
+      "os_request_accepted": true,
+      "probe": "phase04-browser",
+      "selection": "system",
+      "url": "https://meet.google.com/abc-mnop-xyz"
+    }
+  },
+  "joined_a_call": false,
+  "created_calendar_event": false,
+  "google_identity_verified": false,
+  "camera_or_microphone_permissions_granted": false,
+  "limitation": "OS URL delivery only. Sample codes do not establish a live meeting or account admission."
+}

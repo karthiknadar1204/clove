@@ -1,0 +1,62 @@
+{
+  "recorded_on": "2026-11-23",
+  "reference_app_implementation_copied": false,
+  "entries": [
+    {
+      "name": "MeetPaw",
+      "repository": "https://github.com/meetnazreen/meetpaw",
+      "revision": "3ad513107c24bd43f97191fbaa931cbbad694f04",
+      "use": "research reference only",
+      "license_snapshot": "docs/reference-licenses/MeetPaw-LICENSE.txt",
+      "license_source": "https://github.com/meetnazreen/meetpaw/blob/3ad513107c24bd43f97191fbaa931cbbad694f04/LICENSE",
+      "license_sha256": "0d2dd25689eebf8ef43d43ed6ad59bacdffc29f2b9d96a31980d9008dd7aaa9a"
+    },
+    {
+      "name": "MeetingBar",
+      "repository": "https://github.com/leits/MeetingBar",
+      "revision": "c8deee4907933883ba2bd08f5f425844d5611efd",
+      "use": "research reference only",
+      "license_snapshot": "docs/reference-licenses/MeetingBar-LICENSE.txt",
+      "license_source": "https://github.com/leits/MeetingBar/blob/c8deee4907933883ba2bd08f5f425844d5611efd/LICENSE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "name": "Calendr",
+      "repository": "https://github.com/pakerwreah/Calendr",
+      "revision": "aaabf76d8161d979918ee535432ee0c4b3d17808",
+      "use": "research reference only",
+      "license_snapshot": "docs/reference-licenses/Calendr-LICENSE.txt",
+      "license_source": "https://github.com/pakerwreah/Calendr/blob/aaabf76d8161d979918ee535432ee0c4b3d17808/LICENSE",
+      "license_sha256": "e132934264e19ec7019dddf9dd3203ddee519050b6bf503a15eec133b0d82d86"
+    },
+    {
+      "name": "Itsycal",
+      "repository": "https://github.com/sfsam/Itsycal",
+      "revision": "287576c50d81574b465039119acad3fca2a5d9da",
+      "use": "research reference only",
+      "license_snapshot": "docs/reference-licenses/Itsycal-LICENSE.txt",
+      "license_source": "https://github.com/sfsam/Itsycal/blob/287576c50d81574b465039119acad3fca2a5d9da/LICENSE.txt",
+      "license_sha256": "425979b62bb74c0bc610b696b2b4f2ce32bf492805833d25573749f03c3b0a1e"
+    },
+    {
+      "name": "Punctual",
+      "repository": "https://github.com/Chykalophia/Punctual",
+      "revision": "3c3b6d50150b236d806596f192658c601743d107",
+      "use": "research reference only",
+      "license_snapshot": "docs/reference-licenses/Punctual-LICENSE.txt",
+      "license_source": "https://github.com/Chykalophia/Punctual/blob/3c3b6d50150b236d806596f192658c601743d107/LICENSE",
+      "notice_snapshot": "docs/reference-licenses/Punctual-NOTICE.txt",
+      "notice_source": "https://github.com/Chykalophia/Punctual/blob/3c3b6d50150b236d806596f192658c601743d107/NOTICE",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "notice_sha256": "3de254757fb2f367cff4aa15d7db3034d0ae38af5c2b7aaff215c715e6db144c"
+    }
+  ],
+  "prototype_dependency": {
+    "name": "Lucide",
+    "version": "1.17.0",
+    "use": "documentation prototype only",
+    "license": "ISC with MIT terms for Feather-derived icons",
+    "notice_snapshot": "docs/spec/design/vendor/lucide-LICENSE.txt",
+    "notice_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+  }
+}

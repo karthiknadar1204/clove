@@ -1,0 +1,164 @@
+{
+  "checked_on": "2026-11-23",
+  "commands": {
+    "macos": {
+      "command": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "exit_code": 0,
+      "output": "27.2.1"
+    },
+    "host_architecture": {
+      "command": [
+        "uname",
+        "-m"
+      ],
+      "exit_code": 0,
+      "output": "arm64"
+    },
+    "xcode": {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "Xcode 27.2\nBuild version 27B52"
+    },
+    "developer_directory": {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exit_code": 0,
+      "output": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "macos_sdk_version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exit_code": 0,
+      "output": "27.2"
+    },
+    "swift": {
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0\nswift-driver version: 1.168.6"
+    },
+    "git": {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "git version 2.51.0"
+    },
+    "github_cli": {
+      "command": [
+        "gh",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "gh version 2.97.0 (2026-07-31)\nhttps://github.com/cli/cli/releases/tag/v2.97.0"
+    },
+    "python": {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Python 3.13.7"
+    }
+  },
+  "optional_tools": {
+    "gcloud": {
+      "installed": true,
+      "service_permission_proven": false
+    },
+    "gws": {
+      "installed": false,
+      "service_permission_proven": false
+    },
+    "gum": {
+      "installed": true,
+      "service_permission_proven": false
+    },
+    "node": {
+      "installed": true,
+      "service_permission_proven": false
+    },
+    "vercel": {
+      "installed": true,
+      "service_permission_proven": false
+    },
+    "codex": {
+      "installed": true,
+      "service_permission_proven": false
+    }
+  },
+  "credentials_exported": false,
+  "cloud_provisioning_performed": false,
+  "signing": {
+    "query_exit_code": 0,
+    "valid_identity_count": 0,
+    "developer_id_application_count": 0,
+    "private_keys_accessed": false,
+    "blocks_phase_00": false,
+    "release_access_verification_phase": "11"
+  },
+  "external_access": {
+    "github_initial_metadata_permission": "READ",
+    "remote_write_verified": false,
+    "google_cached_cli_identity_present_at_intake": true,
+    "google_app_project_permissions_verified": false,
+    "dodo_merchant_access_verified": false,
+    "zoom_access_verified": false,
+    "microsoft_access_verified": false,
+    "public_provider_approval_submitted": false
+  },
+  "framework_typechecks": {
+    "arm64": {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-module-cache-path",
+        "build/phase-00/module-cache",
+        "-module-name",
+        "Phase00FrameworkProbe",
+        "build/phase-00/framework_probe.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    "x86_64": {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "x86_64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-module-cache-path",
+        "build/phase-00/module-cache",
+        "-module-name",
+        "Phase00FrameworkProbe",
+        "build/phase-00/framework_probe.swift"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "runtime_hardware_compatibility_verified": false
+}

@@ -1,0 +1,86 @@
+{
+  "phase": "00",
+  "checked_at_utc": "2026-11-23T04:29:50.800899+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "repository_origin",
+      "passed": true,
+      "detail": "All project files are in the Clove checkout with the specified Git origin."
+    },
+    {
+      "name": "product_contract",
+      "passed": true,
+      "detail": "License-only architecture, provider scope, price, and unresolved policies match the approved input."
+    },
+    {
+      "name": "phase_boundary",
+      "passed": true,
+      "detail": {
+        "phase_01_started": false,
+        "unexpected_app_files": []
+      }
+    },
+    {
+      "name": "approved_snapshot_integrity",
+      "passed": true,
+      "detail": {
+        "files": 34,
+        "changed_or_missing": []
+      }
+    },
+    {
+      "name": "design_and_screen_coverage",
+      "passed": true,
+      "detail": "All 64 approved screens retain one owner; violet menu-bar design and provider authorization remain intact."
+    },
+    {
+      "name": "source_notice_integrity",
+      "passed": true,
+      "detail": {
+        "license_or_notice_files": 7,
+        "errors": []
+      }
+    },
+    {
+      "name": "documentation_links",
+      "passed": true,
+      "detail": {
+        "checked_local_links": 281,
+        "errors": []
+      }
+    },
+    {
+      "name": "secret_hygiene",
+      "passed": true,
+      "detail": {
+        "high_confidence_patterns_only": true,
+        "flagged_paths": []
+      }
+    },
+    {
+      "name": "gitignore_coverage",
+      "passed": true,
+      "detail": "Compiler artifacts, environment secrets, downloaded credentials, and signing files are ignored."
+    },
+    {
+      "name": "mac_development_toolchain",
+      "passed": true,
+      "detail": "Xcode, Swift, the selected Mac SDK, Git, GitHub CLI, and Python commands succeed."
+    },
+    {
+      "name": "framework_typecheck_arm64",
+      "passed": true,
+      "detail": "Native framework imports at macOS 14.0 deployment target. No app executable or Xcode project created."
+    },
+    {
+      "name": "framework_typecheck_x86_64",
+      "passed": true,
+      "detail": "Native framework imports at macOS 14.0 deployment target. No app executable or Xcode project created."
+    }
+  ],
+  "phase_01_started": false,
+  "application_implemented": false,
+  "live_provider_or_payment_tests_performed": false,
+  "command": "python3 scripts/verify_phase00.py"
+}
