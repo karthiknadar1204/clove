@@ -7,7 +7,9 @@ struct ProviderConnectionView: View {
     let session: ShellSession
     @Bindable var workspace: ProviderWorkspace
     let inSettings: Bool
+    #if DEBUG
     @State private var importing = false
+    #endif
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -20,11 +22,15 @@ struct ProviderConnectionView: View {
             case .providerPicker:
                 HeadingView(title: "Connect Google Calendar", subtitle: "Read your calendar list and events. Credentials stay in Keychain on this Mac.")
                 if !workspace.configured {
+                    #if DEBUG
                     PreferenceGroup(title: "Development setup") {
                         PreferenceCaption(text: "Import the Desktop OAuth client JSON from Morrow’s Google Cloud project. The client is stored in Keychain.")
                         Button("Import Desktop client JSON") { importing = true }
                             .buttonStyle(MorrowButtonStyle()).accessibilityIdentifier("provider.import")
                     }
+                    #else
+                    NoteView(text: ProviderError.configuration.message, warning: true)
+                    #endif
                 }
                 PreferenceCaption(text: "Approve access in your browser. You can allow Meet creation and editing on your own calendars separately.")
                 Button("Connect Google", systemImage: "arrow.up.right", action: connect)
@@ -108,9 +114,11 @@ struct ProviderConnectionView: View {
             if let message = workspace.message { NoteView(text: message).accessibilityIdentifier("provider.message") }
         }
         .disabled(workspace.busy)
+        #if DEBUG
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             if case .success(let url) = result { Task { await workspace.importClient(from: url) } }
         }
+        #endif
     }
 
     private var selected: ProviderConnection? { workspace.connections.first { $0.id == workspace.selectedID } }

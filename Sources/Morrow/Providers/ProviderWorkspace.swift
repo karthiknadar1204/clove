@@ -36,7 +36,9 @@ final class ProviderWorkspace {
             credentials = volatile; client = DevelopmentGoogleClient()
         } else { credentials = keychain; client = GoogleOAuthClient(credentials: keychain) }
         #else
-        credentials = keychain; client = GoogleOAuthClient(credentials: keychain)
+        credentials = keychain
+        client = GoogleOAuthClient()
+        configured = GoogleOAuthClient.bundledClient != nil
         #endif
     }
 
@@ -45,8 +47,8 @@ final class ProviderWorkspace {
         manager = ProviderConnectionManager(store: store, credentials: credentials, client: client)
         do {
             try await reload()
-            configured = try await credentials.read(GoogleDesktopConfiguration.credentialReference) != nil
             #if DEBUG
+            configured = try await credentials.read(GoogleDesktopConfiguration.credentialReference) != nil
             if client is DevelopmentGoogleClient { configured = true }
             #endif
             try await manager?.cleanupCredentials()
@@ -70,6 +72,7 @@ final class ProviderWorkspace {
         } catch { message = (error as? ProviderError ?? .storage).message }
     }
 
+    #if DEBUG
     func importClient(from url: URL) async {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -79,6 +82,7 @@ final class ProviderWorkspace {
             configured = true; message = "Desktop client ready. You can connect Google now."
         } catch { message = (error as? ProviderError ?? .configuration).message }
     }
+    #endif
 
     func prepareAuthorization(for account: ProviderConnection?, capability: GoogleCapability, from origin: AuthorizationOrigin) -> Bool {
         guard !busy, !isAuthorizing else { return false }

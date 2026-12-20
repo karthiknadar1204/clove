@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-12-19",
+  "updated_on": "2026-12-20",
   "authorized_phase": "10",
   "phase_01_started": true,
   "initial_repository_state": {
@@ -89,7 +89,7 @@
       "id": "10",
       "title": "Build the shared brand website, provider approval, and SEO",
       "status": "in_progress",
-      "acceptance_gate": "The local Next.js preview covers six public routes. Production build, lint, type checking, 15 browser tests and a configured-domain sitemap check passed. A Ridge Test Mode USD 9.00 order issued a non-expiring key. Signed Mac activation, Keychain reload, validation, two slots, third activation rejection, release, replacement and cleanup passed. The existing meetpaw grant revalidated and its original Keychain entry stayed unchanged. Eight licensing UI tests passed. Public hosting, support contact, download, Google review, alerts and Search Console remain pending. Live checkout is disabled."
+      "acceptance_gate": "The six public pages on https://meetmorrow.space are live. All 17 browser tests, 51 live HTTP checks and three viewport widths passed. Search Console processed six URLs. The homepage and /morrow are indexed. GumCLI returned no query rows, so /morrow now explains scheduling with guests and instant links. The hourly health check delivered an intentional failure email and recovered. Google branding is verified and published. The production Desktop client requested the four initial scopes using PKCE. Three sensitive scopes still require a video, submission, approval and post-approval testing. The private universal 0.1.0 preview passed 252 core tests, 27 release checks, Developer ID notarization and Gatekeeper. A USD 9 Ridge sandbox key activated the preview and revalidated after restart. Earlier slot, deactivation, replacement and legacy meetpaw checks passed. Public downloads are on hold until Google review. Live sales remain disabled."
     },
     {
       "id": "11",

@@ -10,7 +10,15 @@ protocol GoogleAuthorizing: GoogleConnectionClient {
 
 @MainActor
 final class GoogleOAuthClient: GoogleAuthorizing {
+    #if DEBUG
     private let credentials: any CredentialStore
+    #else
+    static let bundledClient: GoogleDesktopConfiguration? = {
+        guard let url = Bundle.main.url(forResource: "GoogleDesktop", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? GoogleDesktopConfiguration.parse(data)
+    }()
+    #endif
     private let api = GoogleCalendarConnectionAPI()
     private var listener: OIDRedirectHTTPHandler?
     private var authorization: (any OIDExternalUserAgentSession)?
@@ -19,11 +27,17 @@ final class GoogleOAuthClient: GoogleAuthorizing {
     private var attempt: UUID?
     private let configuration = OIDServiceConfiguration(authorizationEndpoint: URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!, tokenEndpoint: URL(string: "https://oauth2.googleapis.com/token")!)
 
+    #if DEBUG
     init(credentials: any CredentialStore) { self.credentials = credentials }
+    #endif
 
     private func desktopClient() async throws -> GoogleDesktopConfiguration {
+        #if DEBUG
         guard let data = try await credentials.read(GoogleDesktopConfiguration.credentialReference),
               let client = try? JSONDecoder().decode(GoogleDesktopConfiguration.self, from: data) else { throw ProviderError.configuration }
+        #else
+        guard let client = Self.bundledClient else { throw ProviderError.configuration }
+        #endif
         return client
     }
 

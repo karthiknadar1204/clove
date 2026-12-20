@@ -82,7 +82,13 @@ final class ShellSession {
         month = CalendarMonth(year: parts.year ?? 2026, month: parts.month ?? 1)
         selectedDay = parts.day ?? 1
         agendaState = .empty
-        let location = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Clove/Morrow", isDirectory: true)
+        #if DEBUG
+        let dataFolder = "Clove/Morrow"
+        #else
+        let dataFolder = "Morrow"
+        #endif
+        let location = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent(dataFolder, isDirectory: true)
         local = LocalWorkspace(directory: location, source: source ?? EventKitCalendarSource())
         meetings = MeetingWorkspace(controlled: controlledTest)
         meetings?.onSaved = { [weak self] in Task { await self?.local?.reloadState() } }

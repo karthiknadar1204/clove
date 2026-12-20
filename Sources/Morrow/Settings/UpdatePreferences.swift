@@ -20,8 +20,13 @@ struct UpdatePreferences: View {
                 }
             }
             Divider()
+            #if DEBUG
             Label("Development build", systemImage: "hammer")
             PreferenceCaption(text: "This build has no automatic updater. Install a newer development build to update Morrow.")
+            #else
+            Label("Preview build", systemImage: "macbook")
+            PreferenceCaption(text: "This preview uses test licenses. Download a newer version from Morrow’s website to update.")
+            #endif
         }
     }
 

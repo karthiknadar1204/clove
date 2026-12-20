@@ -81,7 +81,11 @@ public enum ProviderError: String, Error, Sendable, CustomStringConvertible {
         case .offline: "Google is unavailable. Your saved information is kept; try again when online."
         case .keychain: "Keychain is unavailable. Unlock this Mac and try again. No credentials were reset."
         case .signing: "This development build needs Apple Development signing and its Keychain entitlement before Google credentials can be stored. Open the project’s Signing & Capabilities in Xcode."
+        #if DEBUG
         case .configuration: "Import Morrow’s Desktop OAuth client JSON to prepare this development build."
+        #else
+        case .configuration: "Google connections are unavailable in this build. Contact Morrow support or use Apple Calendar."
+        #endif
         case .wrongAccount: "This is a different Google account. Choose the original account to reconnect, or add a separate connection."
         case .alreadyConnected: "This Google account is already connected. Use its Reconnect action instead."
         case .stale: "This connection changed while Google was responding. Start again."
