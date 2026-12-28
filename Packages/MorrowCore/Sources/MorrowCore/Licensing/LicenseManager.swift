@@ -30,9 +30,9 @@ public actor LicenseManager {
             case nil: snapshot = LicenseSnapshot()
             case .activating: present(.activationUnknown)
             case .grant(let grant, let state):
-                guard configuration.accepts(grant) else { present(.wrongProduct); return snapshot }
-                if state == .invalid { present(.invalidKey) }
-                else if state == .deactivating { present(.deactivationUnknown) }
+                if state == .deactivating { present(.deactivationUnknown) }
+                else if !configuration.accepts(grant) { present(.wrongProduct) }
+                else if state == .invalid { present(.invalidKey) }
                 else { present(.verificationRequired) }
             }
         } catch { present(storageFailure(error)) }
@@ -65,9 +65,8 @@ public actor LicenseManager {
                 } else { present(.activationUnknown) }
                 return snapshot
             }
-            let binding = configuration.binding(for: activation)
-            let grant = LicenseGrant(key: key, activation: activation, configuration: binding ?? configuration, lastSuccess: nil, observed: clock())
-            guard binding != nil else {
+            let grant = LicenseGrant(key: key, activation: activation, configuration: configuration, lastSuccess: nil, observed: clock())
+            guard configuration.accepts(grant) else {
                 try await persist(.grant(grant, .wrongProduct))
                 do { try await service.deactivate(key, instanceID: activation.instanceID); try await clear() }
                 catch { }
@@ -92,7 +91,10 @@ public actor LicenseManager {
     }
 
     private func validateStoredGrant(_ grant: LicenseGrant, previous: LicenseJournal.State) async -> LicenseSnapshot {
-        guard configuration.accepts(grant) else { present(.wrongProduct); return snapshot }
+        guard configuration.accepts(grant) else {
+            present(previous == .deactivating ? .deactivationUnknown : .wrongProduct)
+            return snapshot
+        }
         let now = clock()
         lastAttempt = now
         do {

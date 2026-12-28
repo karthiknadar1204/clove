@@ -168,10 +168,9 @@ def verify_binary(binary):
     blob = binary.read_bytes()
     hosts = set(re.findall(rb'[A-Za-z0-9.-]*\.dodopayments\.com', blob))
     require(hosts == {b'test.dodopayments.com', b'test.checkout.dodopayments.com'}, 'dodo-test-only')
-    require(all(item in blob for item in (
-        b'bus_0NsQ10Q006oAbKycEFpmg', b'pdt_0NuPAitW0XquweQCvvAcV',
+    require(set(re.findall(rb'(?:bus|pdt)_[A-Za-z0-9]{21}', blob)) == {
         b'bus_0NscM8t9zLaOUIOTpG2vh', b'pdt_0NscQ4OA1MLmPBb45MYKV',
-    )), 'ridge-and-meetpaw')
+    }, 'meetpaw-only')
     require(not any(item in blob for item in (
         b'--google-client-json', b'--license-unlocked-fixture', b'--google-test-backend',
         b'--license-test-backend', b'Development setup', b'Import Desktop client JSON',

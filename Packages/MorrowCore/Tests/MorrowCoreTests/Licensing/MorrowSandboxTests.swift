@@ -3,37 +3,38 @@ import Testing
 @testable import MorrowCore
 
 struct MorrowSandboxTests {
-    let ridge: LicenseConfiguration
     let meetpaw: LicenseConfiguration
+    let ridge: LicenseConfiguration
 
     init() throws {
-        ridge = try .morrowSandbox()
-        meetpaw = try LicenseConfiguration(businessID: "bus_0NscM8t9zLaOUIOTpG2vh", productID: "pdt_0NscQ4OA1MLmPBb45MYKV")
+        meetpaw = try .morrowSandbox()
+        ridge = try LicenseConfiguration(businessID: "bus_0NsQ10Q006oAbKycEFpmg", productID: "pdt_0NuPAitW0XquweQCvvAcV")
     }
 
-    @Test func checkoutUsesRidgeAndOnlyTheTwoExactPairsAreAccepted() throws {
-        #expect(ridge.businessID == "bus_0NsQ10Q006oAbKycEFpmg")
-        #expect(ridge.checkoutURL.absoluteString == "https://test.checkout.dodopayments.com/buy/pdt_0NuPAitW0XquweQCvvAcV?quantity=1")
-        #expect(ridge.environment == "test_mode")
+    @Test func checkoutUsesMeetpawOnly() {
+        #expect(meetpaw.businessID == "bus_0NscM8t9zLaOUIOTpG2vh")
+        #expect(meetpaw.checkoutURL.absoluteString == "https://test.checkout.dodopayments.com/buy/pdt_0NscQ4OA1MLmPBb45MYKV?quantity=1")
+        #expect(meetpaw.environment == "test_mode")
         #expect(LicenseConfiguration.priceCents == 900)
+    }
+
+    @Test func onlyMeetpawCanUnlockAnArchivedGrant() throws {
         for business in [ridge.businessID, meetpaw.businessID, "bus_other"] {
             for product in [ridge.productID, meetpaw.productID, "pdt_other"] {
                 let activation = LicenseActivation(businessID: business, productID: product, licenseID: "lic", instanceID: "instance")
-                let candidate = try LicenseConfiguration(businessID: business, productID: product)
-                let expected = [ridge, meetpaw].first { $0 == candidate }
-                #expect(ridge.binding(for: activation) == expected)
+                for stored in [meetpaw, ridge] {
+                    let grant = LicenseGrant(key: try LicenseKey("test-key"), activation: activation, configuration: stored,
+                                             lastSuccess: .now, observed: LicenseClockSample(wall: .now, uptime: 100))
+                    let archive = try JSONEncoder().encode(LicenseJournal.grant(grant, .verified))
+                    guard case .grant(let restored, .verified) = try JSONDecoder().decode(LicenseJournal.self, from: archive) else {
+                        Issue.record("Stored grants must remain readable for explicit deactivation")
+                        return
+                    }
+                    let accepted = stored == meetpaw && business == meetpaw.businessID && product == meetpaw.productID
+                    #expect(meetpaw.accepts(restored) == accepted)
+                }
             }
         }
-    }
-
-    @Test(arguments: [true, false])
-    func mismatchedJournalCannotUnlockEvenWhenBothProductsAreSupported(storedAsRidge: Bool) throws {
-        let stored = storedAsRidge ? ridge : meetpaw
-        let actual = storedAsRidge ? meetpaw : ridge
-        let activation = LicenseActivation(businessID: actual.businessID, productID: actual.productID, licenseID: "lic", instanceID: "instance")
-        let grant = LicenseGrant(key: try LicenseKey("test-key"), activation: activation, configuration: stored,
-                                 lastSuccess: .distantPast, observed: LicenseClockSample(wall: .distantPast, uptime: 100))
-        #expect(!ridge.accepts(grant))
     }
 
     @Test func archivedMeetpawActivationRetainsOriginalInstanceAndDeadline() throws {
@@ -50,8 +51,8 @@ struct MorrowSandboxTests {
             Issue.record("The original verified grant is missing")
             return
         }
-        #expect(ridge.accepts(grant))
-        #expect(ridge.binding(for: grant.activation) == meetpaw)
+        #expect(meetpaw.accepts(grant))
+        #expect(grant.configuration == meetpaw)
         #expect(grant.activation.instanceID == "instance_original")
         #expect(grant.activation.licenseID == "lic_original")
         let lastCheck = try #require(grant.lastSuccess)

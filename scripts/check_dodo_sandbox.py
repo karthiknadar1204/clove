@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Use the authenticated Dodo CLI without printing or writing license keys."""
+import argparse
 import ast
 import json
 import os
 import subprocess
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -15,7 +15,7 @@ def field(raw):
     try: return ast.literal_eval(raw.strip())
     except (ValueError, SyntaxError): return raw.strip()
 
-def sandbox_license():
+def sandbox_license(payment_id):
     identity = subprocess.run(['dodo', 'whoami'], capture_output=True, text=True, check=True, timeout=30)
     if resources['environment'] != 'test_mode' or 'Test Mode (active)' not in identity.stdout:
         raise SystemExit('Select Test Mode in the Dodo CLI before running the sandbox check.')
@@ -27,8 +27,10 @@ def sandbox_license():
     rows = [dict(zip(headers, map(field, row))) for row in lines[1:]]
     records = [row for row in rows if row.get('business_id') == resources['business_id']
                and row.get('product_id') == resources['product_id']]
+    if payment_id is not None:
+        records = [record for record in records if record.get('payment_id') == payment_id]
     if len(records) != 1:
-        raise SystemExit('Expected exactly one Morrow sandbox key. Select the intended test record before rerunning.')
+        raise SystemExit('Select exactly one Meetpaw sandbox license with --payment-id.')
     record = records[0]
     if record['status'] not in ('active', 'disabled'):
         raise SystemExit('Unrecognized sandbox license status. No activations attempted.')
@@ -38,12 +40,18 @@ def sandbox_license():
         raise SystemExit('Invalid sandbox activation count. No activations attempted.')
     return record
 
-record = sandbox_license()
+parser = argparse.ArgumentParser()
+parser.add_argument('--payment-id')
+action = parser.add_mutually_exclusive_group()
+action.add_argument('--prepare-revocation', action='store_true')
+action.add_argument('--scan-artifacts', action='store_true')
+args = parser.parse_args()
+record = sandbox_license(args.payment_id)
 (root / 'build/phase05').mkdir(parents=True, exist_ok=True)
 safe = {key: record[key] for key in ('id', 'business_id', 'product_id', 'status', 'activations_limit', 'instances_count', 'expires_at')}
 print(json.dumps(safe, indent=2))
 probe = root / 'build/phase05/revocation-probe.json'
-if '--prepare-revocation' in sys.argv:
+if args.prepare_revocation:
     if record['status'] != 'active' or record['instances_count'] != 0:
         raise SystemExit('Revocation requires an unused active sandbox key. Existing activations were left intact.')
     body = json.dumps({'license_key': record['key'], 'name': 'Morrow revocation probe'}).encode()
@@ -60,7 +68,7 @@ if '--prepare-revocation' in sys.argv:
     probe.write_text(json.dumps(evidence, indent=2))
     print('Created one sandbox instance for the revocation check; its reference is preserved.')
     raise SystemExit(0)
-if '--scan-artifacts' in sys.argv:
+if args.scan_artifacts:
     needle = record['key'].encode()
     candidates = [p for folder in ['Sources', 'UITests', 'docs', 'scripts', 'Packages/MorrowCore/Sources', 'Packages/MorrowCore/Tests'] for p in (root/folder).rglob('*') if p.is_file() and p.suffix in {'.swift','.json','.md','.py','.plist'}]
     candidates += list((root/'build').glob('**/Build/Products/*/Morrow.app/Contents/MacOS/Morrow'))
@@ -71,7 +79,6 @@ if '--scan-artifacts' in sys.argv:
     print(json.dumps(safe,indent=2))
     raise SystemExit(1 if found else 0)
 environment = os.environ.copy()
-environment['MORROW_SANDBOX_TARGET'] = 'meetpaw'
 if record['status'] == 'disabled':
     evidence = json.loads(probe.read_text()) if probe.exists() else {}
     if evidence.get('license_id') != record['id'] or evidence.get('valid_before_revocation') is not True:
@@ -85,7 +92,7 @@ environment['MORROW_SANDBOX_OCCUPIED_SLOTS'] = str(record['instances_count'])
 log = root / ('build/phase05/sandbox-api-' + str(record['status']) + '.log')
 test = subprocess.run(['swift', 'test', '--package-path', 'Packages/MorrowCore', '--scratch-path', 'build/phase05-domain', '--filter', 'DodoSandboxAcceptanceTests'], cwd=root, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 log.write_text(test.stdout.replace(record['key'], '[redacted]'))
-after = sandbox_license()
+after = sandbox_license(record['payment_id'])
 if any(after[k] != record[k] for k in ('id', 'status', 'key', 'instances_count')):
     raise SystemExit('Dodo activation count or license changed. Check the sandbox before repeating.')
 print('Original sandbox slot count confirmed:', after['instances_count'])

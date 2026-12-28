@@ -11,23 +11,11 @@ public struct LicenseConfiguration: Codable, Equatable, Sendable {
     public static let validationInterval: TimeInterval = 6 * 3600
 
     public static func morrowSandbox() throws -> Self {
-        try Self(businessID: "bus_0NsQ10Q006oAbKycEFpmg", productID: "pdt_0NuPAitW0XquweQCvvAcV")
-    }
-
-    static func legacyMeetpawSandbox() throws -> Self {
         try Self(businessID: "bus_0NscM8t9zLaOUIOTpG2vh", productID: "pdt_0NscQ4OA1MLmPBb45MYKV")
     }
 
-    func binding(for activation: LicenseActivation) -> Self? {
-        if activation.belongs(to: self) { return self }
-        guard self == (try? Self.morrowSandbox()),
-              let meetpaw = try? Self.legacyMeetpawSandbox(),
-              activation.belongs(to: meetpaw) else { return nil }
-        return meetpaw
-    }
-
     func accepts(_ grant: LicenseGrant) -> Bool {
-        binding(for: grant.activation) == grant.configuration
+        grant.configuration == self && grant.activation.belongs(to: self)
     }
 
     public init(businessID: String, productID: String, environment: String = "test_mode") throws {

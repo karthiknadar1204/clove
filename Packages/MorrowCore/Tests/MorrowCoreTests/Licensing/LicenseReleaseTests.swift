@@ -32,8 +32,8 @@ struct LicenseReleaseTests {
     }
 
     @Test func storedLiveEnvironmentIsRejectedBeforeAnyNetworkCheck() throws {
-        let ridge = try LicenseConfiguration.morrowSandbox()
-        let data = try JSONEncoder().encode(ridge)
+        let meetpaw = try LicenseConfiguration.morrowSandbox()
+        let data = try JSONEncoder().encode(meetpaw)
         let changed = String(decoding: data, as: UTF8.self).replacingOccurrences(of: "test_mode", with: "live_mode")
         #expect(throws: LicenseFailure.configuration) {
             try JSONDecoder().decode(LicenseConfiguration.self, from: Data(changed.utf8))

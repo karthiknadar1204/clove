@@ -82,20 +82,32 @@ struct LicenseFlowView: View {
                     Button("Clear recovered attempt") { license.finishRecovery() }.buttonStyle(MorrowButtonStyle()).disabled(!license.recoveryConfirmed)
                 } else { entryButton }
             default:
-                HeadingView(title: errorTitle, subtitle: license.snapshot.failure?.message ?? "Verify your Dodo key to continue. Your local app data stays on this Mac.")
-                if license.snapshot.hasActivation || license.snapshot.status == .storageUnavailable {
-                    Button("Check again online") { license.check() }.buttonStyle(MorrowButtonStyle(primary: true)).accessibilityIdentifier("license.retry")
-                }
-                if license.snapshot.status != .activationUnknown && license.snapshot.status != .deactivationUnknown { entryButton }
-                recoveryButton
-                if license.snapshot.hasActivation, license.snapshot.status != .deactivationUnknown {
-                    Button("Deactivate this Mac…") { session.request(.licenseDeactivate) }.buttonStyle(MorrowButtonStyle())
+                if license.snapshot.status == .wrongProduct && license.snapshot.hasActivation {
+                    HeadingView(title: "Switch test licenses", subtitle: "This Mac has a key from another product. Deactivate it here, then enter your Morrow key from Meetpaw. Your calendar connections and local data stay on this Mac.")
+                    Button("Deactivate this Mac…") { session.request(.licenseDeactivate) }
+                        .buttonStyle(MorrowButtonStyle(primary: true))
+                        .accessibilityIdentifier("license.deactivate-request")
+                    recoveryButton
+                } else {
+                    licenseError
                 }
             }
             if let message = license.message { NoteView(text: message, warning: true) }
             if license.busy, screen != .licenseActivating { ProgressView("Checking with Dodo…").controlSize(.small) }
         }
         .disabled(license.busy && screen != .licenseActivating)
+    }
+    @ViewBuilder
+    private var licenseError: some View {
+        HeadingView(title: errorTitle, subtitle: license.snapshot.failure?.message ?? "Verify your Dodo key to continue. Your local app data stays on this Mac.")
+        if license.snapshot.hasActivation || license.snapshot.status == .storageUnavailable {
+            Button("Check again online") { license.check() }.buttonStyle(MorrowButtonStyle(primary: true)).accessibilityIdentifier("license.retry")
+        }
+        if license.snapshot.status != .activationUnknown && license.snapshot.status != .deactivationUnknown { entryButton }
+        recoveryButton
+        if license.snapshot.hasActivation, license.snapshot.status != .deactivationUnknown {
+            Button("Deactivate this Mac…") { session.request(.licenseDeactivate) }.buttonStyle(MorrowButtonStyle())
+        }
     }
     private var entryButton: some View {
         Button("Enter license key") { session.request(.licenseEntry) }.buttonStyle(MorrowButtonStyle()).accessibilityIdentifier("license.enter")

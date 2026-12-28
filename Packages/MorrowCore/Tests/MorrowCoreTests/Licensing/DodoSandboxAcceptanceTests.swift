@@ -21,12 +21,7 @@ struct DodoSandboxAcceptanceTests {
             try await client.deactivate(key, instanceID: unexpected.instanceID)
             return
         }
-        let configuration: LicenseConfiguration
-        switch ProcessInfo.processInfo.environment["MORROW_SANDBOX_TARGET"] {
-        case "meetpaw": configuration = try .legacyMeetpawSandbox()
-        case "ridge", nil: configuration = try .morrowSandbox()
-        default: throw LicenseFailure.configuration
-        }
+        let configuration = try LicenseConfiguration.morrowSandbox()
         let occupied = try #require(Int(ProcessInfo.processInfo.environment["MORROW_SANDBOX_OCCUPIED_SLOTS"] ?? "0"))
         try #require((0..<LicenseConfiguration.activationLimit).contains(occupied))
         var instances: [String] = []
