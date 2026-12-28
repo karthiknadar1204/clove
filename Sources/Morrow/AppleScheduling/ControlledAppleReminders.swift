@@ -1,4 +1,5 @@
 #if DEBUG
+import EventKit
 import Foundation
 import MorrowCore
 
@@ -19,6 +20,7 @@ actor ControlledAppleReminders: AppleReminderService {
         return values.values.filter { $0.draft.listID == listID && !$0.isCompleted }.sorted { $0.id < $1.id }
     }
     func create(draft: ReminderDraft) throws -> ReminderItem {
+        if ProcessInfo.processInfo.arguments.contains("--reminders-revoked-on-save") { access = .denied }
         guard access == .granted else { throw SchedulingError.permission }
         guard !fail else { throw SchedulingError.readOnly }
         let draft = try draft.validated()
@@ -37,6 +39,10 @@ actor ControlledAppleReminders: AppleReminderService {
         current.isCompleted = completed
         current.revision = UUID().uuidString
         values[item.id] = current
+        if completed, ProcessInfo.processInfo.arguments.contains("--reminders-revoked-after-completion") {
+            access = .denied
+            NotificationCenter.default.post(name: .EKEventStoreChanged, object: nil)
+        }
         return current
     }
 }

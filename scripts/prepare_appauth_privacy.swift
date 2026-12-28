@@ -3,8 +3,7 @@ import Foundation
 for path in CommandLine.arguments.dropFirst() {
     let file = URL(fileURLWithPath: path, isDirectory: true).appendingPathComponent("Contents/Resources/PrivacyInfo.xcprivacy")
     let data = try Data(contentsOf: file)
-    var format = PropertyListSerialization.PropertyListFormat.xml
-    guard var manifest = try PropertyListSerialization.propertyList(from: data, format: &format) as? [String: Any] else {
+    guard var manifest = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
         throw CocoaError(.propertyListReadCorrupt)
     }
 
@@ -13,6 +12,9 @@ for path in CommandLine.arguments.dropFirst() {
         where (manifest[key] as? [Any])?.isEmpty == true {
         manifest.removeValue(forKey: key)
     }
-    let updated = try PropertyListSerialization.data(fromPropertyList: manifest, format: format, options: 0)
+    let xml = try PropertyListSerialization.data(fromPropertyList: manifest, format: .xml, options: 0)
+    let notice = "<!-- Modified by Morrow: removed empty optional AppAuth privacy arrays. -->"
+    let updated = Data(String(decoding: xml, as: UTF8.self)
+        .replacingOccurrences(of: "<plist ", with: "\(notice)\n<plist ").utf8)
     if data != updated { try updated.write(to: file, options: .atomic) }
 }

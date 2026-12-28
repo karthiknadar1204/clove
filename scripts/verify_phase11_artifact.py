@@ -114,6 +114,7 @@ def verify_privacy(resources):
                     'privacy-empty-array')
         if path != main:
             require(manifest == {'NSPrivacyTracking': False}, 'appauth-disclosure-changed')
+            require(b'<!-- Modified by Morrow:' in path.read_bytes(), 'appauth-modification-notice')
 
     app = plistlib.loads(main.read_bytes())
     reasons = app.get('NSPrivacyAccessedAPITypes', [])
@@ -165,14 +166,25 @@ def verify_resources(contents):
 
 
 def verify_binary(binary):
-    blob = binary.read_bytes()
+    require(set(run('/usr/bin/lipo', '-archs', binary).stdout.decode().split()) == set(ARCHS),
+            'universal-binary')
+    with tempfile.TemporaryDirectory() as directory:
+        for arch in ARCHS:
+            target = Path(directory) / arch
+            run('/usr/bin/lipo', binary, '-thin', arch, '-output', target)
+            verify_slice(target.read_bytes())
+
+
+def verify_slice(blob):
     hosts = set(re.findall(rb'[A-Za-z0-9.-]*\.dodopayments\.com', blob))
     require(hosts == {b'test.dodopayments.com', b'test.checkout.dodopayments.com'}, 'dodo-test-only')
-    require(set(re.findall(rb'(?:bus|pdt)_[A-Za-z0-9]{21}', blob)) == {
+    require(set(re.findall(rb'(?:bus|pdt)_[A-Za-z0-9]+', blob)) == {
         b'bus_0NscM8t9zLaOUIOTpG2vh', b'pdt_0NscQ4OA1MLmPBb45MYKV',
     }, 'meetpaw-only')
     require(not any(item in blob for item in (
         b'--google-client-json', b'--license-unlocked-fixture', b'--google-test-backend',
+        b'--ui-testing', b'--fixed-test-anchor', b'--phase09-test-backend',
+        b'--reminders-revoked-on-save', b'--reminders-revoked-after-completion',
         b'--license-test-backend', b'Development setup', b'Import Desktop client JSON',
         b'Wednesday, November 18', b'This feature belongs to Phase ', b'This development build needs',
         str(Path.home()).encode(),

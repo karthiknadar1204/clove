@@ -2,6 +2,14 @@ import XCTest
 
 @MainActor
 extension XCUIApplication {
+    func launchPinnedPopover(file: StaticString = #filePath, line: UInt = #line) {
+        launchArguments += ["--show-popover", "--fixed-test-anchor", "-keepAgendaPinned", "YES"]
+        launch()
+        activate()
+        let popover = descendants(matching: .popover).firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 8), file: file, line: line)
+    }
+
     func openMorrowPopover(file: StaticString = #filePath, line: UInt = #line) {
         let pin = buttons["shell.pin"]
         if pin.exists {

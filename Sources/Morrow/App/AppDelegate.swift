@@ -139,18 +139,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(60)) } catch { break }
                 session?.google?.requestRefresh()
+                await session?.reminders?.refreshPermission()
                 await session?.license?.refreshIfDue()
                 session?.local?.requestRefresh()
             }
         }
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak session] _ in
-            MainActor.assumeIsolated { session?.attention?.wake(); session?.google?.requestRefresh(force: true); session?.meetings?.refreshOptions(); session?.local?.requestRefresh(); Task { await session?.license?.refreshIfDue() } }
+            MainActor.assumeIsolated {
+                session?.attention?.wake()
+                session?.google?.requestRefresh(force: true)
+                session?.meetings?.refreshOptions()
+                session?.local?.requestRefresh()
+                Task { [weak session] in
+                    await session?.reminders?.refreshPermission()
+                    await session?.license?.refreshIfDue()
+                }
+            }
         }
         sleepObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak session] _ in
             MainActor.assumeIsolated { session?.attention?.suspend(); session?.shortcuts?.cancelRecording(); Task { _ = await session?.flushDrafts() } }
         }
         changeObserver = NotificationCenter.default.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak session] _ in
-            MainActor.assumeIsolated { session?.local?.requestRefresh() }
+            Task { @MainActor [weak session] in
+                session?.local?.requestRefresh()
+                await session?.reminders?.refreshPermission()
+            }
         }
         for name in [NSNotification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             clockObservers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak session] _ in
@@ -191,7 +204,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidBecomeActive(_ notification: Notification) {
         controller?.applicationBecameActive(); session?.local?.requestRefresh(); session?.google?.requestRefresh()
-        Task { [weak session] in await session?.license?.refreshIfDue(); await session?.attention?.refreshStatus() }
+        Task { [weak session] in
+            await session?.reminders?.refreshPermission()
+            await session?.license?.refreshIfDue()
+            await session?.attention?.refreshStatus()
+        }
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if !flag { controller?.showPopover(reset: false) }

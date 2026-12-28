@@ -87,6 +87,27 @@ final class RemindersWorkspace {
     var canReview: Bool { permission == .granted && !isBusy && unfinishedDue == nil && uncertainCreate == nil && (try? preparedDraft.validated()) != nil }
     var selectedListName: String { lists.first(where: { $0.id == selectedListID }).map { $0.title + " · " + $0.source } ?? "Choose a list" }
 
+    func refreshPermission() async {
+        guard permission != .notDetermined else { return }
+        let access = await service.permission()
+        guard access != permission else { return }
+        if access == .granted {
+            await start()
+        } else {
+            updatePermission(access)
+        }
+    }
+
+    private func updatePermission(_ access: ReminderPermission) {
+        permission = access
+        guard access != .granted else { return }
+        lists = []
+        items = []
+        lastCompleted = nil
+        lastSaved = nil
+        reviewing = false
+    }
+
     func start(store: LocalStore? = nil) async {
         guard !isBusy else { return }
         activity = .loading; defer { activity = .idle }
@@ -111,10 +132,12 @@ final class RemindersWorkspace {
                 }
             } catch { report(error); return }
         }
-        permission = await service.permission()
-        guard permission == .granted else { lists = []; items = []; return }
+        updatePermission(await service.permission())
+        guard permission == .granted else { return }
         do {
-            lists = try await service.lists()
+            let available = try await service.lists()
+            guard permission == .granted else { return }
+            lists = available
             if !lists.contains(where: { $0.id == selectedListID }) { selectedListID = lists.first?.id ?? "" }
             try await loadSelectedList()
         } catch { report(error) }
@@ -123,27 +146,27 @@ final class RemindersWorkspace {
     func requestAccess() async {
         guard !isBusy else { return }
         activity = .loading
-        do { permission = try await service.requestAccess() }
-        catch { report(error); permission = await service.permission(); activity = .idle; return }
+        do { updatePermission(try await service.requestAccess()) }
+        catch { report(error); updatePermission(await service.permission()); activity = .idle; return }
         activity = .idle
         await start()
     }
 
     func refresh() async {
-        guard !isBusy else { return }
+        guard permission == .granted, !isBusy else { return }
         activity = .loading; defer { activity = .idle }
         error = ""
         do { try await loadSelectedList() } catch { report(error) }
     }
 
     func review() {
-        guard uncertainCreate == nil, unfinishedDue == nil else { return }
+        guard permission == .granted, uncertainCreate == nil, unfinishedDue == nil else { return }
         do { _ = try preparedDraft.validated(); reviewing = true; error = "" }
         catch { report(error) }
     }
 
     func create() async -> Bool {
-        guard !isBusy, reviewing, unfinishedDue == nil, uncertainCreate == nil else { return false }
+        guard permission == .granted, !isBusy, reviewing, unfinishedDue == nil, uncertainCreate == nil else { return false }
         activity = .saving; defer { activity = .idle }
         error = ""
         var record = ReminderCreateRecord(draft: preparedDraft)
@@ -155,8 +178,10 @@ final class RemindersWorkspace {
             }
             uncertainCreate = record
             let saved = try await service.create(draft: draft)
-            lastSaved = saved
-            items.append(saved)
+            if permission == .granted {
+                lastSaved = saved
+                items.append(saved)
+            }
             record.result = saved
             uncertainCreate = record
             try await store?.saveReminderCreateRecord(record)
@@ -166,20 +191,22 @@ final class RemindersWorkspace {
             try await flushDraft()
             return true
         } catch {
+            report(error)
             if let failure = error as? SchedulingError, [.invalidDraft, .invalidRecurrence, .permission, .readOnly, .notFound].contains(failure) {
                 uncertainCreate = nil
-                do { try await store?.clearReminderCreateRecord() } catch { report(error); return false }
+                do { try await store?.clearReminderCreateRecord() } catch { report(error) }
             }
-            report(error); return false
+            return false
         }
     }
 
     func complete(_ item: ReminderItem) async {
-        guard !isBusy else { return }
+        guard permission == .granted, !isBusy else { return }
         activity = .completing(item.id); defer { activity = .idle }
         error = ""
         do {
             let saved = try await service.setCompleted(item: item, completed: true)
+            guard permission == .granted else { return }
             items.removeAll { $0.id == saved.id }
             lastCompleted = saved
             if saved.isRecurring { try await loadSelectedList() }
@@ -187,11 +214,12 @@ final class RemindersWorkspace {
     }
 
     func undoCompletion() async {
-        guard !isBusy, let item = lastCompleted, !item.isRecurring else { return }
+        guard permission == .granted, !isBusy, let item = lastCompleted, !item.isRecurring else { return }
         activity = .completing(item.id); defer { activity = .idle }
         error = ""
         do {
             let saved = try await service.setCompleted(item: item, completed: false)
+            guard permission == .granted else { return }
             if saved.draft.listID == selectedListID, !items.contains(where: { $0.id == saved.id }) { items.append(saved) }
             lastCompleted = nil
         } catch { report(error) }
@@ -201,7 +229,7 @@ final class RemindersWorkspace {
         guard !selectedListID.isEmpty else { items = []; return }
         let selection = selectedListID
         let values = try await service.reminders(listID: selection)
-        if selectedListID == selection { items = values }
+        if permission == .granted, selectedListID == selection { items = values }
     }
 
     func flushDraft() async throws {
@@ -249,7 +277,9 @@ final class RemindersWorkspace {
         case .readOnly: self.error = "This Reminders list no longer accepts changes. Choose a writable list. Your draft is kept."
         case .notFound: self.error = "This reminder or list is no longer available. Refresh Apple Reminders."
         case .changed: self.error = "The reminder changed in another app. Refresh before changing it again."
-        case .permission: self.error = "Reminders access is unavailable. Your calendar permissions are unchanged."
+        case .permission:
+            if permission == .granted { updatePermission(.denied) }
+            self.error = "Reminders access is unavailable. Your calendar permissions are unchanged."
         case .invalidDraft: self.error = "Check the reminder title, list, due date, and priority. Your draft is kept."
         case .some(let failure): self.error = failure.message
         case .none: self.error = "Apple Reminders could not confirm the change. Your draft is kept. Check the original save before creating another reminder."

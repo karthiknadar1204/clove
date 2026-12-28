@@ -23,8 +23,7 @@ final class Phase08AppleUITests: MorrowUITestCase {
     private func launch(_ extras: [String] = []) {
         app.launchArguments = ["--ui-testing", "--local-test-backend", "--license-unlocked-fixture", "--skip-onboarding",
                                "--data-directory", directory.path, "--appearance", "Light"] + extras
-        app.launch()
-        app.openMorrowPopover()
+        app.launchPinnedPopover()
         click("reminders.open")
         XCTAssertTrue(app.buttons["reminders.allow"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.buttons["reminders.allow"].label, "Continue")
@@ -124,5 +123,46 @@ final class Phase08AppleUITests: MorrowUITestCase {
         capture("phase08-reminder-write-rejected")
         app.buttons["Edit reminder"].click()
         XCTAssertEqual(app.textFields["reminders.title"].value as? String, "TEST Keep my draft")
+    }
+
+    func testRevokedRemindersHideActionsAndPreserveDraftAcrossRestart() {
+        launch(["--reminders-revoked-on-save"])
+        click("reminders.allow")
+        click("reminders.new")
+        enterTitle("TEST Resume after revocation")
+        click("reminders.review")
+        click("reminders.save")
+        XCTAssertTrue(app.buttons["reminders.settings"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["reminders.save"].exists)
+        XCTAssertFalse(app.buttons["Edit reminder"].exists)
+        click("Back to meetings")
+        XCTAssertTrue(app.buttons["TEST Same title"].firstMatch.waitForExistence(timeout: 8))
+
+        app.terminate()
+        launch()
+        click("reminders.allow")
+        click("reminders.new")
+        XCTAssertTrue(app.textFields["reminders.title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["reminders.title"].value as? String, "TEST Resume after revocation")
+        click("reminders.review")
+        click("reminders.save")
+        XCTAssertTrue(app.buttons["Complete TEST Resume after revocation"].waitForExistence(timeout: 8))
+    }
+
+    func testEventStoreChangeRemovesRemindersFromOpenPopoverAfterRevocation() {
+        launch(["--reminders-revoked-after-completion"])
+        click("reminders.allow")
+        for title in ["TEST Remaining item", "TEST Completed item"] {
+            click("reminders.new")
+            enterTitle(title)
+            click("reminders.review")
+            click("reminders.save")
+            XCTAssertTrue(app.buttons["Complete " + title].waitForExistence(timeout: 8))
+        }
+        click("Complete TEST Completed item")
+        XCTAssertTrue(app.buttons["reminders.settings"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Complete TEST Remaining item"].exists)
+        XCTAssertFalse(app.buttons["reminders.undo"].exists)
+        XCTAssertFalse(app.buttons["reminders.new"].exists)
     }
 }

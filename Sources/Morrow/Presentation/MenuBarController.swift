@@ -23,6 +23,20 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     private var navigationHeights: [CGFloat] = []
     private var lastRequestedScreen = "none"
     private var developmentProbeRunning = false
+    private var testAnchorPanel: NSPanel?
+
+    private func installTestAnchor() {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard arguments.contains("--ui-testing"), arguments.contains("--fixed-test-anchor"),
+              let frame = NSScreen.main?.visibleFrame else { return }
+        let rect = NSRect(x: frame.maxX - 232, y: frame.maxY - 24, width: 24, height: 24)
+        let panel = NSPanel(contentRect: rect, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        panel.contentView = NSImageView(image: NSApp.applicationIconImage)
+        panel.level = .statusBar
+        panel.hidesOnDeactivate = false
+        panel.orderFrontRegardless()
+        testAnchorPanel = panel
+    }
     #endif
     private let companions: CompanionWindows
     private var fullScreenReminder: AttentionFullScreenController?
@@ -101,6 +115,9 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         let hosting = NSHostingController(rootView: PopoverRoot(session: session))
         hosting.sizingOptions = []
         popover.contentViewController = hosting
+        #if DEBUG
+        installTestAnchor()
+        #endif
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, self.popover.isShown,
                   event.window === self.popover.contentViewController?.view.window,
@@ -141,8 +158,13 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             NSApp.activate()
             return
         }
-        guard let button = statusItem?.button else { return }
-        guard !button.visibleRect.isEmpty else {
+        #if DEBUG
+        let anchor = testAnchorPanel?.contentView ?? statusItem?.button
+        #else
+        let anchor = statusItem?.button
+        #endif
+        guard let anchor else { return }
+        guard !anchor.visibleRect.isEmpty else {
             pendingPresentation = true
             observeStatusItemLayout()
             return
@@ -153,7 +175,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--ui-testing") { popover.animates = false }
         #endif
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        popover.show(relativeTo: anchor.bounds, of: anchor, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKeyAndOrderFront(nil)
         NSApp.activate()
     }
@@ -532,6 +554,8 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     func shutdown() {
         fullScreenReminder?.close()
         #if DEBUG
+        testAnchorPanel?.orderOut(nil)
+        testAnchorPanel = nil
         if let presentationObserver { NotificationCenter.default.removeObserver(presentationObserver) }; presentationObserver = nil
         #endif
         session.shortcuts?.stop(); session.meetings?.stop()

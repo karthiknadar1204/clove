@@ -127,7 +127,7 @@ final class Phase02UITests: MorrowUITestCase {
     func testOnboardingExplanationPrecedesControlledPermissionFlow() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--calendar-undetermined"])
-        app.launch(); app.openMorrowPopover()
+        app.launchPinnedPopover()
         app.buttons["onboarding.start"].click()
         app.buttons["Use Apple Calendar"].click()
         XCTAssertTrue(app.buttons["calendar.request-access"].waitForExistence(timeout: 5))
@@ -148,7 +148,7 @@ final class Phase02UITests: MorrowUITestCase {
     func testSourceFailureRetainsCacheAndTitlePrivacyPersists() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launch(); app.openMorrowPopover()
+        app.launchPinnedPopover()
         app.buttons["agenda.search"].click()
         enter("TEST Future", into: app.textFields["search.query"])
         XCTAssertTrue(app.buttons["TEST Future meeting"].waitForExistence(timeout: 5))
@@ -189,7 +189,7 @@ final class Phase02UITests: MorrowUITestCase {
     func testSearchDetailsHideRestoreAndMonthNavigation() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launch(); app.openMorrowPopover()
+        app.launchPinnedPopover()
         app.typeKey("f", modifierFlags: .command)
         enter("TEST Future", into: app.textFields["search.query"])
         let result = app.buttons["TEST Future meeting"]

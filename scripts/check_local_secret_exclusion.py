@@ -8,6 +8,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+from check_dodo_sandbox import sandbox_licenses
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'build/phase06/secret-scan.json'
 
@@ -26,19 +28,12 @@ def main():
         secret = client.get('client_secret')
         if not isinstance(secret, str) or len(secret) < 12:
             raise ValueError('Missing local Desktop client input')
-        # This CLI prints full keys even for some unsupported flags. Always capture its output.
-        result = subprocess.run([str(Path.home() / '.npm-global/bin/dodo'), 'licences', 'list'],
-                                capture_output=True, text=True, timeout=45, check=True)
-        rows = [row for row in result.stdout.splitlines() if re.search(r'\blic_[A-Za-z0-9]+\b', row)
-                and 'bus_0NscM8t9zLaOUIOTpG2vh' in row and 'pdt_0NscQ4OA1MLmPBb45MYKV' in row]
-        if not rows:
-            raise ValueError('Expected sandbox license was not found')
         licenses = set()
-        for row in rows:
-            matches = re.findall(r"'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}'", row)
-            if len(matches) != 1:
+        for row in sandbox_licenses():
+            key = row.get('key')
+            if not isinstance(key, str) or not re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', key):
                 raise ValueError('Unrecognized CLI license format')
-            licenses.add(matches[0].strip("'").encode())
+            licenses.add(key.encode())
         values = dict(google_desktop_client_secret={secret.encode()}, actual_sandbox_license_key=licenses)
         names = subprocess.check_output(['git', 'ls-files', '-co', '--exclude-standard', '-z'], cwd=ROOT)
         paths = {ROOT / name.decode() for name in names.split(b'\0') if name}

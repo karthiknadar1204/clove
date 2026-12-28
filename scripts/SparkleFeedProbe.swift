@@ -1,3 +1,4 @@
+import AppKit
 import CryptoKit
 import Foundation
 import Sparkle
@@ -38,9 +39,25 @@ if CommandLine.arguments.dropFirst().first == "--public-key" {
     exit(0)
 }
 guard Bundle.main.bundleIdentifier?.hasPrefix("com.karthiknadar.clove.update-check-") == true,
-      let address = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") as? String,
+      Bundle.main.bundleURL.lastPathComponent == "UpdateCheck.app" else { exit(7) }
+let directory = Bundle.main.bundleURL.deletingLastPathComponent()
+let state = directory.appendingPathComponent("probe-state")
+if Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String == "2" {
+    guard let saved = try? Data(contentsOf: state) else { exit(9) }
+    try saved.write(to: directory.appendingPathComponent("restored-state"), options: .atomic)
+    exit(0)
+}
+guard let address = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") as? String,
       let port = URL(string: address)?.port, (1024...65535).contains(port),
       address == "http://127.0.0.1:\(port)/appcast.xml" else { exit(7) }
+if CommandLine.arguments.dropFirst().first == "--wait-for-update" {
+    let application = NSApplication.shared
+    application.setActivationPolicy(.prohibited)
+    try Data(UUID().uuidString.utf8).write(to: state, options: .atomic)
+    _ = Timer.scheduledTimer(withTimeInterval: 90, repeats: false) { _ in exit(10) }
+    application.run()
+    exit(0)
+}
 let probe = FeedProbe()
 let controller = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: probe, userDriverDelegate: nil)
 try controller.updater.start()
