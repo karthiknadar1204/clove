@@ -10,14 +10,17 @@ import tempfile
 import threading
 import time
 import uuid
+from contextlib import contextmanager
 from http.server import HTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from test_signed_update import SPARKLE, handler, sign
 from verify_phase11_artifact import ROOT, DISTRIBUTION_FEED, Rejected, feed_kind, require, verify_update_policy
 
 LAUNCHCTL_SERVICE_NOT_FOUND = 113
+SPARKLE_UPDATE_NOT_FOUND = 4
 
 
 def check_policy(settings):
@@ -77,7 +80,24 @@ def wait_for(condition, failure):
         time.sleep(0.05)
 
 
-def check_installation(probe, cli, bundle, archive, tampered, env):
+@contextmanager
+def serving(server):
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        server.shutdown()
+        thread.join()
+
+
+def check_version(app, bundle, version, env):
+    subprocess.run(['codesign', '--verify', '--strict', app], check=True, env=env)
+    info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+    require(info['CFBundleIdentifier'] == bundle and info['CFBundleVersion'] == version, 'installed-version')
+
+
+def check_installation(probe, cli, bundle, archive, tampered, interrupt, env):
     app = probe.parents[2]
     state = app.parent / 'probe-state'
     restored = app.parent / 'restored-state'
@@ -89,48 +109,89 @@ def check_installation(probe, cli, bundle, archive, tampered, env):
         return all(subprocess.run(['/bin/launchctl', 'print', job], capture_output=True).returncode == LAUNCHCTL_SERVICE_NOT_FOUND
                    for job in jobs)
 
-    def check_version(version):
-        subprocess.run(['codesign', '--verify', '--strict', app], check=True, env=env)
-        info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
-        require(info['CFBundleIdentifier'] == bundle and info['CFBundleVersion'] == version, 'installed-version')
+    def check_rejected(reason, error):
+        result = subprocess.run(command, capture_output=True, timeout=30, env=env, text=True)
+        require(result.returncode == 1 and error in result.stderr,
+                (reason, result.returncode, result.stderr[:800]))
+        wait_for(idle, 'installer-cleanup')
+        check_version(app, bundle, '1', env)
+        require(old.poll() is None and not restored.exists(), 'unexpected-relaunch')
+        require(state.read_bytes() == saved, 'state-changed-on-failure')
 
-    check_version('1')
+    check_version(app, bundle, '1', env)
     old = subprocess.Popen([probe, '--wait-for-update'], env=env)
     try:
         wait_for(state.exists, 'probe-launch')
         saved = state.read_bytes()
+        interrupt.set()
+        try:
+            check_rejected('interrupted-download', 'error 2001')
+        finally:
+            interrupt.clear()
         signed = archive.read_bytes()
         archive.write_bytes(tampered)
         try:
-            result = subprocess.run(command, capture_output=True, timeout=30, env=env, text=True)
-            require(result.returncode == 1 and 'improperly signed' in result.stderr,
-                    ('installer-tamper-rejection', result.returncode, result.stderr[:800]))
+            check_rejected('installer-tamper-rejection', 'improperly signed')
         finally:
             archive.write_bytes(signed)
-        wait_for(idle, 'installer-cleanup')
-        check_version('1')
-        require(old.poll() is None and not restored.exists(), 'unexpected-relaunch')
         subprocess.run(command, check=True, timeout=30, env=env)
         require(old.wait(timeout=10) == 0, 'old-process-exit')
         wait_for(restored.exists, 'missing-relaunch')
-        check_version('2')
+        check_version(app, bundle, '2', env)
         require(saved and restored.read_bytes() == saved == state.read_bytes(), 'lost-local-state')
+        wait_for(idle, 'relaunch-cleanup')
+        return saved
     finally:
         if old.poll() is None:
             old.terminate()
             old.wait(timeout=5)
 
 
-def candidate(probe, metadata, prefix, directory, env):
+def candidates(probe, metadata, prefix, directory, env):
     app = probe.parents[2]
     package = directory / 'candidate.zip'
-    for version, source in [('2', ''), ('1', prefix + 'appcast.xml')]:
+    backup = directory / 'previous.zip'
+    for version, source, output in [('2', '', package), ('1', prefix + 'appcast.xml', backup)]:
         info = {**metadata, 'CFBundleVersion': version, 'CFBundleShortVersionString': f'0.{version}.0', 'SUFeedURL': source}
         (app / 'Contents/Info.plist').write_bytes(plistlib.dumps(info))
         subprocess.run(['codesign', '--force', '--sign', '-', app], check=True, env=env)
-        if version == '2':
-            subprocess.run(['/usr/bin/ditto', '-ck', '--keepParent', app, package], check=True, env=env)
-    return package
+        subprocess.run(['/usr/bin/ditto', '-ck', '--keepParent', app, output], check=True, env=env)
+    return package, backup
+
+
+def check_recovery(probe, cli, bundle, backup, saved, run_tool, env):
+    app = probe.parents[2]
+    staging = app.parent / 'rollback'
+    staging.mkdir()
+    digest = hashlib.sha256(backup.read_bytes()).hexdigest()
+    requests = []
+
+    class PriorRelease(handler(staging / 'appcast.xml', staging / 'Morrow.zip', 'valid')):
+        def do_GET(self):
+            requests.append(urlsplit(self.path).path)
+            super().do_GET()
+
+    with HTTPServer(('127.0.0.1', 0), PriorRelease) as server:
+        prefix = f'http://127.0.0.1:{server.server_port}/'
+        feed, archive = sign(backup, digest, staging, prefix, bundle, run_tool)
+        require(ElementTree.parse(feed).findtext('channel/item/' + SPARKLE + 'version') == '1', 'rollback-feed')
+        with serving(server):
+            command = [cli, '--check-immediately', '--verbose', '--user-agent-name', 'UpdateCheck',
+                       '--feed-url', prefix + 'appcast.xml', '--', app, '-AppleLanguages', '(en)']
+            result = subprocess.run(command, capture_output=True, timeout=30, env=env, text=True)
+    require(result.returncode == SPARKLE_UPDATE_NOT_FOUND and requests == ['/appcast.xml'],
+            ('downgrade-check', result.returncode, requests, result.stderr[:800]))
+    check_version(app, bundle, '2', env)
+    require(hashlib.sha256(archive.read_bytes()).hexdigest() == digest, 'rollback-integrity')
+    subprocess.run(['/usr/bin/ditto', '-xk', archive, staging], check=True, env=env)
+    previous = staging / app.name
+    check_version(previous, bundle, '1', env)
+    app.rename(staging / 'updated.app')
+    previous.rename(app)
+    check_version(app, bundle, '1', env)
+    subprocess.run([probe, '--verify-recovery'], check=True, timeout=10, env=env)
+    require((app.parent / 'recovered-state').read_bytes() == saved == (app.parent / 'probe-state').read_bytes(),
+            'manual-recovery-state')
 
 
 def download(server, path):
@@ -166,7 +227,24 @@ def exercise(directory):
     staging = directory / 'staging'
     staging.mkdir()
     feed, archive = staging / 'appcast.xml', staging / 'Morrow.zip'
-    with HTTPServer(('127.0.0.1', 0), handler(feed, archive, 'sequence')) as server:
+    interrupt = threading.Event()
+    truncated = threading.Event()
+
+    class UpdateDelivery(handler(feed, archive, 'sequence')):
+        def do_GET(self):
+            if not interrupt.is_set() or urlsplit(self.path).path != '/Morrow.zip':
+                return super().do_GET()
+            payload = archive.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/zip')
+            self.send_header('Content-Length', str(len(payload)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(payload[:len(payload) // 2])
+            self.close_connection = True
+            truncated.set()
+
+    with HTTPServer(('127.0.0.1', 0), UpdateDelivery) as server:
         prefix = f'http://127.0.0.1:{server.server_port}/'
         bundle = f'com.karthiknadar.clove.update-check-{uuid.uuid4()}'
         cli = build_installer(directory, tools, bundle, env)
@@ -175,15 +253,13 @@ def exercise(directory):
             'CFBundleExecutable': probe.name, 'CFBundleName': probe.name, 'LSUIElement': True,
             'LSMinimumSystemVersion': '14.0', 'SUPublicEDKey': public,
         }
-        package = candidate(probe, metadata, prefix, directory, env)
+        package, backup = candidates(probe, metadata, prefix, directory, env)
         sha256 = hashlib.sha256(package.read_bytes()).hexdigest()
         sign(package, sha256, staging, prefix, bundle, run_tool)
         enclosure = ElementTree.parse(feed).find('channel/item/enclosure')
         signature = enclosure.attrib[SPARKLE + 'edSignature']
         received = directory / 'download.zip'
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
+        with serving(server):
             check_feed('invalid-signature')
             check_feed('accepted')
             download(server, received)
@@ -209,10 +285,9 @@ def exercise(directory):
             run_tool('sign_update', '--verify', feed)
             check_feed('wrong-bundle')
             feed.write_bytes(signed_feed)
-            check_installation(probe, cli, bundle, archive, tampered, env)
-        finally:
-            server.shutdown()
-            thread.join()
+            saved = check_installation(probe, cli, bundle, archive, tampered, interrupt, env)
+            require(truncated.is_set(), 'missing-interruption')
+    check_recovery(probe, cli, bundle, backup, saved, run_tool, env)
 
 
 if __name__ == '__main__':
@@ -221,4 +296,5 @@ if __name__ == '__main__':
     scratch.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
         exercise(Path(directory))
-    print('Passed signed feed, bundle identity, tamper rejection, retry, extraction, install, relaunch and local state')
+    print('Passed signed feed, bundle identity, interrupted download, tamper rejection, retry, extraction, '
+          'install, relaunch, downgrade rejection, manual rollback and local state')

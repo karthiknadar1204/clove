@@ -108,29 +108,33 @@ final class RemindersWorkspace {
         reviewing = false
     }
 
+    func restoreDraft(from store: LocalStore) async throws {
+        let saved = try await store.reminderWorkspaceDraft()
+        let record = try await store.reminderCreateRecord()
+        restoring = true
+        defer { restoring = false }
+        if let saved {
+            draft = saved.draft; selectedListID = saved.draft.listID
+            dueDate = saved.draft.dueDate ?? saved.dueDateFallback; hasDueDate = saved.draft.dueDate != nil
+            repeatFrequency = saved.draft.recurrence?.frequency.rawValue ?? "none"
+            if case .count(let count) = saved.draft.recurrence?.end { repeatCount = count }
+        }
+        self.store = store
+        if let record {
+            if let completed = record.result {
+                lastSaved = completed
+                if preparedDraft == record.draft { clearSavedDraft() }
+            } else { uncertainCreate = record }
+        }
+    }
+
     func start(store: LocalStore? = nil) async {
         guard !isBusy else { return }
         activity = .loading; defer { activity = .idle }
         error = ""
         if self.store == nil, let store {
-            self.store = store
-            do {
-                if let saved = try await store.reminderWorkspaceDraft() {
-                    restoring = true
-                    draft = saved.draft; selectedListID = saved.draft.listID
-                    dueDate = saved.draft.dueDate ?? saved.dueDateFallback; hasDueDate = saved.draft.dueDate != nil
-                    repeatFrequency = saved.draft.recurrence?.frequency.rawValue ?? "none"
-                    if case .count(let count) = saved.draft.recurrence?.end { repeatCount = count }
-                    restoring = false
-                }
-                if let record = try await store.reminderCreateRecord() {
-                    if let saved = record.result {
-                        lastSaved = saved
-                        if preparedDraft == record.draft { clearSavedDraft() }
-                    }
-                    else { uncertainCreate = record }
-                }
-            } catch { report(error); return }
+            do { try await restoreDraft(from: store) }
+            catch { report(error); return }
         }
         updatePermission(await service.permission())
         guard permission == .granted else { return }

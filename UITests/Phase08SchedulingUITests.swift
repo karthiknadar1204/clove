@@ -25,8 +25,7 @@ final class Phase08SchedulingUITests: MorrowUITestCase {
         app.launchArguments = ["--ui-testing", "--google-test-backend", "--license-unlocked-fixture", "--local-test-backend",
                                "--calendar-denied", "--skip-onboarding", "--data-directory", directory.path,
                                "-attention.statusMode", "iconOnly", "--appearance", "Light"] + extras
-        app.launch()
-        app.openMorrowPopover()
+        app.launchPinnedPopover()
         tap(entry == "--quick-add" ? "schedule.quick-add" : "schedule.begin")
         XCTAssertTrue(element(ready).waitForExistence(timeout: 15))
     }

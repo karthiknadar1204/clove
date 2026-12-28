@@ -133,7 +133,7 @@ public actor LocalStore {
             guard !current.contains(where: { $0.subject == connection.subject && $0.id != connection.id }) else { throw ProviderError.alreadyConnected }
             if let previous {
                 try updateProviderConnection(connection, expected: previous)
-                try queueCredentialCleanup(previous.credentialReference)
+                try enqueueUnreferencedCredential(previous.credentialReference)
             }
             else {
                 try database.execute("INSERT INTO provider_connections(id,subject,revision,payload) VALUES(?,?,?,?)", [.text(connection.id), .text(connection.subject), .text(connection.revision), .text(try encode(connection))])
@@ -152,10 +152,14 @@ public actor LocalStore {
         var disconnected = connection; disconnected.health = .disconnected
         try database.transaction {
             try updateProviderConnection(disconnected, expected: connection)
-            try queueCredentialCleanup(connection.credentialReference)
+            try enqueueUnreferencedCredential(connection.credentialReference)
         }
     }
     public func queueCredentialCleanup(_ reference: String) throws {
+        try database.transaction { try enqueueUnreferencedCredential(reference) }
+    }
+    private func enqueueUnreferencedCredential(_ reference: String) throws {
+        guard try !providerConnections().contains(where: { $0.isActive && $0.credentialReference == reference }) else { return }
         try database.execute("INSERT OR IGNORE INTO credential_cleanup(reference) VALUES(?)", [.text(reference)])
     }
     public func credentialCleanupReferences() throws -> [String] {

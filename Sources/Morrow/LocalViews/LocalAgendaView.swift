@@ -91,7 +91,7 @@ struct LocalAgendaView: View {
     private func recovery(_ error: LocalDataError) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HeadingView(title: "Couldn’t open local data", subtitle: error.safeDescription)
-            Button("Retry opening local data") { Task { await workspace.start() } }.buttonStyle(MorrowButtonStyle(primary: true))
+            Button("Retry opening local data") { Task { await session.startLocalWorkspace() } }.buttonStyle(MorrowButtonStyle(primary: true))
             Button("Show local data files") { workspace.revealData() }.buttonStyle(MorrowButtonStyle())
             Text("Keep the database and any pre-migration backup. No files are automatically deleted or replaced.").morrowFont(11)
         }

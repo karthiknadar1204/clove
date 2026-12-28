@@ -70,6 +70,30 @@ struct LocalStoreTests {
         #expect(try files.attributesOfItem(atPath: target.path)[.posixPermissions] as? Int == 0o644)
     }
 
+    @Test func lateRefreshPreservesActiveGrantAfterDeselectionAndCleansUpAfterDisconnect() async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let store = try await fixture.open()
+        let account = ProviderConnection(subject: "work", email: "review@example.test",
+                                         credentialReference: "work-grant", scopes: GoogleScopes.required,
+                                         calendars: [ProviderCalendar(id: "work", name: "Work")], selectedCalendarIDs: ["work"])
+        try await store.commitProviderConnection(account, replacing: nil)
+        var deselected = account
+        deselected.selectedCalendarIDs.removeAll()
+        try await store.updateProviderConnection(deselected, expected: account)
+        try await store.queueCredentialCleanup(account.credentialReference)
+
+        let reopened = try await fixture.open()
+        #expect(try await reopened.credentialCleanupReferences().isEmpty)
+        let current = try #require(try await reopened.providerConnections().first)
+        #expect(current.revision != account.revision)
+        #expect(current.selectedCalendarIDs.isEmpty)
+        try await reopened.disconnectProvider(current)
+        try await reopened.finishCredentialCleanup(current.credentialReference)
+        try await store.queueCredentialCleanup(account.credentialReference)
+        #expect(try await reopened.credentialCleanupReferences() == [account.credentialReference])
+    }
+
     @Test func disconnectedGoogleCacheRemainsPrivateAcrossRestartUntilReconnect() async throws {
         let fixture = try LocalFixture()
         defer { fixture.cleanup() }

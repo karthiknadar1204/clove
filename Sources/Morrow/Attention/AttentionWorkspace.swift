@@ -163,7 +163,11 @@ final class AttentionWorkspace {
     }
     func wake() { suspended = false; freshAfter = Date(); inputsChanged() }
     @discardableResult
-    func flush() async -> Bool { await pump?.value; return await persist() }
+    func flush() async -> Bool {
+        guard started else { return true }
+        await pump?.value
+        return await persist()
+    }
     func stop() async { timer?.cancel(); _ = await flush(); started = false; onCloseFullScreen?() }
 
     func preview(privateTitles: Bool = false) {

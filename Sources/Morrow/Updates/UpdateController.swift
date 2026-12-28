@@ -10,6 +10,7 @@ final class UpdateController: NSObject, @MainActor SPUUpdaterDelegate, @MainActo
     private var controller: SPUStandardUpdaterController?
     private(set) var pendingVersion: String?
     private(set) var unavailableReason: String?
+    private(set) var recoveryMessage: String?
 
     var updater: SPUUpdater? { controller?.updater }
 
@@ -36,6 +37,33 @@ final class UpdateController: NSObject, @MainActor SPUUpdaterDelegate, @MainActo
     }
 
     func feedURLString(for updater: SPUUpdater) -> String? { feed.address }
+
+    func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
+        recoveryMessage = nil
+    }
+
+    func updater(_ updater: SPUUpdater, didFinishUpdateCycleFor updateCheck: SPUUpdateCheck, error: Error?) {
+        recoveryMessage = error.flatMap { Self.recoveryMessage(for: $0 as NSError) }
+    }
+
+    private static func recoveryMessage(for error: NSError) -> String? {
+        guard error.domain == SUSparkleErrorDomain as String, let code = Int32(exactly: error.code),
+              let failure = SUError(rawValue: code) else {
+            return "The update didn’t finish. Try again or contact support."
+        }
+        switch failure {
+        case .noUpdateError, .installationCanceledError, .installationAuthorizeLaterError:
+            return nil
+        case .appcastParseError, .validationError, .signatureError, .downgradeError:
+            return "Morrow couldn’t verify the update. Keep using this version and check again later."
+        case .downloadError, .appcastError:
+            return "The download was interrupted. Check your connection and try again."
+        case .runningFromDiskImageError, .runningTranslocated, .installationWriteNoPermissionError:
+            return "Move Morrow to Applications, reopen it and check again."
+        default:
+            return "The update didn’t finish. Try again or contact support."
+        }
+    }
 
     var supportsGentleScheduledUpdateReminders: Bool { true }
 

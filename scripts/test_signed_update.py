@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import signal
 import shutil
 import subprocess
 import tempfile
@@ -13,16 +14,35 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from verify_phase11_artifact import ROOT, BUNDLE, require, verify
+from verify_phase11_artifact import BUNDLE, ROOT, extract, feed_kind, require, verify, verify_app
 
 BUILD = ROOT / 'build/phase11'
-BIN = BUILD / 'dd/SourcePackages/artifacts/sparkle/Sparkle/bin'
 ACCOUNT = 'com.karthiknadar.clove.updates'
 SPARKLE = '{http://www.andymatuschak.org/xml-namespaces/sparkle}'
 
 
+def verify_local_preview(archive, sha256, expected_feed):
+    feed = feed_kind(expected_feed)
+    require(feed in ('disabled', 'loopback'), 'private-feed')
+    BUILD.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=BUILD) as staging:
+        app, digest = extract(archive, Path(staging), sha256)
+        version, build = verify_app(app, expected_feed)
+    return {'passed': True, 'scope': 'local-preview', 'zip_sha256': digest,
+            'version': version, 'build': build, 'developer_id': True,
+            'notarization': 'unchecked', 'gatekeeper': 'unchecked', 'feed': feed, 'dodo': 'test'}
+
+
+def sparkle_bin():
+    for directory in (BUILD / 'dd', ROOT / 'build/DerivedData'):
+        bin_dir = directory / 'SourcePackages/artifacts/sparkle/Sparkle/bin'
+        if all(os.access(bin_dir / tool_name, os.X_OK) for tool_name in ('generate_appcast', 'sign_update')):
+            return bin_dir
+    raise SystemExit('Resolve the pinned Sparkle tools before testing updates.')
+
+
 def tool(name, *args):
-    subprocess.run([BIN / name, '--account', ACCOUNT, *args], check=True)
+    subprocess.run([sparkle_bin() / name, '--account', ACCOUNT, *args], check=True)
 
 
 def sign(package, sha256, directory, prefix, bundle_id, run_tool):
@@ -85,15 +105,17 @@ def handler(feed, archive, mode):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--port', type=int, required=True)
     parser.add_argument('--mode', choices=('valid', 'invalid-feed', 'invalid-archive', 'sequence'), required=True)
+    parser.add_argument('--local-preview', action='store_true',
+                        help='Use a private Developer ID ZIP on loopback without checking notarization or Gatekeeper.')
     args = parser.parse_args()
     require(1024 <= args.port <= 65535, 'port')
     args.expected_feed = ''
-    report = verify(args)
+    report = verify_local_preview(args.archive, args.sha256, args.expected_feed) if args.local_preview else verify(args)
     print(json.dumps(report), flush=True)
     prefix = f'http://127.0.0.1:{args.port}/'
     with tempfile.TemporaryDirectory(dir=BUILD) as staging:
@@ -108,4 +130,5 @@ def main():
 
 if __name__ == '__main__':
     os.umask(0o077)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     main()

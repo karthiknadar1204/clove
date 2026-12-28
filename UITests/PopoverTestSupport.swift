@@ -2,6 +2,17 @@ import XCTest
 
 @MainActor
 extension XCUIApplication {
+    func openMorrowSettings(_ section: String, file: StaticString = #filePath, line: UInt = #line) {
+        activate()
+        typeKey(",", modifierFlags: .command)
+        let window = windows["window.settings"]
+        XCTAssertTrue(window.waitForExistence(timeout: 5), file: file, line: line)
+        let button = window.buttons["settings.nav." + section]
+        XCTAssertTrue(button.waitForExistence(timeout: 5), file: file, line: line)
+        activate()
+        button.click()
+    }
+
     func launchPinnedPopover(file: StaticString = #filePath, line: UInt = #line) {
         launchArguments += ["--show-popover", "--fixed-test-anchor", "-keepAgendaPinned", "YES"]
         launch()

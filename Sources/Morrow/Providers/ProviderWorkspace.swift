@@ -42,30 +42,37 @@ final class ProviderWorkspace {
         #endif
     }
 
-    func start(store: LocalStore?) async {
-        guard let store else { message = ProviderError.storage.message; return }
+    func restore(_ saved: [ProviderConnection], from store: LocalStore) {
         manager = ProviderConnectionManager(store: store, credentials: credentials, client: client)
+        connections = saved
+        onConnectionsChange?()
+    }
+
+    func refreshConnections() async {
+        guard let manager else { return }
         do {
-            try await reload()
             #if DEBUG
             configured = try await credentials.read(GoogleDesktopConfiguration.credentialReference) != nil
             if client is DevelopmentGoogleClient { configured = true }
             #endif
-            try await manager?.cleanupCredentials()
-            try await reload()
+            hasPendingCleanup = try await manager.pendingCleanupCount() > 0
+            if hasPendingCleanup {
+                try await manager.cleanupCredentials()
+                hasPendingCleanup = false
+            }
             #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("--google-test-backend") {
                 for email in ["one@example.test", "two@example.test"] {
                     let scopes = GoogleScopes.required.union(ProcessInfo.processInfo.arguments.contains("--google-fixture-readonly") ? [] : [GoogleScopes.meetCreation, GoogleScopes.ownedEvents])
                     let tokens = try await client.authorize(scopes: scopes, loginHint: nil)
                     let previous = connections.first { $0.email == email }
-                    _ = try await manager?.connect(tokens: tokens, replacing: previous?.id)
+                    _ = try await manager.connect(tokens: tokens, replacing: previous?.id)
                     try await reload()
                 }
             }
             #endif
             for connection in connections where connection.isActive {
-                do { try await manager?.check(connection.id) }
+                do { try await manager.check(connection.id) }
                 catch { message = (error as? ProviderError ?? .offline).message }
             }
             try await reload()

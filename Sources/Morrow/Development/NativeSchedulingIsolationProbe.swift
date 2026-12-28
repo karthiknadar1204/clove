@@ -25,7 +25,9 @@ enum NativeSchedulingIsolationProbe {
             guard let store = fixtureLocal.store else { throw SchedulingError.storage }
             let fixtureProviders = ProviderWorkspace(directory: directory, controlledTest: true)
             providers = fixtureProviders
-            await fixtureProviders.start(store: store)
+            let connections = try await store.providerConnections()
+            fixtureProviders.restore(connections, from: store)
+            await fixtureProviders.refreshConnections()
             let clock = ContinuousClock()
             for expectedCount in 1...2 {
                 fixtureProviders.authorize(capability: .editOwnedEvents)

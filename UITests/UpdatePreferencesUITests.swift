@@ -3,7 +3,7 @@ import XCTest
 
 @MainActor
 final class UpdatePreferencesUITests: MorrowUITestCase {
-    func testUpdatesAndNoticesRemainAvailableWithoutActivation() throws {
+    func testUpdatesRemainAvailableWithoutActivationAndKeepLicensingSeparate() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let app = XCUIApplication()
         defer {
@@ -18,6 +18,7 @@ final class UpdatePreferencesUITests: MorrowUITestCase {
         app.activate()
         let updates = app.buttons["settings.nav.update"]
         XCTAssertTrue(updates.waitForExistence(timeout: 8))
+        app.activate()
         updates.click()
         XCTAssertTrue(app.staticTexts["updates.unavailable"].waitForExistence(timeout: 4))
         XCTAssertFalse(app.buttons["updates.check"].exists)
@@ -27,16 +28,12 @@ final class UpdatePreferencesUITests: MorrowUITestCase {
         capture.name = "Private update settings"
         capture.lifetime = .keepAlways
         add(capture)
-        let notices = app.buttons["Open-source licenses"]
-        XCTAssertTrue(notices.waitForExistence(timeout: 4))
-        if !notices.isHittable { settings.scrollViews["settings.detail"].swipeUp() }
-        notices.click()
-        let licenses = app.staticTexts
-        XCTAssertTrue(licenses.matching(NSPredicate(format: "value CONTAINS %@", "Andy Matuschak")).firstMatch.waitForExistence(timeout: 5))
-        app.radioButtons["AppAuth"].click()
-        XCTAssertTrue(licenses.matching(NSPredicate(format: "value CONTAINS %@", "Apache License")).firstMatch.waitForExistence(timeout: 5))
-        app.buttons["Done"].click()
-        app.buttons["License and recovery"].click()
+        XCTAssertTrue(settings.staticTexts["Signed updates"].exists)
+        XCTAssertFalse(settings.buttons["Open-source licenses"].exists)
+        XCTAssertFalse(settings.buttons["License and recovery"].exists)
+        XCTAssertFalse(settings.staticTexts.matching(NSPredicate(format: "value CONTAINS[c] %@", "Dodo")).firstMatch.exists)
+        app.activate()
+        settings.buttons["settings.nav.license-settings"].click()
         XCTAssertTrue(app.buttons["license.enter"].waitForExistence(timeout: 5))
     }
 }

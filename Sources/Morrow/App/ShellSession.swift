@@ -10,6 +10,7 @@ final class ShellSession {
         didSet { if model.meetingDraft != oldValue.meetingDraft { queueMeetingDraftSave() } }
     }
     @ObservationIgnored private var draftTask: Task<Void, Never>?
+    @ObservationIgnored private var startup: Task<Void, Never>?
     var appearance: AppAppearance = .system {
         didSet { onAppearanceChange?(appearance); if !isDevelopment { preferences.set(appearance.rawValue, forKey: "appearance") } }
     }
@@ -160,7 +161,7 @@ final class ShellSession {
     }
 
     private func queueMeetingDraftSave() {
-        guard let store = local?.store else { return }
+        guard startup == nil, let store = local?.store else { return }
         draftTask?.cancel(); let draft = model.meetingDraft
         draftTask = Task { [weak self] in
             do { try await Task.sleep(for: .milliseconds(250)); try await store.saveMeetingDraft(draft) }
@@ -169,10 +170,12 @@ final class ShellSession {
         }
     }
     func flushDrafts() async -> Bool {
+        await startup?.value
+        guard let store = local?.store else { return true }
         draftTask?.cancel()
         await meetings?.flushPendingPreferences()
         do {
-            if let store = local?.store { try await store.saveMeetingDraft(model.meetingDraft) }
+            try await store.saveMeetingDraft(model.meetingDraft)
             try await local?.flushDraft()
             try await google?.flushDraft()
             try await scheduling?.flush()
@@ -187,18 +190,41 @@ final class ShellSession {
     }
 
     func startLocalWorkspace() async {
+        if let startup { return await startup.value }
+        guard local?.store == nil else { return }
+        let task = Task { await openWorkspace() }
+        startup = task
+        await task.value
+        startup = nil
+    }
+
+    private func openWorkspace() async {
         await license?.start()
-        await local?.start()
-        if let store = local?.store {
-            do { if let draft = try await store.meetingDraft() { model.meetingDraft = draft } }
-            catch { notice = LocalDataError.corruptPayload.safeDescription; showNotice = true }
+        guard let local else { return }
+        await local.start()
+        guard let store = local.store else { return }
+        let savedSchedule: SchedulingWorkspace.Recovery
+        let savedConnections: [ProviderConnection]
+        let googleDraft: GoogleEventDraft?
+        do {
+            let meeting = try await store.meetingDraft()
+            savedConnections = try await store.providerConnections()
+            googleDraft = try await store.googleDraft()
+            savedSchedule = try await SchedulingWorkspace.Recovery(from: store)
+            try await reminders?.restoreDraft(from: store)
+            if let meeting { model.meetingDraft = meeting }
+        } catch {
+            local.failedToOpen(error)
+            return
         }
-        await meetings?.start(store: local?.store)
-        await providers?.start(store: local?.store)
-        await google?.start()
-        await scheduling?.start()
-        await reminders?.start(store: local?.store)
-        await attention?.start(store: local?.store)
+        providers?.restore(savedConnections, from: store)
+        await scheduling?.start(restoring: savedSchedule)
+        await meetings?.start(store: store)
+        await providers?.refreshConnections()
+        await google?.start(restoring: googleDraft, operations: savedSchedule.operations)
+        await scheduling?.reloadChoices()
+        await reminders?.start()
+        await attention?.start(store: store)
     }
 
     func browseToday() {

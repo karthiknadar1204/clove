@@ -120,7 +120,28 @@ final class SchedulingWorkspace {
         return (try? recurrence.occurrences(start: start, timeZoneID: timeZoneID, limit: 8)) ?? []
     }
 
+    struct Recovery {
+        let draft: SchedulingStoredState?
+        let operations: [GoogleCreationOperation]
+        let intents: [AppleSchedulingIntent]
+
+        init(from store: LocalStore) async throws {
+            let decoder = JSONDecoder()
+            draft = try await store.schedulingPayload().map { try decoder.decode(SchedulingStoredState.self, from: $0) }
+            operations = try await store.googleOperations()
+            intents = try await store.appleSchedulingOperations().map { try decoder.decode(AppleSchedulingIntent.self, from: $0) }
+        }
+    }
+
     func start() async {
+        guard let store = local.store else { return }
+        do {
+            let recovery = try await Recovery(from: store)
+            await start(restoring: recovery)
+        } catch { local.failedToOpen(error) }
+    }
+
+    func start(restoring recovery: Recovery) async {
         guard let store = local.store else { return }
         restoring = true
         unmodifiedForm = nil
@@ -131,48 +152,45 @@ final class SchedulingWorkspace {
         #endif
         service = providers.makeGoogleService(store: store, client: configuredClient ?? client)
         await reloadChoices()
-        do {
-            let operations = try await store.googleOperations()
-            let intents = try await store.appleSchedulingOperations().compactMap { try? JSONDecoder().decode(AppleSchedulingIntent.self, from: $0) }
-            for operation in operations.reversed() { reminderIndex.apply(operation) }
-            for intent in intents.reversed() { reminderIndex.apply(intent) }
-            if let data = try await store.schedulingPayload() {
-                let state = try JSONDecoder().decode(SchedulingStoredState.self, from: data)
-                form = state.form
-                form.restoreEndIfNeeded()
-                googleTarget = state.googleTarget; appleTarget = state.appleTarget
-                editScope = state.editScope; applePendingOperationID = state.applePendingOperationID
-                originalIdentity = state.originalIdentity; googleInstance = state.googleInstance
-                hasSavedDraft = state.hasSavedDraft ?? true; receipt = state.receipt
-                operation = SchedulingOperationRecovery.select(from: operations, storedID: state.operationID)
-                if operation == nil, state.receipt == nil, state.googleTarget == nil, hasSavedDraft,
-                   let value = draft, case .google = value.destination,
-                   let expected = try? googleDraft(value.validated()) {
-                    operation = operations.first { $0.draft == expected && $0.kind == .event && $0.state != .succeeded }
-                }
-                if let operation, operation.state == .succeeded {
-                    applyOperation(navigate: false)
-                }
-                if outcomeUnknown { message = "A previous write has an uncertain outcome. Check it before creating anything else." }
-            } else {
-                setClock(from: date)
-                operation = SchedulingOperationRecovery.select(from: operations, storedID: nil)
+        let operations = recovery.operations
+        let intents = recovery.intents
+        for operation in operations.reversed() { reminderIndex.apply(operation) }
+        for intent in intents.reversed() { reminderIndex.apply(intent) }
+        if let state = recovery.draft {
+            form = state.form
+            form.restoreEndIfNeeded()
+            googleTarget = state.googleTarget; appleTarget = state.appleTarget
+            editScope = state.editScope; applePendingOperationID = state.applePendingOperationID
+            originalIdentity = state.originalIdentity; googleInstance = state.googleInstance
+            hasSavedDraft = state.hasSavedDraft ?? true; receipt = state.receipt
+            operation = SchedulingOperationRecovery.select(from: operations, storedID: state.operationID)
+            if operation == nil, state.receipt == nil, state.googleTarget == nil, hasSavedDraft,
+               let value = draft, case .google = value.destination,
+               let expected = try? googleDraft(value.validated()) {
+                operation = operations.first { $0.draft == expected && $0.kind == .event && $0.state != .succeeded }
             }
-            appleOperation = intents.first { $0.id == applePendingOperationID } ?? intents.first { [.sending, .unknown].contains($0.state) }
-            if let intent = appleOperation {
-                if intent.state == .succeeded {
-                    applePendingOperationID = nil
-                    if let result = intent.result { completeAppleSave(result, intent: intent) }
-                } else if [.sending, .unknown].contains(intent.state) { applePendingOperationID = intent.id }
+            if let operation, operation.state == .succeeded {
+                applyOperation(navigate: false)
             }
-            if let appleTarget, receipt?.eventID == (appleTarget.nativeCalendarItemIdentifier ?? appleTarget.occurrence.identity.providerEventID) {
-                receipt?.localReminder = reminderIndex.reminder(for: appleTarget)
-                if let intent = intents.first(where: { $0.state == .succeeded && $0.result == appleTarget }),
-                   intent.draft == (try? draft?.validated()) {
-                    markUnmodified()
-                }
+            if outcomeUnknown { message = "A previous write has an uncertain outcome. Check it before creating anything else." }
+        } else {
+            setClock(from: date)
+            operation = SchedulingOperationRecovery.select(from: operations, storedID: nil)
+        }
+        appleOperation = intents.first { $0.id == applePendingOperationID } ?? intents.first { [.sending, .unknown].contains($0.state) }
+        if let intent = appleOperation {
+            if intent.state == .succeeded {
+                applePendingOperationID = nil
+                if let result = intent.result { completeAppleSave(result, intent: intent) }
+            } else if [.sending, .unknown].contains(intent.state) { applePendingOperationID = intent.id }
+        }
+        if let appleTarget, receipt?.eventID == (appleTarget.nativeCalendarItemIdentifier ?? appleTarget.occurrence.identity.providerEventID) {
+            receipt?.localReminder = reminderIndex.reminder(for: appleTarget)
+            if let intent = intents.first(where: { $0.state == .succeeded && $0.result == appleTarget }),
+               intent.draft == (try? draft?.validated()) {
+                markUnmodified()
             }
-        } catch { message = "The saved scheduling draft could not be read. Keep the local data for recovery." }
+        }
         if !hasSavedDraft { markUnmodified() }
         previousZone = timeZoneID
         restoring = false
@@ -198,6 +216,7 @@ final class SchedulingWorkspace {
         }
     }
     func begin(on day: LocalDay? = nil) {
+        guard !restoring else { onRequest?(.today); return }
         guard !outcomeUnknown else { message = "Check the uncertain write before changing your draft."; onRequest?(.writeError); return }
         guard !busy else { return }
         cancelDeletion()
@@ -236,6 +255,7 @@ final class SchedulingWorkspace {
         else { onRequest?(isEditing ? .editing : .schedule) }
     }
     func beginQuickAdd() {
+        guard !restoring else { onRequest?(.today); return }
         guard !busy else { return }
         guard !outcomeUnknown else { onRequest?(.writeError); return }
         draftReplacement = hasSavedDraft && quickText.isEmpty ? .quickAdd : nil
@@ -508,6 +528,7 @@ final class SchedulingWorkspace {
         }
     }
     func edit(_ occurrence: CanonicalOccurrence) {
+        guard !restoring else { onRequest?(.today); return }
         guard !outcomeUnknown else { message = "Check the uncertain write before editing another event."; onRequest?(.writeError); return }
         guard !busy else { return }
         if hasSavedDraft {

@@ -153,22 +153,22 @@ final class Phase02UITests: MorrowUITestCase {
         enter("TEST Future", into: app.textFields["search.query"])
         XCTAssertTrue(app.buttons["TEST Future meeting"].waitForExistence(timeout: 5))
         app.buttons["search.back"].click()
-        app.buttons["shell.settings"].click(); app.buttons["Appearance"].click()
+        app.openMorrowSettings("appearance")
         app.checkBoxes["settings.private-titles"].click()
         app.windows["window.settings"].buttons[XCUIIdentifierCloseWindow].click()
         app.terminate()
         app.launchArguments.append("--source-fails")
-        app.launch(); app.openMorrowPopover()
+        app.launch(); app.activate()
         let privateTitle = app.staticTexts["agenda.next-title"]
         XCTAssertTrue(privateTitle.waitForExistence(timeout: 5))
         XCTAssertEqual(privateTitle.value as? String, "Your next meeting")
         XCTAssertFalse(app.buttons["TEST Same title"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["agenda.stale"].waitForExistence(timeout: 8))
-        app.buttons["shell.settings"].click(); app.buttons["Calendars"].click()
+        app.openMorrowSettings("calendar-settings")
         let selected = app.checkBoxes["calendar.selected.controlled/a:calendar-a"]
         XCTAssertTrue(selected.waitForExistence(timeout: 5)); selected.click()
-        app.terminate(); app.launch(); app.openMorrowPopover()
-        app.buttons["shell.settings"].click(); app.buttons["Calendars"].click()
+        app.terminate(); app.launch(); app.activate()
+        app.openMorrowSettings("calendar-settings")
         let restoredSelection = app.checkBoxes["calendar.selected.controlled/a:calendar-a"]
         XCTAssertTrue(restoredSelection.waitForExistence(timeout: 5))
         let restoredValue = restoredSelection.value
@@ -181,11 +181,129 @@ final class Phase02UITests: MorrowUITestCase {
         let file = data.appendingPathComponent("morrow.sqlite")
         let original = Data("deliberately corrupt test database".utf8); try original.write(to: file)
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launch(); app.openMorrowPopover()
+        app.launchPinnedPopover()
         XCTAssertTrue(app.buttons["Retry opening local data"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Show local data files"].exists)
+        app.typeKey("q", modifierFlags: .command)
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         XCTAssertEqual(try Data(contentsOf: file), original)
     }
+
+    private func fixtureSQL(_ statement: String, in directory: URL) throws -> String {
+        let process = Process()
+        let output = Pipe()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/sqlite3")
+        process.arguments = ["-batch", "-bail", directory.appendingPathComponent("morrow.sqlite").path, statement]
+        process.standardOutput = output
+        try process.run()
+        let data = output.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        XCTAssertEqual(process.terminationStatus, 0)
+        return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    func testUnreadableDraftsSurviveQuitAndRetryRestoresWorkspaces() throws {
+        let data = try directory()
+        defer { clean(data) }
+        let app = application(directory: data, extras: ["--skip-onboarding", "--google-test-backend", "--calendar-denied"])
+        app.launchPinnedPopover()
+        XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Initial quit failed") }
+
+        let select = "SELECT payload FROM drafts WHERE id='scheduling-v1'"
+        let damage = """
+            CREATE TABLE saved_fixture AS \(select);
+            UPDATE drafts SET payload='unreadable' WHERE id='scheduling-v1';
+            SELECT changes();
+            """
+        XCTAssertEqual(try fixtureSQL(damage, in: data), "1")
+        app.launch()
+        app.activate()
+        let retry = app.buttons["Retry opening local data"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 10) else { return XCTFail("Recovery quit failed") }
+        XCTAssertEqual(try fixtureSQL(select, in: data), "unreadable")
+
+        let restore = """
+            UPDATE drafts SET payload=(SELECT payload FROM saved_fixture) WHERE id='scheduling-v1';
+            INSERT INTO google_operations VALUES ('fixture', 'test', 'unreadable');
+            SELECT changes();
+            """
+        XCTAssertEqual(try fixtureSQL(restore, in: data), "1")
+        app.launch()
+        app.activate()
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        XCTAssertEqual(try fixtureSQL("DELETE FROM google_operations WHERE id='fixture'; SELECT changes()", in: data), "1")
+        retry.click()
+        XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
+        app.buttons["shell.settings"].click()
+        let window = app.windows["window.settings"]
+        XCTAssertTrue(window.buttons["settings.nav.accounts"].waitForExistence(timeout: 5))
+        window.buttons["settings.nav.accounts"].click()
+        XCTAssertTrue(window.buttons["provider.disconnect.two@example.test"].waitForExistence(timeout: 10))
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Quit after retry failed") }
+        let repaired = try fixtureSQL(select, in: data)
+        XCTAssertNoThrow(try JSONSerialization.jsonObject(with: Data(repaired.utf8)))
+    }
+
+    func testGoogleDraftAndConnectionRecoveryBeforeProviderStartup() throws {
+        let data = try directory()
+        defer { clean(data) }
+        let app = application(directory: data, extras: ["--skip-onboarding", "--google-test-backend", "--calendar-denied"])
+        app.launchPinnedPopover()
+        XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Initial quit failed") }
+
+        let damageAccount = """
+            CREATE TABLE saved_account AS SELECT id, payload FROM provider_connections ORDER BY rowid LIMIT 1;
+            UPDATE provider_connections SET payload='unreadable' WHERE id=(SELECT id FROM saved_account);
+            SELECT changes();
+            """
+        XCTAssertEqual(try fixtureSQL(damageAccount, in: data), "1")
+        let retry = app.buttons["Retry opening local data"]
+        app.launch()
+        app.activate()
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 10) else { return XCTFail("Account recovery quit failed") }
+        let savedAccount = "SELECT payload FROM provider_connections WHERE id=(SELECT id FROM saved_account)"
+        XCTAssertEqual(try fixtureSQL(savedAccount, in: data), "unreadable")
+
+        let damageDraft = """
+            UPDATE provider_connections SET payload=(SELECT payload FROM saved_account) WHERE id=(SELECT id FROM saved_account);
+            INSERT INTO drafts VALUES ('google-event', 'unreadable', 0);
+            SELECT changes();
+            """
+        XCTAssertEqual(try fixtureSQL(damageDraft, in: data), "1")
+        app.launch()
+        app.activate()
+        XCTAssertTrue(retry.waitForExistence(timeout: 10))
+        let repair = """
+            UPDATE drafts SET payload=json_object('connectionID', (SELECT id FROM saved_account), 'calendarID', 'primary',
+                'title', 'Restored draft', 'start', 946728000, 'end', 946729800, 'timeZoneID', 'UTC',
+                'guests', json_array(), 'invitationsConfirmed', json('false'))
+            WHERE id='google-event' AND payload='unreadable';
+            SELECT changes();
+            """
+        XCTAssertEqual(try fixtureSQL(repair, in: data), "1")
+        retry.click()
+        XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
+        app.buttons["google.start"].click()
+        let resume = app.buttons["google.continue-draft"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 12))
+        resume.click()
+        waitValue("Restored draft", element: app.textFields["google.event-title"])
+        app.typeKey("q", modifierFlags: .command)
+        guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Restored draft quit failed") }
+        let retained = "SELECT json_extract(payload,'$.title') FROM drafts WHERE id='google-event' AND json_extract(payload,'$.connectionID')=(SELECT id FROM saved_account)"
+        XCTAssertEqual(try fixtureSQL(retained, in: data), "Restored draft")
+        XCTAssertEqual(try fixtureSQL("SELECT COUNT(*) FROM google_operations", in: data), "0")
+    }
+
     func testSearchDetailsHideRestoreAndMonthNavigation() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding"])

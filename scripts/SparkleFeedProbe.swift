@@ -42,9 +42,13 @@ guard Bundle.main.bundleIdentifier?.hasPrefix("com.karthiknadar.clove.update-che
       Bundle.main.bundleURL.lastPathComponent == "UpdateCheck.app" else { exit(7) }
 let directory = Bundle.main.bundleURL.deletingLastPathComponent()
 let state = directory.appendingPathComponent("probe-state")
-if Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String == "2" {
+let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+let recovery = CommandLine.arguments.dropFirst().first == "--verify-recovery"
+if recovery || version == "2" {
+    guard version == (recovery ? "1" : "2") else { exit(8) }
     guard let saved = try? Data(contentsOf: state) else { exit(9) }
-    try saved.write(to: directory.appendingPathComponent("restored-state"), options: .atomic)
+    let marker = recovery ? "recovered-state" : "restored-state"
+    try saved.write(to: directory.appendingPathComponent(marker), options: .atomic)
     exit(0)
 }
 guard let address = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") as? String,

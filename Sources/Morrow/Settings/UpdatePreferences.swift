@@ -3,7 +3,6 @@ import SwiftUI
 struct UpdatePreferences: View {
     let session: ShellSession
     @Environment(\.colorScheme) private var scheme
-    @State private var showingNotices = false
 
     var body: some View {
         let palette = Palette(scheme)
@@ -30,7 +29,7 @@ struct UpdatePreferences: View {
             }
             Divider()
             if let updater = updates.updater {
-                UpdateControls(updater: updater, pendingVersion: updates.pendingVersion)
+                UpdateControls(updater: updater, pendingVersion: updates.pendingVersion, recoveryMessage: updates.recoveryMessage)
             } else if let reason = updates.unavailableReason {
                 Label(reason, systemImage: "pause.circle")
                     .morrowFont(12)
@@ -42,16 +41,6 @@ struct UpdatePreferences: View {
         PreferenceGroup(title: "Release notes") {
             Text("Signed updates").morrowFont(13, weight: .semibold)
             PreferenceCaption(text: "Morrow verifies updates before opening them. When an update is available, you decide when to install it and restart.")
-            Divider()
-            PreferenceCaption(text: "This build uses Dodo test licenses. Keep your key for recovery. Updating this Mac does not require a second activation.")
-            PreferenceLink(title: "License and recovery", symbol: "key", value: "Manage") {
-                session.requestSettings(.licenseSettings)
-            }
-            Divider()
-            PreferenceLink(title: "Open-source licenses", symbol: "doc.text", value: "View") {
-                showingNotices = true
-            }
-            .sheet(isPresented: $showingNotices) { LicenseNoticesView() }
         }
     }
 

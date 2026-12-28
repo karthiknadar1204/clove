@@ -21,7 +21,7 @@ version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.pli
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
 feed="${2-}"
 zip="Morrow-$version-Preview.zip"
-ditto -c -k --keepParent --sequesterRsrc "$app" "$work/$zip"
-(cd "$work" && shasum -a 256 "$zip" > "$zip.sha256")
-python3 scripts/verify_phase11_artifact.py "$work/$zip" --expected-feed "$feed" \
-    --sha256 "$(cut -d ' ' -f1 "$work/$zip.sha256")" | tee "$work/verification.json"
+ditto -c -k --keepParent --sequesterRsrc "$app" "$work/notarized/$zip"
+(cd "$work/notarized" && shasum -a 256 "$zip" > "$zip.sha256")
+python3 scripts/verify_phase11_artifact.py "$work/notarized/$zip" --expected-feed "$feed" \
+    --sha256 "$(cut -d ' ' -f1 "$work/notarized/$zip.sha256")" | tee "$work/verification.json"

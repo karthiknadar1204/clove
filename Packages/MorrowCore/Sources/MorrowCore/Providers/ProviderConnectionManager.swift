@@ -64,7 +64,8 @@ public actor ProviderConnectionManager {
                 guard revisions[id, default: 0] == revision else { throw ProviderError.stale }
                 try await credentials.save(JSONEncoder().encode(tokens), reference: connection.credentialReference)
                 if revisions[id, default: 0] != revision {
-                    try await credentials.remove(connection.credentialReference)
+                    try await store.queueCredentialCleanup(connection.credentialReference)
+                    try await cleanupCredentials()
                     throw ProviderError.stale
                 }
             }

@@ -33,7 +33,6 @@ final class LocalWorkspace {
     @ObservationIgnored private var accessTask: Task<Void, Never>?
     @ObservationIgnored private var serial: UInt64 = 0
     private var stateSerial: UInt64 = 0
-    private var restoringDraft = false
     @ObservationIgnored private var draftTask: Task<Void, Never>?
     private(set) var lastRefreshCompleted: Date?
     private var browsedMonth: CalendarMonth
@@ -60,20 +59,27 @@ final class LocalWorkspace {
     func start() async {
         isLoading = true
         do {
-            store = try await LocalStore.open(directory: directory)
-            if let store {
-                state = try await store.state()
-                restoringDraft = true
-                if let draft = try await store.roomDraft() {
-                    editingRoomID = draft.localID; roomName = draft.name; roomURL = draft.url; roomHost = draft.hostLabel
-                }
-                restoringDraft = false
+            let opened = try await LocalStore.open(directory: directory)
+            state = try await opened.state()
+            if let draft = try await opened.roomDraft() {
+                editingRoomID = draft.localID; roomName = draft.name; roomURL = draft.url; roomHost = draft.hostLabel
             }
+            store = opened
             dataError = nil
             permission = await source.authorization()
             isLoading = false
             if permission.canRead { requestRefresh() }
-        } catch { store = nil; dataError = (error as? LocalDataError) ?? .storageUnavailable; isLoading = false }
+        } catch { failedToOpen(error); return }
+        onChange?()
+    }
+
+    func failedToOpen(_ error: any Error) {
+        stop()
+        serial &+= 1
+        store = nil
+        isLoading = false
+        isRefreshing = false
+        dataError = (error as? LocalDataError) ?? (error is DecodingError ? .corruptPayload : .storageUnavailable)
         onChange?()
     }
 
@@ -181,7 +187,7 @@ final class LocalWorkspace {
         return draft
     }
     private func queueDraftSave() {
-        guard !restoringDraft, let store else { return }
+        guard let store else { return }
         draftTask?.cancel()
         let draft = roomDraft
         draftTask = Task { [weak self] in

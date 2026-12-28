@@ -41,7 +41,7 @@ final class GoogleWorkspace {
     var canCreateMeet: Bool { selected?.scopes.contains(GoogleScopes.meetCreation) == true }
     var canWrite: Bool { selected?.scopes.contains(GoogleScopes.ownedEvents) == true }
 
-    func start() async {
+    func start(restoring draft: GoogleEventDraft?, operations: [GoogleCreationOperation]) async {
         guard let store = local.store else { return }
         let client: any GoogleWorkspaceClient
         #if DEBUG
@@ -51,15 +51,13 @@ final class GoogleWorkspace {
         client = GoogleWorkspaceAPI()
         #endif
         service = providers.makeGoogleService(store: store, client: configuredClient ?? client)
-        do {
-            if let draft = try await store.googleDraft(), draft.scheduling == nil {
-                savedDraft = draft
-                selectedConnectionID = draft.connectionID; calendarID = draft.calendarID; title = draft.title
-                startDate = draft.start; endDate = draft.end; timeZoneID = draft.timeZoneID; guestText = draft.guests.joined(separator: ", ")
-            }
-            operations = try await service?.operations() ?? []
-            operation = unresolvedCreation
-        } catch { message = ProviderError.storage.message }
+        if let draft, draft.scheduling == nil {
+            savedDraft = draft
+            selectedConnectionID = draft.connectionID; calendarID = draft.calendarID; title = draft.title
+            startDate = draft.start; endDate = draft.end; timeZoneID = draft.timeZoneID; guestText = draft.guests.joined(separator: ", ")
+        }
+        self.operations = operations
+        operation = unresolvedCreation
         connectionsChanged()
         await refreshAndWait()
     }
