@@ -12,7 +12,7 @@ struct AttentionFullScreenView: View {
             VStack(spacing: 20) {
                 ScrollView {
                     VStack(alignment: .center, spacing: 24) {
-                        Image(systemName: "circle.hexagongrid").font(.system(size: 34, weight: .light))
+                        Image(.morrowMark).resizable().frame(width: 34, height: 34)
                             .foregroundStyle(Palette(scheme).accent).accessibilityHidden(true)
                         if let event = workspace.current {
                             if event.isAllDay {

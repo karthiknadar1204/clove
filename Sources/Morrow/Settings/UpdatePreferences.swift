@@ -10,8 +10,8 @@ struct UpdatePreferences: View {
         HeadingView(title: "Updates")
         PreferenceGroup(title: "") {
             HStack(spacing: 12) {
-                Image(systemName: "circle.hexagongrid")
-                    .morrowFont(26, weight: .semibold)
+                Image(.morrowMark).resizable()
+                    .frame(width: 26, height: 26)
                     .foregroundStyle(palette.onAccent)
                     .frame(width: 46, height: 46)
                     .background(palette.accent.gradient, in: .rect(cornerRadius: 12))

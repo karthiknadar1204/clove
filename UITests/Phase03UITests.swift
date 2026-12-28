@@ -26,6 +26,8 @@ final class Phase03UITests: MorrowUITestCase {
         XCTAssertTrue(app.buttons["provider.add"].waitForExistence(timeout: 8))
         capture(app, "phase03-accounts-empty")
         app.buttons["provider.add"].click()
+        let disclosure = NSPredicate(format: "value CONTAINS %@ AND value CONTAINS %@", "All readable calendars start selected", "keeps local copies")
+        XCTAssertTrue(app.staticTexts.matching(disclosure).firstMatch.waitForExistence(timeout: 5))
         capture(app, "phase03-provider-picker")
         app.buttons["provider.connect-google"].click()
         XCTAssertTrue(app.buttons["provider.disconnect.one@example.test"].waitForExistence(timeout: 8))

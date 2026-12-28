@@ -190,6 +190,11 @@ final class InterfaceUITests: MorrowUITestCase {
             XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 4), .completed, pane)
             XCTAssertTrue(window.scrollViews["settings.detail"].exists)
             XCTAssertTrue(window.buttons["settings.nav.general"].exists)
+            if pane == "privacy" {
+                for disclosure in ["after you disconnect", "without additional encryption", "Morrow Mac", "available Chrome profiles"] {
+                    XCTAssertTrue(window.staticTexts.matching(NSPredicate(format: "value CONTAINS %@", disclosure)).firstMatch.exists, disclosure)
+                }
+            }
             capture("Settings-" + pane, in: window)
         }
     }

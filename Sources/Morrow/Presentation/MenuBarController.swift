@@ -97,8 +97,7 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.autosaveName = "Morrow.status"
         if let button = item.button {
-            button.image = NSImage(systemSymbolName: "circle.hexagongrid", accessibilityDescription: "Morrow")
-            button.image?.isTemplate = true
+            button.image = NSImage(resource: .morrowMark)
             button.toolTip = session.isDevelopment ? "Morrow · Development preview" : "Morrow"
             button.target = self
             button.action = #selector(statusClicked)

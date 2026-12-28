@@ -26,8 +26,8 @@ struct SettingsSidebar: View {
         let palette = Palette(scheme)
         return VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 9) {
-                Image(systemName: "circle.hexagongrid")
-                    .morrowFont(20, weight: .semibold)
+                Image(.morrowMark).resizable()
+                    .frame(width: 20, height: 20)
                     .foregroundStyle(palette.onAccent)
                     .padding(6)
                     .background(palette.accent.gradient, in: .rect(cornerRadius: 10))

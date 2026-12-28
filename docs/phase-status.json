@@ -94,8 +94,8 @@
     {
       "id": "11",
       "title": "Qualify the signed release and enable live license sales",
-      "status": "paused",
-      "acceptance_gate": "Private Developer ID builds 0.2.0 (3) to 0.2.1 (4) passed signed update, relaunch and reinstall with a loopback feed and an isolated Meetpaw test activation. Background checks, tamper rejection and retry passed. The 0.2.1 preview has no public feed. Keep Dodo in test mode. Notarisation of this build, clean Mac Gatekeeper checks, public downloads and live sales remain on hold."
+      "status": "in_progress",
+      "acceptance_gate": "Private Developer ID builds 0.2.0 (3) to 0.2.1 (4) passed signed update, relaunch and reinstall with a loopback feed and an isolated Meetpaw test activation. Background checks, tamper rejection and retry passed. The current preview uses Meetpaw test keys and a disabled feed. See docs/phase-11/release-checklist.md for hardware, notification, privacy, territory, merchant and Google checks. Notarisation, clean Mac Gatekeeper tests, public distribution and live payments are on hold."
     },
     {
       "id": "12",

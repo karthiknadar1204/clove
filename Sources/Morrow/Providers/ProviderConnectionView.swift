@@ -20,7 +20,7 @@ struct ProviderConnectionView: View {
             }
             switch screen {
             case .providerPicker:
-                HeadingView(title: "Connect Google Calendar", subtitle: "Read your calendar list and events. Credentials stay in Keychain on this Mac.")
+                HeadingView(title: "Connect Google Calendar", subtitle: "All readable calendars start selected. Adjust your selection in Settings → Accounts. Disconnecting stops sync but keeps local copies.")
                 if !workspace.configured {
                     #if DEBUG
                     PreferenceGroup(title: "Development setup") {
@@ -32,7 +32,7 @@ struct ProviderConnectionView: View {
                     NoteView(text: ProviderError.configuration.message, warning: true)
                     #endif
                 }
-                PreferenceCaption(text: "Approve access in your browser. You can allow Meet creation and editing on your own calendars separately.")
+                PreferenceCaption(text: "Approve access in your browser. Credentials stay in Keychain. Meet links and event edits need separate permissions.")
                 Button("Connect Google", systemImage: "arrow.up.right", action: connect)
                     .buttonStyle(MorrowButtonStyle(primary: true))
                     .disabled(!workspace.configured || workspace.busy || workspace.isAuthorizing)

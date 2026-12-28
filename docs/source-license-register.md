@@ -1,5 +1,11 @@
 # Source-license register
 
+## Native preview 0.2.1 (4)
+
+On 28 December 2026 the owner confirmed the violet seven-ring icon was original artwork created specifically for Morrow. The app uses the same geometry in its [monochrome menu-bar mark](../Sources/Morrow/Design/Assets.xcassets/MorrowMark.imageset/MorrowMark.svg). The signed preview includes the AppAuth and Sparkle notices. The app remains proprietary.
+
+## Phase 00 research
+
 Checked against the pinned reference revisions on 23 November 2026. The approved design and research snapshot is preserved byte for byte under `docs/spec/`.
 
 No reference app's implementation code, icon, or branding was copied in Phase 00. The local license snapshots document the research inputs. They do not license unrelated files in this repository.

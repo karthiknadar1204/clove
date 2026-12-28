@@ -8,8 +8,8 @@ struct ShellHeader: View {
 
     var body: some View {
         HStack(spacing: 5) {
-            Image(systemName: "circle.hexagongrid")
-                .morrowFont(18).foregroundStyle(Palette(scheme).accent)
+            Image(.morrowMark)
+                .foregroundStyle(Palette(scheme).accent)
                 .frame(width: 27, height: 27)
                 .background(Palette(scheme).tint, in: .rect(cornerRadius: 9))
                 .accessibilityHidden(true)

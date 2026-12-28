@@ -134,6 +134,8 @@ final class Phase02UITests: MorrowUITestCase {
         app.buttons["Use Apple Calendar"].click()
         XCTAssertTrue(app.buttons["calendar.request-access"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["calendar.request-access"].label, "Continue")
+        let disclosure = NSPredicate(format: "value CONTAINS %@ AND value CONTAINS %@", "All readable calendars start selected", "event copies on this Mac")
+        XCTAssertTrue(app.staticTexts.matching(disclosure).firstMatch.exists)
         XCTAssertFalse(app.buttons["Continue with saved links"].exists)
         XCTAssertFalse(app.buttons["shell.close"].exists)
         XCTAssertFalse(app.buttons["shell.settings"].exists)

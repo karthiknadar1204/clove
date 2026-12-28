@@ -19,7 +19,7 @@ struct LocalOnboardingView: View {
                 HeadingView(title: "Apple Calendar", subtitle: "Morrow needs Full Access to show your agenda and save changes you confirm.")
                 NoteView(text: awaitingPermission
                     ? "macOS hasn’t confirmed access yet. Check again or reopen Morrow."
-                    : "Selected events are cached on this Mac. macOS will ask for permission when you continue.")
+                    : "All readable calendars start selected. Morrow saves event copies on this Mac. You can change the selection after granting access.")
                 Button(awaitingPermission ? "Check access" : "Continue", action: requestAccess)
                     .disabled(workspace.isRequestingPermission)
                     .buttonStyle(MorrowButtonStyle(primary: true))

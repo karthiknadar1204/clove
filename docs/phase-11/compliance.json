@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-28",
+  "decision": "hold",
+  "channel": "Developer ID direct download",
+  "base_revision": "c7d1be2ba954ca0a2f4e02d39b55f08295e78eea",
+  "working_tree_changes": true,
+  "temporary_preview": {
+    "passed": true,
+    "scope": "local-preview",
+    "zip_sha256": "e26bc2af14d2bea91578bbac06582cb13b9e241dabc5495e5945474bb1741eac",
+    "version": "0.2.1",
+    "build": "4",
+    "developer_id": true,
+    "notarization": "unchecked",
+    "gatekeeper": "unchecked",
+    "feed": "disabled",
+    "dodo": "test"
+  },
+  "signed_binary": {
+    "x86_64": {
+      "minos": [
+        "14.0"
+      ],
+      "sdk": [
+        "27.2"
+      ],
+      "linked_microphone_api": false,
+      "fixture_text_detected": false
+    },
+    "arm64": {
+      "minos": [
+        "14.0"
+      ],
+      "sdk": [
+        "27.2"
+      ],
+      "linked_microphone_api": false,
+      "fixture_text_detected": false
+    },
+    "AppAuth": true,
+    "Sparkle": true,
+    "sha256": "a9898faa4e75531792a711566d83671471da5b63ccdcbbc085b441f8ffb99336"
+  },
+  "verification": {
+    "macOS": "27.2.1",
+    "hardware": "Apple silicon, one built-in display",
+    "core_suite_reported": 272,
+    "core_standard_skips": 1,
+    "separate_activation_limit_test": {
+      "mode": "test",
+      "business": "meetpaw",
+      "slot_counts_unchanged": true,
+      "passed": true
+    },
+    "targeted_ui": 14,
+    "previous_revision_ui": {
+      "standard": 80,
+      "signed": 5
+    },
+    "native_notification_and_login_policy": 44,
+    "integration_check_counts": {
+      "provider": 13,
+      "meeting": 13,
+      "scheduled-alert": 12,
+      "phase09-coordinator": 29,
+      "apple-final/calendar": 16,
+      "apple-final/reminders": 4,
+      "google-final/schedule": 21
+    },
+    "google_invitations_requested": false,
+    "provider_test_data_cleanup": true,
+    "keychain_round_trip": true,
+    "os_notification_authorization": "denied",
+    "native_notification_delivery_checked": false,
+    "physical_sleep_checked": false,
+    "invalid_executable_cases": 12,
+    "privacy_manifests": 3,
+    "manifest_validators": 2,
+    "known_credential_scan_passed": true,
+    "signed_update_staging": "Disposable signing key, signed feed and archive checked offline. Preview rejected. No live package or upload.",
+    "idle_ac_power": {
+      "elapsed_seconds": 60.007968,
+      "cpu_percent_one_logical_core": 0.4333,
+      "rss_bytes": {
+        "first": 83001344,
+        "last": 83132416,
+        "maximum": 83132416,
+        "minimum": 79446016
+      },
+      "failure_count": 0
+    },
+    "public_urls_checked": [
+      "https://meetmorrow.space/privacy",
+      "https://meetmorrow.space/terms",
+      "https://meetmorrow.space/support",
+      "https://meetmorrow.space/",
+      "https://meetmorrow.space/morrow"
+    ]
+  },
+  "checklist": {
+    "source": "https://github.com/karthiknadar1204/app-store-compliance/blob/ad37ccff08d6aeb3d0eb7eeb8ab4e8145412eade/docs/PRE-SUBMISSION-CHECKLIST.md",
+    "crosscheck": {
+      "revision": "72edc225b1d535de043de2b6475857edc93998cf",
+      "version": "2.6.2",
+      "check_count": 125,
+      "differences": "New item 47 covers iPhone or iPad deployment targets and revised item 94 covers South Korea on Play (original 93). Both are outside this Mac-only product. IDs below stay aligned to the pinned 124-item checklist."
+    },
+    "scope": "The pinned preview assessment includes earlier source and Apple account evidence. Store-only items are deferred. All pending items require review before changing the relevant release condition.",
+    "counts": {
+      "store-only": 22,
+      "pending": 19,
+      "not-applicable": 64,
+      "verified": 19
+    },
+    "ids": {
+      "store-only": [
+        1,
+        7,
+        9,
+        28,
+        29,
+        30,
+        32,
+        33,
+        35,
+        37,
+        41,
+        43,
+        50,
+        55,
+        73,
+        83,
+        84,
+        89,
+        95,
+        99,
+        100,
+        120
+      ],
+      "pending": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        13,
+        24,
+        27,
+        31,
+        42,
+        46,
+        79,
+        86,
+        90,
+        94,
+        96,
+        114,
+        115
+      ],
+      "not-applicable": [
+        8,
+        15,
+        16,
+        18,
+        22,
+        23,
+        25,
+        38,
+        39,
+        40,
+        44,
+        45,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        74,
+        75,
+        76,
+        78,
+        80,
+        81,
+        82,
+        85,
+        87,
+        88,
+        91,
+        92,
+        93,
+        98,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116,
+        119,
+        121,
+        122,
+        123,
+        124
+      ],
+      "verified": [
+        11,
+        12,
+        14,
+        17,
+        19,
+        20,
+        21,
+        26,
+        34,
+        36,
+        47,
+        48,
+        49,
+        54,
+        62,
+        77,
+        97,
+        117,
+        118
+      ]
+    },
+    "pending_actions": {
+      "2": "Reconcile the final provider, support, hosting, analytics and update disclosures with the live flow.",
+      "3": "Test both supported architectures on physical hardware, including macOS 14.",
+      "4": "Review visible text, placeholders and assets again after preview-only content is removed.",
+      "5": "Public pages returned 200. Verify the final download, installer and payment links when released.",
+      "6": "Complete Google review and production provider and payment checks.",
+      "10": "Test first launch on the oldest OS and smallest display with a constrained connection.",
+      "13": "Repeat consent checks with new OS grants and an unconnected Google account on the shipping build.",
+      "24": "System TLS trust is in use. The generic pinning recommendation remains an explicit difference.",
+      "27": "PKCE, Keychain and local retention are covered. Review final retention terms and recheck revoke and local removal on the shipping build.",
+      "31": "Verify the live price and entitlements in each enabled market.",
+      "42": "Preview checks passed. Repeat fixture and host checks after changing billing and feed configuration.",
+      "46": "Both slices passed the binary inspection. Complete physical OS and API coverage.",
+      "79": "Complete accessibility and market applicability review. VoiceOver is deferred.",
+      "86": "Check US privacy applicability, rights handling and opt-out controls on the deployed purchase flow.",
+      "90": "Confirm likely child access and applicable UK privacy obligations.",
+      "94": "Confirm eligibility, local filing and data transfer conditions before mainland China availability.",
+      "96": "Notarisation, stapling and the clean download Gatekeeper test are held.",
+      "114": "Complete seller verification, restricted party screening and approved territory selection.",
+      "115": "Syria is absent from the candidate list. Confirm export classification before enabling distribution."
+    }
+  },
+  "scanner": {
+    "status": "blocked",
+    "tool": "app-store-compliance 2.6.2 installed payload, release-source subset and draft en-US metadata",
+    "critical": [
+      "UpdateFeed.swift local update test URL",
+      "ProviderConnection.swift debug desktop OAuth configuration matched as account creation"
+    ],
+    "high": [
+      "Encryption declaration undetermined for App Store distribution"
+    ],
+    "medium": [
+      "Font scaling reviewed in macOS UI tests",
+      "Haptics recommendation targets mobile devices",
+      "Age rating for a future Store listing"
+    ],
+    "draft_listing_findings": 0,
+    "override": false,
+    "tool_self_tests": "The separate repository guard self-test was stopped after 1053 passing cases. The installed scanner and its metadata and rule validation completed."
+  },
+  "territories": {
+    "source": "https://test.dodopayments.com/checkout/supported_countries",
+    "policy": "All Dodo-supported territories subject to eligibility",
+    "candidate_count": 227,
+    "candidate_codes": "AD AE AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BZ CA CC CG CH CI CK CL CM CN CO CR CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HU ID IE IL IM IN IO IQ IS IT JE JM JO JP KE KG KH KI KM KN KR KW KY KZ LA LB LC LI LK LR LS LT LU LV MA MC MD ME MF MG MH MK MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PT PW PY QA RE RO RS RW SA SB SC SE SG SH SI SJ SK SL SM SN SR ST SV SX SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UG UM US UY UZ VA VC VG VI VN VU WF WS YT ZA ZM",
+    "live_clearance_reviewed": false,
+    "sales_settings_changed": false,
+    "merchant_verification": "Meetpaw requires the owner to select the business type and complete verification."
+  }
+}
