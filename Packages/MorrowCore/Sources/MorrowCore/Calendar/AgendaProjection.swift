@@ -4,6 +4,12 @@ public struct AgendaProjection: Sendable {
     public let state: LocalState
     public init(state: LocalState) { self.state = state }
 
+    public func occurrence(containing identity: OccurrenceIdentity) -> CanonicalOccurrence? {
+        state.visible.first { event in
+            event.records.contains { $0.identity == identity }
+        }
+    }
+
     public func on(_ day: LocalDay, timeZone: TimeZone = .current) -> [CanonicalOccurrence] {
         state.visible.filter { $0.primary.span.overlaps(day: day, in: timeZone) }.sorted {
             if $0.primary.span.isAllDay != $1.primary.span.isAllDay { return $0.primary.span.isAllDay }

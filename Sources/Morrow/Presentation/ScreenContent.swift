@@ -9,23 +9,20 @@ struct ScreenContent: View {
         if let workspace = session.local {
             LocalScreenContent(screen: session.allowedScreen(screen), session: session, workspace: workspace)
         } else {
-        switch screen {
-        case .today, .empty, .offline, .active:
-            MeetingsView(screen: screen, session: session)
-        case .month, .tomorrow:
-            CalendarView(screen: screen, session: session)
-        case .rooms:
-            RoomsView(session: session)
-        default:
             #if DEBUG
-            FeaturePreview(screen: screen, session: session)
-            #else
-            VStack(alignment: .leading, spacing: 18) {
-                HeadingView(title: "A little more is on the way.", subtitle: "This feature is not available in this development build.")
-                Button("Back to meetings") { session.request(.today) }.buttonStyle(MorrowButtonStyle())
+            switch screen {
+            case .today, .empty, .offline, .active:
+                MeetingsView(screen: screen, session: session)
+            case .month, .tomorrow:
+                CalendarView(screen: screen, session: session)
+            case .rooms:
+                RoomsView(session: session)
+            default:
+                FeaturePreview(screen: screen, session: session)
             }
+            #else
+            ContentUnavailableView("Calendar data unavailable", systemImage: "calendar.badge.exclamationmark", description: Text("Quit and reopen Morrow to reload your local data."))
             #endif
-        }
         }
     }
 }

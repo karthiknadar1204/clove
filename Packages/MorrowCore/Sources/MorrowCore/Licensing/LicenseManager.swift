@@ -10,7 +10,7 @@ public actor LicenseManager {
     private var journal: LicenseJournal?
     private var loaded = false
     private var busy = false
-    private var lastAttemptUptime: TimeInterval?
+    private var lastAttempt: LicenseClockSample?
     private var snapshot = LicenseSnapshot()
 
     public init(configuration: LicenseConfiguration, credentials: any CredentialStore, service: any LicenseService,
@@ -24,7 +24,7 @@ public actor LicenseManager {
         guard !busy, !loaded else { return snapshot }
         busy = true; defer { busy = false }
         do {
-            if let data = try await credentials.read(reference) { journal = try JSONDecoder().decode(LicenseJournal.self, from: data) }
+            journal = try await credentials.read(reference).map { try JSONDecoder().decode(LicenseJournal.self, from: $0) }
             loaded = true
             switch journal {
             case nil: snapshot = LicenseSnapshot()
@@ -85,16 +85,16 @@ public actor LicenseManager {
         guard case .grant(let grant, let state) = journal else { return snapshot }
         let now = clock()
         let unsafeClock = now.hasRollback(since: grant.observed)
-        let offlineExpired = snapshot.status == .offline && (grant.lastSuccess.map { now.wall.timeIntervalSince($0) >= LicenseConfiguration.offlineGrace } ?? true)
-        if onlyIfDue, !unsafeClock, !offlineExpired, let lastAttemptUptime,
-           now.uptime >= lastAttemptUptime, now.uptime - lastAttemptUptime < LicenseConfiguration.validationInterval { return snapshot }
+        let expired = snapshot.canUseApp && !snapshot.permitsUse(at: now.wall)
+        if onlyIfDue, !unsafeClock, !expired, let lastAttempt, now.canDeferValidation(since: lastAttempt) { return snapshot }
         busy = true; defer { busy = false }
         return await validateStoredGrant(grant, previous: state)
     }
 
     private func validateStoredGrant(_ grant: LicenseGrant, previous: LicenseJournal.State) async -> LicenseSnapshot {
         guard configuration.accepts(grant) else { present(.wrongProduct); return snapshot }
-        let now = clock(); lastAttemptUptime = now.uptime
+        let now = clock()
+        lastAttempt = now
         do {
             // A crash or failed invalidation write cannot restore an older offline grant.
             try await persist(.grant(grant, previous == .deactivating ? .deactivating : .checking))
@@ -156,9 +156,13 @@ public actor LicenseManager {
     }
 
     private func persist(_ value: LicenseJournal) async throws {
-        journal = value
-        do { try await credentials.save(JSONEncoder().encode(value), reference: reference) }
-        catch { throw storageFailure(error) }
+        do {
+            try await credentials.save(JSONEncoder().encode(value), reference: reference)
+            journal = value
+        } catch {
+            loaded = false
+            throw storageFailure(error)
+        }
     }
     private func clear() async throws {
         do { try await credentials.remove(reference); journal = nil }

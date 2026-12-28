@@ -85,9 +85,7 @@ struct SettingsPane: View {
                 NoteView(text: "Reports must exclude event titles, guests, tokens, license keys, and meeting URLs by default.")
                 Button("Copy redacted diagnostics") { session.unavailable("Diagnostic export", phase: 9) }.buttonStyle(MorrowButtonStyle())
             case .update:
-                HeadingView(title: "A little better with every update.", subtitle: "Version 0.1 · native shell development build")
-                NoteView(text: "Release updates must be signed and verified. No updater or public release feed is active.")
-                Button("Check for updates") { session.unavailable("Signed updates", phase: 11) }.buttonStyle(MorrowButtonStyle())
+                UpdatePreferences(session: session)
             case .reminders:
                 Toggle("Send the prototype to Nora · Work", isOn: $first)
                 Toggle("Review launch copy · Personal", isOn: $second)

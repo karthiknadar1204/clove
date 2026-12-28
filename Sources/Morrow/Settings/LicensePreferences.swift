@@ -54,7 +54,7 @@ struct LicensePreferences: View {
     private var status: String {
         if license.unlockedFixture { return "Development preview" }
         switch license.snapshot.status {
-        case .active: return "Active"
+        case .active: return license.canUseApp ? "Active" : "Check required"
         case .unlicensed: return "No license"
         case .offline: return license.canUseApp ? "Offline" : "Check required"
         case .recheck: return "Check required"

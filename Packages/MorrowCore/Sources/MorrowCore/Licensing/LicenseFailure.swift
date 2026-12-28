@@ -16,7 +16,7 @@ public enum LicenseFailure: String, Error, Codable, Sendable, CustomStringConver
         case .unavailable: "Dodo could not verify the license. Try a deliberate check again."
         case .malformedResponse: "Dodo's response could not be verified. No access was granted from it."
         case .storage: "Secure license storage is unavailable. Your calendars, saved links, and drafts are kept."
-        case .signing: "This development build needs Apple Development signing before its license can be stored in Keychain."
+        case .signing: "Morrow could not access its license in Keychain. Contact support before activating again."
         case .activationUnknown: "The activation result is unknown. Do not activate again yet; it may have used a slot. Recover it through Dodo support records."
         case .deactivationUnknown: "Deactivation has not been confirmed. The activation reference is kept. Check its status before trying again."
         case .busy: "Another license operation is in progress."

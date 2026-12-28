@@ -16,11 +16,12 @@ struct LocalEventDetails: View {
     }
 
     var body: some View {
+        let event = workspace.selectedOccurrence
         VStack(alignment: .leading, spacing: 12) {
-            ComposerHeading(title: workspace.selectedOccurrence?.primary.title ?? "No event selected", backLabel: origin.backLabel) {
+            ComposerHeading(title: event?.primary.title ?? "Event unavailable", backLabel: origin.backLabel) {
                 session.request(origin.screen)
             }
-            if let event = workspace.selectedOccurrence {
+            if let event {
                 Label(LocalEventText.span(event.primary), systemImage: "clock")
                     .morrowFont(12, weight: .medium).foregroundStyle(palette.muted)
                 let projection = workspace.projection
@@ -35,7 +36,7 @@ struct LocalEventDetails: View {
                 Divider().overlay(palette.line)
                 localActions(event)
             } else {
-                Text("Open an event from Meetings, Calendar or Search to see its details.")
+                Text("This event is no longer visible. Go back to choose another event or check your calendars in Settings.")
                     .morrowFont(12).foregroundStyle(palette.muted)
             }
         }

@@ -3,6 +3,32 @@ import Testing
 @testable import MorrowCore
 
 struct GoogleAgendaTests {
+    @Test func openEventDetailsFollowChangesToCalendarVisibility() throws {
+        let account = "test-account"
+        let source = GoogleCalendarIdentity.sourceID(connectionID: account, calendarID: "calendar")
+        var connection = ProviderConnection(id: account, subject: source, email: "one@example.test",
+                                             credentialReference: "test", scopes: GoogleScopes.required,
+                                             calendars: [ProviderCalendar(id: "calendar", name: "Work")],
+                                             selectedCalendarIDs: ["calendar"])
+        var state = LocalState(snapshots: [try LocalFixture.snapshot(source: source), try LocalFixture.snapshot(source: "eventkit/personal")])
+        let google = state.snapshots[0].events[0]
+        let apple = state.snapshots[1].events[0]
+        func details(for event: CalendarOccurrence, applePermission: Bool) -> CanonicalOccurrence? {
+            let readable = GoogleAgenda.visibleState(state, applePermission: applePermission, connections: [connection], associations: [])
+            return AgendaProjection(state: readable).occurrence(containing: event.identity)
+        }
+        #expect(details(for: apple, applePermission: true)?.primary == apple)
+        #expect(details(for: apple, applePermission: false) == nil)
+        state.snapshots[0].events[0].title = "Updated meeting"
+        #expect(details(for: google, applePermission: false)?.primary.title == "Updated meeting")
+        connection.selectedCalendarIDs = []
+        #expect(details(for: google, applePermission: true) == nil)
+        connection.selectedCalendarIDs = ["calendar"]
+        connection.health = .disconnected
+        #expect(details(for: google, applePermission: true) == nil)
+        #expect(details(for: apple, applePermission: true)?.primary == apple)
+    }
+
     @Test func googleAgendaWorksWithoutApplePermissionAndDisconnectedDataIsHidden() throws {
         let connection = ProviderConnection(id:"google-id",subject:"subject",email:"one@example.test",credentialReference:"fixture",scopes:GoogleScopes.required,calendars:[ProviderCalendar(id:"primary",name:"Calendar")],selectedCalendarIDs:["primary"])
         let event = try #require(googleRecord().occurrence(connection:connection,calendar:connection.calendars[0]))

@@ -11,9 +11,15 @@ struct AppleRemindersView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ComposerHeading(title: heading, backLabel: "Back to meetings") { session.request(.today) }
+            if workspace.permission == .notDetermined {
+                HeadingView(title: "Apple Reminders", subtitle: "macOS will ask for access when you continue.")
+            } else {
+                ComposerHeading(title: heading, backLabel: "Back to meetings") { session.request(.today) }
+                recovery
+            }
+            #if DEBUG
             if workspace.controlled { NoteView(text: "CONTROLLED REMINDERS FIXTURE · No Apple data is changed.") }
-            recovery
+            #endif
             if workspace.permission != .granted || screen == .reminderPermission {
                 permission
             } else if screen == .newReminder {
@@ -59,7 +65,7 @@ struct AppleRemindersView: View {
                 .morrowFont(12).foregroundStyle(Palette(scheme).muted)
                 .fixedSize(horizontal: false, vertical: true)
             if workspace.permission == .notDetermined {
-                Button("Allow Reminders access") {
+                Button("Continue") {
                     Task {
                         await workspace.requestAccess()
                         if workspace.permission == .granted { session.request(.reminders) }

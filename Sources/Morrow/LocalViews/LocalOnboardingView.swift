@@ -14,17 +14,16 @@ struct LocalOnboardingView: View {
             switch screen {
             case .welcome, .source:
                 sources
-            case .permission:
-                ComposerHeading(title: "Apple Calendar", backLabel: "Choose a calendar source") { session.request(.source) }
-                Text("Morrow needs Full Access to show your agenda and save changes you confirm.")
-                    .morrowFont(13).fixedSize(horizontal: false, vertical: true)
+            case .permission where workspace.permission == .notDetermined:
+                HeadingView(title: "Apple Calendar", subtitle: "Morrow needs Full Access to show your agenda and save changes you confirm.")
                 NoteView(text: "Selected events are cached on this Mac. macOS will ask for permission when you continue.")
-                Button(workspace.isRequestingPermission ? "Waiting for macOS…" : "Continue to Calendar permission",
-                       action: requestAccess)
+                Button("Continue", action: requestAccess)
                     .disabled(workspace.isRequestingPermission)
                     .buttonStyle(MorrowButtonStyle(primary: true))
                     .accessibilityIdentifier("calendar.request-access")
-            case .permissionDenied:
+            case .permission where workspace.permission.canRead:
+                calendarSelection
+            case .permission, .permissionDenied:
                 ComposerHeading(title: "Calendar access is off", backLabel: "Choose a calendar source") { session.request(.source) }
                 Text("In System Settings, open Privacy & Security → Calendars and allow Full Access for Morrow.")
                     .morrowFont(13).fixedSize(horizontal: false, vertical: true)
@@ -40,8 +39,10 @@ struct LocalOnboardingView: View {
                 Button("Open my agenda") { finish(.today) }.buttonStyle(MorrowButtonStyle(primary: true))
             }
             if let error = workspace.actionError { NoteView(text: error, warning: true) }
-            Button("Continue with saved links") { finish(.rooms) }
-                .buttonStyle(MorrowButtonStyle(quiet: true, expands: true))
+            if !session.presentsPermissionRequest(screen) {
+                Button("Continue with saved links") { finish(.rooms) }
+                    .buttonStyle(MorrowButtonStyle(quiet: true, expands: true))
+            }
         }
     }
 
@@ -52,7 +53,7 @@ struct LocalOnboardingView: View {
                 sourceButton("Use Apple Calendar", detail: "Use accounts already set up on this Mac.",
                              symbol: "calendar", target: .permission)
                 Divider().overlay(palette.line)
-                sourceButton("Connect Google directly", detail: "Sign in to choose your Google calendars.",
+                sourceButton("Google Calendar", detail: "Sign in to choose your Google calendars.",
                              symbol: "person.crop.circle", target: .providerPicker)
                     .accessibilityIdentifier("provider.start")
             }

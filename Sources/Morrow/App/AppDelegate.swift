@@ -59,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let controller = MenuBarController(session: session)
         self.controller = controller
         controller.install()
+        session.updates.start()
         lifetime = Task { [weak session] in
             #if DEBUG
             if let index = arguments.firstIndex(of: "--license-storage-probe"), arguments.indices.contains(index + 1) {

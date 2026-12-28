@@ -1,5 +1,5 @@
 {
-  "originHash" : "a407be83509f9f7b32b8a6bf06ab620d1a7bbba574a8b6dd72cec7ab2b6ca98c",
+  "originHash" : "2dfd3c9487a2f0fbabd11fe69784e9477a5105f5a506fd1c03e936599d302e2d",
   "pins" : [
     {
       "identity" : "appauth-ios",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "a972daac82d449d58ab119e91c68153e29ddac33",
         "version" : "3.0.0"
+      }
+    },
+    {
+      "identity" : "sparkle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sparkle-project/Sparkle.git",
+      "state" : {
+        "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
+        "version" : "2.11.0"
       }
     }
   ],

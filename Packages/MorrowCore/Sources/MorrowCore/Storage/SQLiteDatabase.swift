@@ -1,15 +1,18 @@
 import Foundation
 import CSQLite
+import Darwin
 
 final class SQLiteDatabase {
     private var handle: OpaquePointer?
     static let schemaVersion = 6
 
-    init(path: URL) throws {
-        try FileManager.default.createDirectory(at: path.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-        guard sqlite3_open_v2(path.path, &handle, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nil) == SQLITE_OK else { sqlite3_close(handle); handle = nil; throw LocalDataError.storageUnavailable }
+    init(path requestedPath: URL) throws {
+        let path = try Self.prepareStorage(at: requestedPath)
+        let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX | SQLITE_OPEN_NOFOLLOW
+        guard sqlite3_open_v2(path.path, &handle, flags, nil) == SQLITE_OK else { sqlite3_close(handle); handle = nil; throw LocalDataError.storageUnavailable }
         var initialized = false
         defer { if !initialized { sqlite3_close(handle); handle = nil } }
+        try Self.restrictAccess(to: path, type: .typeRegular, permissions: 0o600)
         sqlite3_busy_timeout(handle, 3000)
         guard try query("PRAGMA quick_check").first?.values.first?.string == "ok" else { throw LocalDataError.corruptDatabase }
         let version = Int(try query("PRAGMA user_version").first?.values.first?.integer ?? 0)
@@ -47,11 +50,34 @@ final class SQLiteDatabase {
         try execute("PRAGMA foreign_keys=ON")
         try execute("PRAGMA journal_mode=WAL")
         try execute("PRAGMA synchronous=FULL")
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path.path)
         initialized = true
     }
 
     deinit { sqlite3_close(handle) }
+
+    private static func prepareStorage(at path: URL) throws -> URL {
+        let directory = path.deletingLastPathComponent()
+        let files = FileManager.default
+        try files.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try restrictAccess(to: directory, type: .typeDirectory, permissions: 0o700)
+        let sidecars = Set(["-wal", "-shm", "-journal"].map { path.lastPathComponent + $0 })
+        for name in try files.contentsOfDirectory(atPath: directory.path) where sidecars.contains(name) {
+            try restrictAccess(to: directory.appendingPathComponent(name), type: .typeRegular, permissions: 0o600)
+        }
+        guard let canonicalDirectory = realpath(directory.path, nil) else { throw LocalDataError.storageUnavailable }
+        defer { free(canonicalDirectory) }
+        return URL(fileURLWithPath: String(cString: canonicalDirectory), isDirectory: true).appendingPathComponent(path.lastPathComponent)
+    }
+
+    private static func restrictAccess(to url: URL, type: FileAttributeType, permissions: Int) throws {
+        let files = FileManager.default
+        let attributes = try files.attributesOfItem(atPath: url.path)
+        guard attributes[.type] as? FileAttributeType == type,
+              type == .typeDirectory || attributes[.referenceCount] as? Int == 1 else { throw LocalDataError.storageUnavailable }
+        if attributes[.posixPermissions] as? Int != permissions {
+            try files.setAttributes([.posixPermissions: permissions], ofItemAtPath: url.path)
+        }
+    }
 
     func execute(_ sql: String, _ values: [SQLiteValue] = []) throws {
         if values.isEmpty {
@@ -118,13 +144,13 @@ final class SQLiteDatabase {
 
     private func backup(to url: URL) throws {
         var destination: OpaquePointer?
-        guard sqlite3_open_v2(url.path, &destination, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nil) == SQLITE_OK else { sqlite3_close(destination); throw LocalDataError.migrationFailed }
+        guard sqlite3_open_v2(url.path, &destination, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_NOFOLLOW, nil) == SQLITE_OK else { sqlite3_close(destination); throw LocalDataError.migrationFailed }
         defer { sqlite3_close(destination) }
+        try Self.restrictAccess(to: url, type: .typeRegular, permissions: 0o600)
         guard let backup = sqlite3_backup_init(destination, "main", handle, "main") else { throw LocalDataError.migrationFailed }
         let step = sqlite3_backup_step(backup, -1)
         let finish = sqlite3_backup_finish(backup)
         guard step == SQLITE_DONE, finish == SQLITE_OK else { throw LocalDataError.migrationFailed }
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
     }
 
     private static let versionOne = """

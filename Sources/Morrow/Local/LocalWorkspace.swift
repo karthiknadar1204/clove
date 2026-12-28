@@ -14,7 +14,11 @@ final class LocalWorkspace {
     private(set) var dataError: LocalDataError?
     private(set) var actionError: String?
     private(set) var loadedWindows: [LoadedWindow] = []
-    var selectedOccurrence: CanonicalOccurrence?
+    private var selectedIdentity: OccurrenceIdentity?
+    var selectedOccurrence: CanonicalOccurrence? {
+        get { selectedIdentity.flatMap { projection.occurrence(containing: $0) } }
+        set { selectedIdentity = newValue?.primary.identity }
+    }
     var editingRoomID: String?
     var roomName = "" { didSet { queueDraftSave() } }
     var roomURL = "" { didSet { queueDraftSave() } }

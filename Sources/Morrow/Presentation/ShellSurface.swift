@@ -9,8 +9,13 @@ struct ShellSurface: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ShellHeader(session: session, companion: companion).measurePopoverHeight(for: screen)
-            if session.showNotice {
+            let permissionRequest = session.presentsPermissionRequest(screen)
+            if permissionRequest {
+                Color.clear.frame(height: 16).measurePopoverHeight(for: screen)
+            } else {
+                ShellHeader(session: session, companion: companion).measurePopoverHeight(for: screen)
+            }
+            if session.showNotice && !permissionRequest {
                 VStack(alignment: .leading, spacing: 9) {
                     Text("Not available in this build").morrowFont(12, weight: .semibold)
                     Text(session.notice).morrowFont(11).fixedSize(horizontal: false, vertical: true)

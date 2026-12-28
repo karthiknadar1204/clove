@@ -38,6 +38,11 @@ final class Phase05UITests: MorrowUITestCase {
     }
     func testPurchaseCheckoutCancelAndFailureStayCompact() {
         XCTAssertTrue(app.buttons["license.buy"].waitForExistence(timeout: 6)); capture("phase05-purchase")
+        for name in ["license.privacy", "license.terms", "license.support"] {
+            let link = app.descendants(matching: .any)[name]
+            XCTAssertTrue(link.exists, name)
+            XCTAssertTrue(link.isEnabled, name)
+        }
         app.buttons["license.buy"].click()
         XCTAssertTrue(app.buttons["I canceled checkout"].waitForExistence(timeout: 5)); capture("phase05-checkout-pending")
         app.buttons["I canceled checkout"].click()

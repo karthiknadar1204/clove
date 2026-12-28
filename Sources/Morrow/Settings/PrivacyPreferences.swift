@@ -23,10 +23,13 @@ struct PrivacyPreferences: View {
             Label("License verification", systemImage: "key")
             PreferenceCaption(text: "Dodo receives your license key and activation reference. Calendar data stays separate.")
             PreferenceActions {
-                Link(destination: URL(string: "https://meetmorrow.space/privacy")!) {
+                Link(destination: MorrowLinks.privacyPolicy) {
                     Label("Privacy policy", systemImage: "arrow.up.right")
                 }
-                Link(destination: URL(string: "https://meetmorrow.space/support")!) {
+                Link(destination: MorrowLinks.terms) {
+                    Label("Terms", systemImage: "arrow.up.right")
+                }
+                Link(destination: MorrowLinks.support) {
                     Label("Support", systemImage: "arrow.up.right")
                 }
             }

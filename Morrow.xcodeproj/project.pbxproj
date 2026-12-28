@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D00000000000000000000003 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = D00000000000000000000002 /* Sparkle */; };
 		A00000000000000000000008 /* MorrowCore in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000041 /* MorrowCore */; };
 		B00000000000000000000003 /* AppAuth in Frameworks */ = {isa = PBXBuildFile; productRef = B00000000000000000000002 /* AppAuth */; };
 		C00000000000000000000003 /* AppAuth-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000002 /* AppAuth-LICENSE.txt */; };
@@ -41,6 +42,7 @@
 			files = (
 				A00000000000000000000008 /* MorrowCore in Frameworks */,
 				B00000000000000000000003 /* AppAuth in Frameworks */,
+				D00000000000000000000003 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,6 +87,7 @@
 				A00000000000000000000031 /* Frameworks */,
 				A00000000000000000000032 /* Resources */,
 				C00000000000000000000001 /* Production Google Desktop client */,
+				C00000000000000000000004 /* Prepare AppAuth privacy manifests */,
 			);
 			buildRules = (
 			);
@@ -97,6 +100,7 @@
 			packageProductDependencies = (
 				A00000000000000000000041 /* MorrowCore */,
 				B00000000000000000000002 /* AppAuth */,
+				D00000000000000000000002 /* Sparkle */,
 			);
 			productName = Morrow;
 			productReference = A00000000000000000000006 /* Morrow.app */;
@@ -156,6 +160,7 @@
 			packageReferences = (
 				A00000000000000000000040 /* XCLocalSwiftPackageReference "Packages/MorrowCore" */,
 				B00000000000000000000001 /* XCRemoteSwiftPackageReference "AppAuth-iOS" */,
+				D00000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			productRefGroup = A00000000000000000000003 /* Products */;
 			projectDirPath = "";
@@ -197,6 +202,22 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -eu\nif [ \"$CONFIGURATION\" = Release ]; then\n  /usr/bin/xcrun --sdk macosx swift \"$SCRIPT_INPUT_FILE_0\"\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		C00000000000000000000004 /* Prepare AppAuth privacy manifests */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/scripts/prepare_appauth_privacy.swift",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppAuth_AppAuth.bundle",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppAuth_AppAuthCore.bundle",
+			);
+			name = "Prepare AppAuth privacy manifests";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/usr/bin/xcrun --sdk macosx swift \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_INPUT_FILE_2\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -264,18 +285,19 @@
 				CODE_SIGN_ENTITLEMENTS = MorrowDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 2R4H96945K;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Morrow;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Morrow reads your selected calendars and keeps a local agenda cache on this Mac. It creates, edits, or cancels organizer events only when you review and confirm the change.";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Morrow shows, creates, and completes the reminders you choose. Calendar access is separate.";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karthiknadar.clove.dev;
 				PRODUCT_NAME = Morrow;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -289,18 +311,21 @@
 				CODE_SIGN_ENTITLEMENTS = MorrowDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 2R4H96945K;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Morrow-Release.plist";
+				MORROW_UPDATE_FEED_URL = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Morrow;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Morrow reads your selected calendars and keeps a local agenda cache on this Mac. It creates, edits, or cancels organizer events only when you review and confirm the change.";
 				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
 				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "Morrow shows, creates, and completes the reminders you choose. Calendar access is separate.";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.karthiknadar.clove;
 				PRODUCT_NAME = Morrow;
 			};
@@ -370,6 +395,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		D00000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.0;
+			};
+		};
 		B00000000000000000000001 /* XCRemoteSwiftPackageReference "AppAuth-iOS" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/openid/AppAuth-iOS.git";
@@ -381,6 +414,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		D00000000000000000000002 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D00000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
 		A00000000000000000000041 /* MorrowCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A00000000000000000000040 /* XCLocalSwiftPackageReference "Packages/MorrowCore" */;

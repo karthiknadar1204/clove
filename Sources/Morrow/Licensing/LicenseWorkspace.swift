@@ -41,14 +41,12 @@ final class LicenseWorkspace {
         } else { manager = nil }
     }
     var canUseApp: Bool {
-        if unlockedFixture { return true }
-        if snapshot.status == .offline { return (snapshot.offlineUntil ?? .distantPast) > .now }
-        return snapshot.canUseApp
+        unlockedFixture || snapshot.permitsUse(at: .now)
     }
     var repairScreen: ScreenID {
         switch snapshot.status {
         case .unlicensed: .purchase
-        case .active: .licenseActive
+        case .active: canUseApp ? .licenseActive : .licenseRecheckRequired
         case .offline: canUseApp ? .offlineLicense : .licenseRecheckRequired
         case .invalid: snapshot.hasActivation ? .licenseRevoked : .licenseInvalid
         case .deviceLimit: .deviceLimit

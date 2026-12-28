@@ -1,6 +1,6 @@
 {
   "updated_on": "2026-12-20",
-  "authorized_phase": "10",
+  "authorized_phase": "11",
   "phase_01_started": true,
   "initial_repository_state": {
     "empty": true,
@@ -94,7 +94,8 @@
     {
       "id": "11",
       "title": "Qualify the signed release and enable live license sales",
-      "status": "not_started"
+      "status": "paused",
+      "acceptance_gate": "Resume release qualification after SEO and ASO. Private builds 0.1.1 (2) and 0.2.0 (3) were notarized and passed Gatekeeper before the pause. The signed upgrade rehearsal stopped at the invalid feed alert. Archive rejection, upgrade, reinstall and clean Mac verification remain pending. Keep Dodo in test mode and public downloads disabled pending Google approval and release authorization."
     },
     {
       "id": "12",
@@ -109,5 +110,6 @@
   "phase_06_started": true,
   "phase_08_started": true,
   "phase_09_started": true,
-  "phase_10_started": true
+  "phase_10_started": true,
+  "phase_11_started": true
 }

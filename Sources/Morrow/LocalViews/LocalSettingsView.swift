@@ -44,7 +44,7 @@ struct LocalSettingsView: View {
             case .hiddenEvents:
                 HiddenEventPreferences(session: session, workspace: workspace)
             case .update:
-                UpdatePreferences()
+                UpdatePreferences(session: session)
             default:
                 EmptyView()
             }

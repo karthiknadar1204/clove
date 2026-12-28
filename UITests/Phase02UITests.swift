@@ -131,10 +131,16 @@ final class Phase02UITests: MorrowUITestCase {
         app.buttons["onboarding.start"].click()
         app.buttons["Use Apple Calendar"].click()
         XCTAssertTrue(app.buttons["calendar.request-access"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["calendar.request-access"].label, "Continue")
+        XCTAssertFalse(app.buttons["Continue with saved links"].exists)
+        XCTAssertFalse(app.buttons["shell.close"].exists)
+        XCTAssertFalse(app.buttons["shell.settings"].exists)
         XCTAssertFalse(app.checkBoxes["calendar.selected.controlled/a:calendar-a"].exists)
         capture(app.descendants(matching: .popover).firstMatch, name: "phase02-calendar-explanation")
         app.buttons["calendar.request-access"].click()
-        XCTAssertTrue(app.checkBoxes["calendar.selected.controlled/a:calendar-a"].waitForExistence(timeout: 8))
+        let selected = app.checkBoxes["calendar.selected.controlled/a:calendar-a"]
+        XCTAssertTrue(selected.waitForExistence(timeout: 8))
+        capture(app.descendants(matching: .popover).firstMatch, name: "phase02-calendar-selection")
         app.buttons["Continue"].click(); app.buttons["Open my agenda"].click(); app.openMorrowPopover()
         XCTAssertTrue(app.staticTexts["development.fixture-label"].exists, "Controlled consent must never be presented as a real EventKit permission result")
     }

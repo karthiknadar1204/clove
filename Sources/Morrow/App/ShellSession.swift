@@ -5,6 +5,7 @@ import MorrowCore
 @Observable
 @MainActor
 final class ShellSession {
+    let updates = UpdateController()
     var model = ShellModel() {
         didSet { if model.meetingDraft != oldValue.meetingDraft { queueMeetingDraftSave() } }
     }
@@ -226,20 +227,24 @@ final class ShellSession {
 
     var fixtureLabel: String? {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--google-test-backend") { return "INTEGRATION TEST · CONTROLLED GOOGLE API · LICENSE FIXTURE" }
-        #endif
-        return if license?.fixture == true { "INTEGRATION TEST · VOLATILE LICENSE FIXTURE" }
-        else if license?.unlockedFixture == true { "INTEGRATION TEST · LICENSE ACCESS FIXTURE" }
-        else if isDevelopment { "DEVELOPMENT PREVIEW · SAMPLE DATA" }
-        else if isControlledTest {
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--provider-test-backend") { "INTEGRATION TEST · VOLATILE PROVIDER FIXTURES" }
-            else { "INTEGRATION TEST · CONTROLLED CALENDAR DATA" }
-            #else
-            nil
-            #endif
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--google-test-backend") { return "INTEGRATION TEST · CONTROLLED GOOGLE API · LICENSE FIXTURE" }
+        if license?.fixture == true { return "INTEGRATION TEST · VOLATILE LICENSE FIXTURE" }
+        if license?.unlockedFixture == true { return "INTEGRATION TEST · LICENSE ACCESS FIXTURE" }
+        if isDevelopment { return "DEVELOPMENT PREVIEW · SAMPLE DATA" }
+        if isControlledTest {
+            return arguments.contains("--provider-test-backend") ? "INTEGRATION TEST · VOLATILE PROVIDER FIXTURES" : "INTEGRATION TEST · CONTROLLED CALENDAR DATA"
         }
-        else { nil }
+        #endif
+        return nil
+    }
+
+    func presentsPermissionRequest(_ screen: ScreenID) -> Bool {
+        switch allowedScreen(screen) {
+        case .permission: local?.permission == .notDetermined
+        case .reminders, .reminderPermission, .newReminder: reminders?.permission == .notDetermined
+        default: false
+        }
     }
 
     var events: [AgendaItem] {
@@ -266,7 +271,7 @@ final class ShellSession {
 
     func allowedScreen(_ screen: ScreenID) -> ScreenID {
         if isDevelopment || license?.canUseApp == true { return screen }
-        let repair: Set<ScreenID> = [.purchase, .checkoutPending, .checkoutCanceled, .checkoutFailed, .licenseEntry, .licenseActivating, .licenseInvalid, .licenseActive, .restoreLicense, .deviceLimit, .licenseDeactivate, .offlineLicense, .licenseRecheckRequired, .licenseRevoked, .licenseSettings, .general, .appearance, .privacy, .diagnostics, .accounts, .disconnect]
+        let repair: Set<ScreenID> = [.purchase, .checkoutPending, .checkoutCanceled, .checkoutFailed, .licenseEntry, .licenseActivating, .licenseInvalid, .licenseActive, .restoreLicense, .deviceLimit, .licenseDeactivate, .offlineLicense, .licenseRecheckRequired, .licenseRevoked, .licenseSettings, .general, .appearance, .privacy, .diagnostics, .update, .accounts, .disconnect]
         return repair.contains(screen) ? screen : license?.repairScreen ?? .purchase
     }
 

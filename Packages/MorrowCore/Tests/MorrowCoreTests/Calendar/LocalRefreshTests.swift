@@ -3,6 +3,30 @@ import Testing
 @testable import MorrowCore
 
 struct LocalRefreshTests {
+    @Test func googleSyncBeforeFirstAppleReadDoesNotDisableLocalCalendars() async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let store = try await fixture.open()
+        let generation = await store.beginRefresh()
+        let googleID = GoogleCalendarIdentity.sourceID(connectionID: "work", calendarID: "calendar")
+        try await store.apply(LocalFixture.snapshot(source: googleID), generation: generation)
+        let firstRead = try await LocalCalendarSelection(state: store.state())
+        #expect(firstRead.sourceIDs.isEmpty)
+        #expect(firstRead.selectedKeys == nil)
+
+        let appleID = "eventkit/personal"
+        try await store.apply(LocalFixture.snapshot(source: appleID), generation: generation)
+        let selected = try await LocalCalendarSelection(state: store.state())
+        #expect(selected.sourceIDs == [appleID])
+        #expect(selected.selectedKeys == [appleID + ":calendar"])
+
+        try await store.setSelected(sourceID: appleID, calendarID: "calendar", selected: false)
+        let reopened = try await fixture.open()
+        let state = try await reopened.state()
+        #expect(LocalCalendarSelection(state: state).selectedKeys == [])
+        #expect(state.visible.map { $0.primary.identity.sourceID } == [googleID])
+    }
+
     @Test func partialFailurePreservesTheFailingAccountAndUpdatesTheHealthyOne() async throws {
         let fixture = try LocalFixture(); defer { fixture.cleanup() }
         let store = try await fixture.open(); let generation = await store.beginRefresh()

@@ -15,6 +15,11 @@ struct ShellHeader: View {
                 .accessibilityHidden(true)
             Text("morrow").morrowFont(16, weight: .semibold).tracking(-0.5).padding(.leading, 3)
             Spacer()
+            if session.updates.pendingVersion != nil {
+                IconButton(title: "Review available update", symbol: "arrow.down.circle.fill", selected: true, identifier: "shell.update") {
+                    session.requestSettings(.update)
+                }
+            }
             if !companion {
                 IconButton(title: session.model.popoverPolicy.isPinned ? "Unpin popover" : "Pin popover",
                            symbol: session.model.popoverPolicy.isPinned ? "pin.fill" : "pin",

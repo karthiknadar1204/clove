@@ -1,0 +1,23 @@
+{
+  "build": "0.2.0 (3)",
+  "checked_on": "2026-12-28",
+  "enforce": false,
+  "checks": {
+    "demo_account": "n/a",
+    "live_backend": "todo",
+    "review_notes": "todo",
+    "screenshots_match_build": "todo",
+    "account_deletion_device_test": "n/a",
+    "privacy_labels_match_runtime": "todo",
+    "iap_reachable_by_reviewer": "n/a"
+  },
+  "notes": {
+    "demo_account": "The direct Mac preview has no Morrow sign-in. Google Calendar and Google Meet use optional provider consent.",
+    "live_backend": "Dodo is restricted to test mode. Google access review is pending.",
+    "review_notes": "Prepare reviewer instructions if a separate Mac App Store version is built.",
+    "screenshots_match_build": "Check final captures against the distributed build.",
+    "account_deletion_device_test": "Morrow creates no user account. Test Google disconnect and local data removal separately.",
+    "privacy_labels_match_runtime": "Reconcile the final channel's network behavior with Apple disclosures before submission.",
+    "iap_reachable_by_reviewer": "Direct download preview only. Dodo sandbox keys are not an App Store purchase flow."
+  }
+}

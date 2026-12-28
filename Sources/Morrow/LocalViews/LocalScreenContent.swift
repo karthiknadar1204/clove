@@ -37,13 +37,8 @@ struct LocalScreenContent: View {
             if let shortcuts = session.shortcuts { ShortcutSettingsView(session: session, shortcuts: shortcuts, conflict: true) }
         case .providerPicker, .auth, .accounts, .reconnect, .disconnect:
             if let providers = session.providers { ProviderConnectionView(screen: screen, session: session, workspace: providers, inSettings: false) }
-        case .calendarSettings, .appearance, .general, .privacy, .diagnostics, .hiddenEvents:
+        case .calendarSettings, .appearance, .general, .privacy, .diagnostics, .hiddenEvents, .update, .routing, .linkRules, .shortcuts:
             LocalSettingsView(screen: screen, session: session, workspace: workspace)
-        default:
-            VStack(alignment: .leading, spacing: 16) {
-                HeadingView(title: "A little more is on the way.", subtitle: "This feature belongs to Phase \(String(format: "%02d", screen.ownerPhase)). No provider request, payment, or remote calendar change has occurred.")
-                Button("Back to meetings") { session.request(.today) }.buttonStyle(MorrowButtonStyle())
-            }
         }
     }
 }

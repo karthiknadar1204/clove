@@ -19,10 +19,20 @@ struct LicenseFlowView: View {
                 }
                 DetailPair(label: "Your license", value: "Two active Macs")
                 DetailPair(label: "Offline", value: "30 days after a successful check")
-                NoteView(text: "This is a test checkout. It cannot charge real money. No Morrow account is needed; Google connections stay separate.")
+                NoteView(text: "This is a test checkout. It cannot charge real money. Google connections are optional. You do not need a Morrow account.")
                 Button("Open $9 test checkout") { license.checkout() }.buttonStyle(MorrowButtonStyle(primary: true)).accessibilityIdentifier("license.buy")
                 entryButton
                 recoveryButton
+                HStack(spacing: 18) {
+                    Link("Privacy policy", destination: MorrowLinks.privacyPolicy)
+                        .accessibilityIdentifier("license.privacy")
+                    Link("Terms", destination: MorrowLinks.terms)
+                        .accessibilityIdentifier("license.terms")
+                    Link("Support", destination: MorrowLinks.support)
+                        .accessibilityIdentifier("license.support")
+                }
+                .morrowFont(12)
+                .frame(maxWidth: .infinity)
             case .checkoutPending:
                 HeadingView(title: "Your key comes from Dodo.", subtitle: "Finish the test checkout in your browser, then enter the key from your Dodo receipt or customer portal.")
                 NoteView(text: "Returning from checkout does not unlock the app. Morrow checks the key and this Mac’s activation directly with Dodo.")

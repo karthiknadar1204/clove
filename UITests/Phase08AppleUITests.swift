@@ -22,9 +22,14 @@ final class Phase08AppleUITests: MorrowUITestCase {
 
     private func launch(_ extras: [String] = []) {
         app.launchArguments = ["--ui-testing", "--local-test-backend", "--license-unlocked-fixture", "--skip-onboarding",
-                               "--data-directory", directory.path, "--appearance", "Light", "--reminders"] + extras
-        app.launch(); app.activate(); app.openMorrowPopover()
+                               "--data-directory", directory.path, "--appearance", "Light"] + extras
+        app.launch()
+        app.openMorrowPopover()
+        click("reminders.open")
         XCTAssertTrue(app.buttons["reminders.allow"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.buttons["reminders.allow"].label, "Continue")
+        XCTAssertFalse(app.buttons["shell.close"].exists)
+        XCTAssertFalse(app.buttons["Back to meetings"].exists)
     }
 
     private func enterTitle(_ title: String) {

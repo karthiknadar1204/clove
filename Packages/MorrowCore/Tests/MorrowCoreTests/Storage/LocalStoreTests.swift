@@ -3,6 +3,112 @@ import Testing
 @testable import MorrowCore
 
 struct LocalStoreTests {
+    @Test func migratingAnExistingCalendarStoreRestrictsFilesBeforeWALWrites() async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let files = FileManager.default
+        try fixture.legacySQL(LocalFixture.versionOneSQL)
+        try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: fixture.directory.path)
+        try files.setAttributes([.posixPermissions: 0o644], ofItemAtPath: fixture.directory.appendingPathComponent("morrow.sqlite").path)
+
+        let store = try await fixture.open()
+        let generation = await store.beginRefresh()
+        try await store.apply(LocalFixture.snapshot(), generation: generation)
+        let names = try files.contentsOfDirectory(atPath: fixture.directory.path)
+        #expect(Set(["morrow.sqlite", "morrow.sqlite-wal", "morrow.sqlite-shm"]).isSubset(of: names))
+        #expect(names.contains { $0.hasPrefix("pre-migration-v1-") })
+        #expect(try files.attributesOfItem(atPath: fixture.directory.path)[.posixPermissions] as? Int == 0o700)
+        for name in names {
+            let path = fixture.directory.appendingPathComponent(name).path
+            #expect(try files.attributesOfItem(atPath: path)[.posixPermissions] as? Int == 0o600, "\(name)")
+        }
+        #expect(try await store.state().rooms.first?.name == "Prior room")
+    }
+
+    @Test func reopeningRestoresPrivateJournalPermissionsWithoutChangingOtherFiles() async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let files = FileManager.default
+        let original = try await fixture.open()
+        var draft = MeetingDraft()
+        draft.title = "Internal planning"
+        try await original.saveMeetingDraft(draft)
+        let database = ["morrow.sqlite", "morrow.sqlite-shm", "morrow.sqlite-wal"]
+        let unrelated = fixture.directory.appendingPathComponent("unrelated")
+        try Data().write(to: unrelated)
+        for name in database + [unrelated.lastPathComponent] {
+            try files.setAttributes([.posixPermissions: 0o644], ofItemAtPath: fixture.directory.appendingPathComponent(name).path)
+        }
+
+        let reopened = try await fixture.open()
+        for name in database {
+            let path = fixture.directory.appendingPathComponent(name).path
+            #expect(try files.attributesOfItem(atPath: path)[.posixPermissions] as? Int == 0o600, "\(name)")
+        }
+        #expect(try files.attributesOfItem(atPath: unrelated.path)[.posixPermissions] as? Int == 0o644)
+        #expect(try await reopened.meetingDraft() == draft)
+        #expect(try await original.meetingDraft() == draft)
+    }
+
+    @Test(arguments: ["morrow.sqlite", "morrow.sqlite-shm", "morrow.sqlite-wal", "morrow.sqlite-journal"], [false, true])
+    func linkedDatabaseIsRejectedWithoutChangingItsTarget(file: String, hardLink: Bool) async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let files = FileManager.default
+        let target = fixture.directory.appendingPathComponent("other.sqlite")
+        try Data().write(to: target)
+        try files.setAttributes([.posixPermissions: 0o644], ofItemAtPath: target.path)
+        let link = fixture.directory.appendingPathComponent(file)
+        if hardLink {
+            try files.linkItem(at: target, to: link)
+        } else {
+            try files.createSymbolicLink(at: link, withDestinationURL: target)
+        }
+
+        await #expect(throws: LocalDataError.storageUnavailable) { try await fixture.open() }
+        #expect(try Data(contentsOf: target).isEmpty)
+        #expect(try files.attributesOfItem(atPath: target.path)[.posixPermissions] as? Int == 0o644)
+    }
+
+    @Test func disconnectedGoogleCacheRemainsPrivateAcrossRestartUntilReconnect() async throws {
+        let fixture = try LocalFixture()
+        defer { fixture.cleanup() }
+        let store = try await fixture.open()
+        let source = GoogleCalendarIdentity.sourceID(connectionID: "work", calendarID: "calendar")
+        let account = ProviderConnection(id: "work", subject: source, email: "review@example.test",
+                                         credentialReference: "previous-grant", scopes: GoogleScopes.required,
+                                         calendars: [ProviderCalendar(id: "calendar", name: "Work")], selectedCalendarIDs: ["calendar"])
+        let event = try LocalFixture.event(source: source, title: "Confidential planning")
+        let cache = GoogleCalendarCache(connectionID: account.id, calendarID: "calendar", cursor: "test-cursor",
+                                        snapshot: try LocalFixture.snapshot(source: source, events: [event]))
+        try await store.commitProviderConnection(account, replacing: nil)
+        try await store.commitGoogleCache(cache, expected: nil, connection: account)
+        try await store.disconnectProvider(account)
+
+        let reopened = try await fixture.open()
+        let accounts = try await reopened.providerConnections()
+        let cached = try await reopened.state()
+        let visible = GoogleAgenda.visibleState(cached, applePermission: false, connections: accounts, associations: [])
+        #expect(try await reopened.credentialCleanupReferences() == [account.credentialReference])
+        #expect(try await reopened.googleCache(connectionID: account.id, calendarID: "calendar") == cache)
+        #expect(AgendaProjection(state: visible).search("Confidential").isEmpty)
+        #expect(AgendaProjection(state: visible).occurrence(containing: event.identity) == nil)
+        #expect(visible.snapshots.isEmpty)
+        await #expect(throws: ProviderError.stale) {
+            try await reopened.commitGoogleCache(cache, expected: cache, connection: account)
+        }
+
+        let disconnected = try #require(accounts.first)
+        var restored = account
+        restored.credentialReference = "replacement-grant"
+        try await reopened.commitProviderConnection(restored, replacing: disconnected)
+        let reconnected = GoogleAgenda.visibleState(cached, applePermission: false,
+                                                   connections: try await reopened.providerConnections(), associations: [])
+        #expect(AgendaProjection(state: reconnected).search("Confidential").first?.primary == event)
+        #expect(try await reopened.credentialCleanupReferences() == [account.credentialReference])
+    }
+
+
     @Test func roomCreateRestartEditDeleteAndDuplicateValidation() async throws {
         let fixture = try LocalFixture(); defer { fixture.cleanup() }
         let store = try await fixture.open()

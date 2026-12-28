@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 import MorrowCore
 
@@ -15,7 +16,7 @@ struct MeetingsView: View {
             if screen == .empty || session.events.isEmpty {
                 VStack(spacing: 18) {
                     Image(systemName: "sun.max").morrowFont(28).foregroundStyle(Palette(scheme).accent)
-                    HeadingView(title: "A little breathing room.", subtitle: session.isDevelopment ? "No events in your selected calendars." : "Calendar connections will be available in a future build.")
+                    HeadingView(title: "A little breathing room.", subtitle: "No events in your selected calendars.")
                 }.padding(.vertical, 30)
             } else {
                 HStack(alignment: .top) {
@@ -50,3 +51,4 @@ struct MeetingsView: View {
         }
     }
 }
+#endif
