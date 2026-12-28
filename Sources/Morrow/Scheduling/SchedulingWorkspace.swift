@@ -62,7 +62,13 @@ final class SchedulingWorkspace {
     }
     var isEditing: Bool { (googleTarget != nil || appleTarget != nil) && (receipt == nil || hasSavedDraft) }
     var selected: SchedulingChoice? { choices.first { $0.id == destinationID } }
-    var canWrite: Bool { selected != nil && applePendingOperationID == nil }
+    var canWrite: Bool {
+        guard let selected, applePendingOperationID == nil else { return false }
+        guard case .google(let id, let calendarID) = selected.destination else { return true }
+        guard let account = providers.connections.first(where: { $0.id == id }) else { return false }
+        return !account.requiresReauthorization && account.scopes.contains(GoogleScopes.ownedEvents)
+            && account.calendars.contains { $0.id == calendarID && $0.accessRole == "owner" }
+    }
     var canInvite: Bool { selected?.permitsGuests == true }
     var requiresInvitationConfirmation: Bool {
         guard canInvite else { return false }
@@ -197,7 +203,7 @@ final class SchedulingWorkspace {
     }
     func reloadChoices() async {
         var values: [SchedulingChoice] = []
-        for account in providers.connections where account.isActive && account.scopes.contains(GoogleScopes.ownedEvents) {
+        for account in providers.connections where !account.requiresReauthorization && account.scopes.contains(GoogleScopes.ownedEvents) {
             for calendar in account.calendars where calendar.accessRole == "owner" {
                 values.append(SchedulingChoice(id: "google/" + account.id + "/" + calendar.id, name: calendar.name == account.email ? account.email : calendar.name + " · " + account.email,
                                                destination: .google(connectionID: account.id, calendarID: calendar.id), permitsGuests: true, permitsMeet: calendar.supportsMeet == true))

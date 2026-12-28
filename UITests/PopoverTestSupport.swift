@@ -13,8 +13,8 @@ extension XCUIApplication {
         button.click()
     }
 
-    func launchPinnedPopover(file: StaticString = #filePath, line: UInt = #line) {
-        launchArguments += ["--show-popover", "--fixed-test-anchor", "-keepAgendaPinned", "YES"]
+    func launchAnchoredPopover(pinned: Bool, file: StaticString = #filePath, line: UInt = #line) {
+        launchArguments += ["--show-popover", "--fixed-test-anchor", "-keepAgendaPinned", pinned ? "YES" : "NO"]
         launch()
         activate()
         let popover = descendants(matching: .popover).firstMatch

@@ -10,8 +10,7 @@ final class AppearanceUITests: MorrowUITestCase {
                 let app = XCUIApplication()
                 app.launchArguments = ["--fixtures", "--ui-testing", "--appearance", appearance]
                 if large { app.launchArguments.append("--large-text") }
-                app.launch()
-                app.openMorrowPopover()
+                app.launchAnchoredPopover(pinned: false)
                 for tab in ["meetings", "calendar", "rooms"] {
                     app.buttons["tab." + tab].click()
                     XCTAssertTrue(app.staticTexts["development.fixture-label"].exists)

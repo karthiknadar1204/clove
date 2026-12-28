@@ -16,7 +16,10 @@ actor NativeAppleReminders: AppleReminderService {
     }
 
     func requestAccess() async throws -> ReminderPermission {
-        _ = try await store.requestFullAccessToReminders()
+        if try await store.requestFullAccessToReminders() {
+            store.reset()
+            try await EventKitAccess.waitForAuthorization(of: .reminder)
+        }
         return permission()
     }
 

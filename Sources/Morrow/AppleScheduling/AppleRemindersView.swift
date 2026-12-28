@@ -12,7 +12,9 @@ struct AppleRemindersView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if workspace.permission == .notDetermined {
-                HeadingView(title: "Apple Reminders", subtitle: "macOS will ask for access when you continue.")
+                HeadingView(title: "Apple Reminders", subtitle: workspace.awaitingPermission
+                    ? "macOS hasn’t confirmed access yet. Check again or reopen Morrow."
+                    : "macOS will ask for access when you continue.")
             } else {
                 ComposerHeading(title: heading, backLabel: "Back to meetings") { session.request(.today) }
                 recovery
@@ -65,9 +67,10 @@ struct AppleRemindersView: View {
                 .morrowFont(12).foregroundStyle(Palette(scheme).muted)
                 .fixedSize(horizontal: false, vertical: true)
             if workspace.permission == .notDetermined {
-                Button("Continue") {
+                Button(workspace.awaitingPermission ? "Check access" : "Continue") {
                     Task {
-                        await workspace.requestAccess()
+                        if workspace.awaitingPermission { await workspace.start() }
+                        else { await workspace.requestAccess() }
                         if workspace.permission == .granted { session.request(.reminders) }
                     }
                 }

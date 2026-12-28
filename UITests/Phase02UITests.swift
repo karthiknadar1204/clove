@@ -69,11 +69,8 @@ final class Phase02UITests: MorrowUITestCase {
         let app = application(directory: data, extras: ["--google-test-backend", "--calendar-denied", "--skip-onboarding",
                                                         "-attention.statusMode", "iconOnly"])
         app.launch()
-        app.openMorrowPopover()
-        app.buttons["shell.settings"].click()
+        app.openMorrowSettings("accounts")
         let window = app.windows["window.settings"]
-        XCTAssertTrue(window.waitForExistence(timeout: 5))
-        window.buttons["settings.nav.accounts"].click()
         let remaining = window.buttons["provider.disconnect.two@example.test"]
         XCTAssertTrue(remaining.waitForExistence(timeout: 10))
         window.buttons["provider.disconnect.one@example.test"].click()
@@ -82,9 +79,7 @@ final class Phase02UITests: MorrowUITestCase {
         confirm.click()
         XCTAssertTrue(remaining.waitForExistence(timeout: 5))
         waitValue("Disconnected · information kept", element: window.staticTexts["provider.health.one@example.test"])
-        app.buttons["shell.settings"].click()
-        XCTAssertTrue(window.waitForExistence(timeout: 5))
-        window.buttons["settings.nav.diagnostics"].click()
+        app.openMorrowSettings("diagnostics")
         let preview = window.buttons["diagnostics.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 5))
         preview.click()
@@ -104,30 +99,37 @@ final class Phase02UITests: MorrowUITestCase {
     func testSavedLinksCreateRestartEditDeleteWithCalendarDenied() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--calendar-denied", "--skip-onboarding"])
-        app.launch(); app.openMorrowPopover()
+        func restartInSavedLinks() {
+            app.terminate()
+            app.launch()
+            app.activate()
+            XCTAssertTrue(app.buttons["tab.rooms"].waitForExistence(timeout: 8))
+            app.buttons["tab.rooms"].click()
+        }
+        app.launchAnchoredPopover(pinned: true)
         app.buttons["tab.rooms"].click(); app.buttons["room.add"].click()
         XCTAssertFalse(app.windows["window.editor"].exists, "Saving a link stays inside the menu-bar popover")
         enter("Standup", into: app.textFields["room.name"])
         enter("https://meet.google.com/test-room", into: app.textFields["room.url"])
         capture(app.descendants(matching: .popover).firstMatch, name: "phase02-local-room-editor")
-        app.buttons["room.save"].click(); app.openMorrowPopover()
+        app.buttons["room.save"].click()
         XCTAssertTrue(app.buttons["Standup"].waitForExistence(timeout: 5))
-        app.terminate(); app.launch(); app.openMorrowPopover(); app.buttons["tab.rooms"].click()
+        restartInSavedLinks()
         XCTAssertTrue(app.buttons["Standup"].waitForExistence(timeout: 5))
         app.buttons["Standup"].click(); enter("Team room", into: app.textFields["room.name"])
-        app.buttons["room.save"].click(); app.openMorrowPopover()
+        app.buttons["room.save"].click()
         XCTAssertTrue(app.buttons["Team room"].waitForExistence(timeout: 5))
-        app.buttons["Team room"].click(); app.buttons["room.delete"].click(); app.openMorrowPopover()
+        app.buttons["Team room"].click(); app.buttons["room.delete"].click()
         app.buttons["room.confirm-delete"].click()
         waitValue("0 links", element: app.staticTexts["rooms.count"])
-        app.terminate(); app.launch(); app.openMorrowPopover(); app.buttons["tab.rooms"].click()
+        restartInSavedLinks()
         waitValue("0 links", element: app.staticTexts["rooms.count"])
     }
 
     func testOnboardingExplanationPrecedesControlledPermissionFlow() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--calendar-undetermined"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         app.buttons["onboarding.start"].click()
         app.buttons["Use Apple Calendar"].click()
         XCTAssertTrue(app.buttons["calendar.request-access"].waitForExistence(timeout: 5))
@@ -148,7 +150,7 @@ final class Phase02UITests: MorrowUITestCase {
     func testSourceFailureRetainsCacheAndTitlePrivacyPersists() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         app.buttons["agenda.search"].click()
         enter("TEST Future", into: app.textFields["search.query"])
         XCTAssertTrue(app.buttons["TEST Future meeting"].waitForExistence(timeout: 5))
@@ -181,7 +183,7 @@ final class Phase02UITests: MorrowUITestCase {
         let file = data.appendingPathComponent("morrow.sqlite")
         let original = Data("deliberately corrupt test database".utf8); try original.write(to: file)
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         XCTAssertTrue(app.buttons["Retry opening local data"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Show local data files"].exists)
         app.typeKey("q", modifierFlags: .command)
@@ -206,7 +208,7 @@ final class Phase02UITests: MorrowUITestCase {
         let data = try directory()
         defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding", "--google-test-backend", "--calendar-denied"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
         app.typeKey("q", modifierFlags: .command)
         guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Initial quit failed") }
@@ -253,7 +255,7 @@ final class Phase02UITests: MorrowUITestCase {
         let data = try directory()
         defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding", "--google-test-backend", "--calendar-denied"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         XCTAssertTrue(app.buttons["agenda.search"].waitForExistence(timeout: 8))
         app.typeKey("q", modifierFlags: .command)
         guard app.wait(for: .notRunning, timeout: 15) else { return XCTFail("Initial quit failed") }
@@ -307,7 +309,7 @@ final class Phase02UITests: MorrowUITestCase {
     func testSearchDetailsHideRestoreAndMonthNavigation() throws {
         let data = try directory(); defer { clean(data) }
         let app = application(directory: data, extras: ["--skip-onboarding"])
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         app.typeKey("f", modifierFlags: .command)
         enter("TEST Future", into: app.textFields["search.query"])
         let result = app.buttons["TEST Future meeting"]

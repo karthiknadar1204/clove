@@ -5,6 +5,7 @@ struct LocalOnboardingView: View {
     let screen: ScreenID
     @Bindable var session: ShellSession
     let workspace: LocalWorkspace
+    @State private var awaitingPermission = false
     @Environment(\.colorScheme) private var scheme
 
     private var palette: Palette { Palette(scheme) }
@@ -16,8 +17,10 @@ struct LocalOnboardingView: View {
                 sources
             case .permission where workspace.permission == .notDetermined:
                 HeadingView(title: "Apple Calendar", subtitle: "Morrow needs Full Access to show your agenda and save changes you confirm.")
-                NoteView(text: "Selected events are cached on this Mac. macOS will ask for permission when you continue.")
-                Button("Continue", action: requestAccess)
+                NoteView(text: awaitingPermission
+                    ? "macOS hasn’t confirmed access yet. Check again or reopen Morrow."
+                    : "Selected events are cached on this Mac. macOS will ask for permission when you continue.")
+                Button(awaitingPermission ? "Check access" : "Continue", action: requestAccess)
                     .disabled(workspace.isRequestingPermission)
                     .buttonStyle(MorrowButtonStyle(primary: true))
                     .accessibilityIdentifier("calendar.request-access")
@@ -108,7 +111,10 @@ struct LocalOnboardingView: View {
     }
 
     private func requestAccess() {
-        workspace.requestAccess { session.request(workspace.permission.canRead ? .calendarPick : .permissionDenied) }
+        workspace.requestAccess {
+            awaitingPermission = workspace.permission == .notDetermined
+            if !awaitingPermission { session.request(workspace.permission.canRead ? .calendarPick : .permissionDenied) }
+        }
     }
 
     private func finish(_ screen: ScreenID) {

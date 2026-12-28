@@ -70,9 +70,9 @@ struct GoogleCreationView: View {
                              systemImage: "person.crop.circle")
                     .accessibilityIdentifier("google.host")
                     .onChange(of: google.selectedConnectionID) { google.chooseCalendar() }
-                if google.selected?.health == .reconnect {
+                if google.selected?.requiresReauthorization == true {
                     NoteView(text: "Reconnect the selected account before creating a Meet link.", warning: true)
-                    Button("Reconnect Google", systemImage: "arrow.clockwise") { google.requestCapability(.readCalendar) }
+                    Button("Reconnect Google", systemImage: "arrow.clockwise") { google.requestCapability(.createMeet) }
                         .buttonStyle(MorrowButtonStyle(primary: true))
                         .disabled(session.providers?.isAuthorizing == true)
                         .accessibilityIdentifier("google.reconnect")

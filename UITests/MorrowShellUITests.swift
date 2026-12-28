@@ -30,9 +30,9 @@ final class MorrowShellUITests: MorrowUITestCase {
 
     func testDraftSurvivesCompanionClosure() {
         let app = XCUIApplication()
-        app.launchArguments = ["--fixtures", "--ui-testing", "--appearance", "Light"]
+        app.launchArguments = ["--fixtures", "--ui-testing", "--fixed-test-anchor", "--appearance", "Light"]
         app.launch()
-        app.openMorrowPopover()
+        app.activate()
         app.typeKey("n", modifierFlags: [.command, .shift])
         let field = app.textFields["draft.title"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
@@ -41,7 +41,8 @@ final class MorrowShellUITests: MorrowUITestCase {
         for key in "Clove" { field.typeKey(String(key), modifierFlags: []) }
         XCTAssertEqual(field.value as? String, "Clove")
         app.windows["window.editor"].buttons[XCUIIdentifierCloseWindow].click()
-        XCTAssertTrue(app.descendants(matching: .any)["morrow.status"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.windows["window.editor"].waitForNonExistence(timeout: 5))
+        app.activate()
         app.typeKey("n", modifierFlags: [.command, .shift])
         XCTAssertEqual(app.textFields["draft.title"].value as? String, "Clove")
         app.buttons["Cancel"].click()
@@ -80,10 +81,10 @@ final class MorrowShellUITests: MorrowUITestCase {
         app.buttons["shell.settings"].click()
         let settings = app.windows["window.settings"]
         XCTAssertTrue(settings.waitForExistence(timeout: 3))
-        settings.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.02)).click()
+        settings.buttons["settings.nav.general"].click()
         XCTAssertTrue(app.buttons["shell.pin"].exists)
         app.buttons["shell.pin"].click()
-        settings.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.02)).click()
+        settings.buttons["settings.nav.general"].click()
         XCTAssertFalse(app.buttons["shell.pin"].waitForExistence(timeout: 1))
         app.terminate()
     }

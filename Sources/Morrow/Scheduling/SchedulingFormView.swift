@@ -13,11 +13,11 @@ struct SchedulingFormView: View {
                 session.request(.today)
             }
             if workspace.choices.isEmpty {
-                if !accountsNeedingEditing.isEmpty {
+                if let disconnectedAccount {
+                    reconnect(disconnectedAccount)
+                } else if !accountsNeedingEditing.isEmpty {
                     PreferenceCaption(text: "Choose the Google account you want to schedule with. You’ll review access before continuing.")
                     editingAccess
-                } else if let disconnectedAccount {
-                    reconnect(disconnectedAccount)
                 } else {
                     NoteView(text: "Connect a calendar with editing access to schedule meetings.")
                 }
@@ -52,7 +52,7 @@ struct SchedulingFormView: View {
                     .accessibilityIdentifier("schedule.calendar-zone")
             } else {
                 MorrowPicker("Time zone", selection: $workspace.timeZoneID,
-                             options: zoneOptions, systemImage: "globe")
+                             options: SchedulingTimeZones.options(including: [workspace.timeZoneID]), systemImage: "globe")
                     .accessibilityIdentifier("schedule.time-zone")
             }
             SchedulingReminderFields(session: session, workspace: workspace)
@@ -133,7 +133,7 @@ struct SchedulingFormView: View {
         if !workspace.canChangeRecurrence {
             NoteView(text: "This edit keeps the existing repeat rule. Open the calendar app to change the series.")
         }
-        if !workspace.canWrite {
+        if !workspace.canWrite && disconnectedAccount == nil {
             NoteView(text: "Morrow can’t write to this calendar. Check its permissions in Accounts.", warning: true)
             Button("Manage connections") { session.request(.accounts) }.buttonStyle(MorrowButtonStyle())
         }
@@ -141,7 +141,8 @@ struct SchedulingFormView: View {
 
     private var accountsNeedingEditing: [ProviderConnection] {
         session.providers?.connections.filter { account in
-            account.isActive && !account.scopes.contains(GoogleScopes.ownedEvents)
+            account.isActive && (account.requiresReauthorization || !account.scopes.contains(GoogleScopes.ownedEvents))
+                && account.id != disconnectedAccount?.id
                 && account.calendars.contains(where: { $0.accessRole == "owner" })
                 && (!workspace.isEditing || workspace.destinationID.hasPrefix("google/" + account.id + "/"))
         } ?? []
@@ -150,10 +151,10 @@ struct SchedulingFormView: View {
     private var editingAccess: some View {
         ComposerGroup {
             ForEach(accountsNeedingEditing) { account in
-                ComposerAction(title: account.email, symbol: "calendar.badge.plus", accessory: "chevron.right") {
+                ComposerAction(title: account.email, symbol: account.requiresReauthorization ? "arrow.clockwise" : "calendar.badge.plus", accessory: "chevron.right") {
                     session.requestGoogleAccess(.editOwnedEvents, for: account, from: .schedule)
                 }
-                .accessibilityLabel("Enable calendar editing for " + account.email)
+                .accessibilityLabel((account.requiresReauthorization ? "Reconnect " : "Enable calendar editing for ") + account.email)
                 .accessibilityIdentifier("schedule.enable-edit." + account.email)
             }
         }
@@ -163,7 +164,7 @@ struct SchedulingFormView: View {
     private var disconnectedAccount: ProviderConnection? {
         session.providers?.connections.first { account in
             workspace.destinationID.hasPrefix("google/" + account.id + "/")
-                && (account.health == .reconnect || account.health == .disconnected)
+                && account.requiresReauthorization
         }
     }
 
@@ -205,14 +206,4 @@ struct SchedulingFormView: View {
 
     private var timeZone: TimeZone { TimeZone(identifier: workspace.timeZoneID) ?? .current }
 
-    private static let zoneIDs = Set(TimeZone.knownTimeZoneIdentifiers)
-    private static let knownZones = zoneIDs.sorted().map { zone in
-        MorrowOption(zone, zone.replacingOccurrences(of: "_", with: " "))
-    }
-
-    private var zoneOptions: [MorrowOption<String>] {
-        let zone = workspace.timeZoneID
-        guard !Self.zoneIDs.contains(zone), TimeZone(identifier: zone) != nil else { return Self.knownZones }
-        return [MorrowOption(zone, zone.replacingOccurrences(of: "_", with: " "))] + Self.knownZones
-    }
 }

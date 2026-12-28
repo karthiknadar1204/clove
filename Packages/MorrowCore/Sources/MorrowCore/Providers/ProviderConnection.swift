@@ -16,10 +16,37 @@ public struct ProviderConnection: Codable, Identifiable, Equatable, Sendable {
     public var health: ConnectionHealth
     public var lastChecked: Date?
     public var isActive: Bool { health != .disconnected }
+    public var requiresReauthorization: Bool {
+        switch health {
+        case .reconnect, .missingPermission, .disconnected: true
+        case .ready, .temporarilyUnavailable, .keychainUnavailable: false
+        }
+    }
     public init(id: String = UUID().uuidString, subject: String, email: String, credentialReference: String, scopes: Set<String>, calendars: [ProviderCalendar], selectedCalendarIDs: Set<String>, health: ConnectionHealth = .ready, lastChecked: Date? = nil) {
         self.id = id; self.revision = UUID().uuidString; self.subject = subject; self.email = email; self.credentialReference = credentialReference
         self.scopes = scopes; self.calendars = calendars; self.selectedCalendarIDs = selectedCalendarIDs
         self.health = health; self.lastChecked = lastChecked
+    }
+
+    mutating func refresh(profile: ProviderProfile, grantedScopes: Set<String>, checkedAt: Date) throws {
+        guard profile.subject == subject else { throw ProviderError.wrongAccount }
+        email = profile.email
+        scopes = grantedScopes
+        calendars = profile.calendars
+        selectedCalendarIDs.formIntersection(calendars.map(\.id))
+        health = .ready
+        lastChecked = checkedAt
+    }
+
+    mutating func recordCheckFailure(_ error: ProviderError) {
+        guard isActive else { return }
+        health = switch error {
+        case .revoked, .wrongAccount: .reconnect
+        case .missingPermission: .missingPermission
+        case _ where requiresReauthorization: health
+        case .keychain, .signing: .keychainUnavailable
+        default: .temporarilyUnavailable
+        }
     }
 }
 

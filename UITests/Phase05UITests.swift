@@ -5,19 +5,23 @@ import CryptoKit
 final class Phase05UITests: MorrowUITestCase {
     private var data: URL!
     private var app: XCUIApplication!
-    override func setUpWithError() throws {
-        try super.setUpWithError()
+    override func setUp() async throws {
+        try await super.setUp()
         data = FileManager.default.temporaryDirectory.appendingPathComponent("clove-phase05-ui-" + UUID().uuidString)
         app = XCUIApplication()
-        app.launchArguments = ["--ui-testing", "--local-test-backend", "--provider-test-backend", "--calendar-denied", "--skip-onboarding", "--license-test-backend", "--data-directory", data.path, "--appearance", "Light", "--license-setup", "--presentation-report", data.appendingPathComponent("presentation.json").path]
-        app.launch(); app.activate()
-        app.openMorrowPopover()
+        app.launchArguments = ["--ui-testing", "--local-test-backend", "--provider-test-backend", "--calendar-denied", "--skip-onboarding", "--license-test-backend", "--data-directory", data.path, "--appearance", "Light", "--license-setup", "--fixed-test-anchor", "--presentation-report", data.appendingPathComponent("presentation.json").path]
+        launchPurchase()
     }
-    override func tearDownWithError() throws {
+    private func launchPurchase() {
+        app.launch()
+        app.activate()
+        XCTAssertTrue(app.buttons["license.buy"].waitForExistence(timeout: 8))
+    }
+    override func tearDown() async throws {
         app.terminate(); try? FileManager.default.removeItem(at: data)
         let suffix = SHA256.hash(data: Data(data.path.utf8)).map { String(format: "%02x", $0) }.joined()
         UserDefaults.standard.removePersistentDomain(forName: "com.karthiknadar.clove.test." + suffix)
-        try super.tearDownWithError()
+        try await super.tearDown()
     }
     private func capture(_ name: String) {
         let popover = app.descendants(matching: .popover).firstMatch
@@ -97,7 +101,7 @@ final class Phase05UITests: MorrowUITestCase {
         XCTAssertTrue(app.secureTextFields["license.key-input"].waitForExistence(timeout: 5))
     }
     func testOfflineCheckKeepsFixedGraceAndShowsItsDeadline() {
-        app.terminate(); app.launchArguments.append("--license-validation-offline"); app.launch(); app.activate(); app.openMorrowPopover()
+        app.terminate(); app.launchArguments.append("--license-validation-offline"); launchPurchase()
         activate("fixture-valid")
         XCTAssertTrue(app.buttons["license.continue"].waitForExistence(timeout: 5)); app.buttons["License settings"].click()
         XCTAssertTrue(app.buttons["license.verify"].waitForExistence(timeout: 5)); app.buttons["license.verify"].click()
@@ -105,7 +109,7 @@ final class Phase05UITests: MorrowUITestCase {
         capture("phase05-offline")
     }
     func testRevocationDisablesAccessAfterAnOnlineCheck() {
-        app.terminate(); app.launchArguments.append("--license-validation-revoked"); app.launch(); app.activate(); app.openMorrowPopover()
+        app.terminate(); app.launchArguments.append("--license-validation-revoked"); launchPurchase()
         activate("fixture-valid")
         XCTAssertTrue(app.buttons["license.continue"].waitForExistence(timeout: 5)); app.buttons["License settings"].click()
         XCTAssertTrue(app.buttons["license.verify"].waitForExistence(timeout: 5)); app.buttons["license.verify"].click()
@@ -114,7 +118,7 @@ final class Phase05UITests: MorrowUITestCase {
         capture("phase05-revoked")
     }
     func testUncertainDeactivationKeepsRecoveryUntilMerchantConfirmation() {
-        app.terminate(); app.launchArguments.append("--license-deactivation-timeout"); app.launch(); app.activate(); app.openMorrowPopover()
+        app.terminate(); app.launchArguments.append("--license-deactivation-timeout"); launchPurchase()
         activate("fixture-valid")
         XCTAssertTrue(app.buttons["license.continue"].waitForExistence(timeout: 5)); app.buttons["License settings"].click()
         XCTAssertTrue(app.buttons["license.deactivate-request"].waitForExistence(timeout: 5)); app.buttons["license.deactivate-request"].click()

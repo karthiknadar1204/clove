@@ -23,7 +23,7 @@ final class Phase08AppleUITests: MorrowUITestCase {
     private func launch(_ extras: [String] = []) {
         app.launchArguments = ["--ui-testing", "--local-test-backend", "--license-unlocked-fixture", "--skip-onboarding",
                                "--data-directory", directory.path, "--appearance", "Light"] + extras
-        app.launchPinnedPopover()
+        app.launchAnchoredPopover(pinned: true)
         click("reminders.open")
         XCTAssertTrue(app.buttons["reminders.allow"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.buttons["reminders.allow"].label, "Continue")

@@ -12,7 +12,8 @@ struct PickerAnchor: PreferenceKey {
     struct Choices {
         let title: String
         let options: [String]
-        let selected: Int?
+        let selected: [Int]
+        let multiple: Bool
         let choose: @MainActor (Int) -> Void
     }
 
@@ -24,9 +25,9 @@ struct PickerAnchor: PreferenceKey {
     let bounds: Anchor<CGRect>
     let content: Content
 
-    init(bounds: Anchor<CGRect>, title: String, options: [String], selected: Int?, choose: @escaping @MainActor (Int) -> Void) {
+    init(bounds: Anchor<CGRect>, choices: Choices) {
         self.bounds = bounds
-        content = .list(Choices(title: title, options: options, selected: selected, choose: choose))
+        content = .list(choices)
     }
 
     init(bounds: Anchor<CGRect>, calendar: MorrowDayPicker.Selection) {

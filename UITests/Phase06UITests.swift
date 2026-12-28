@@ -11,15 +11,14 @@ final class Phase06UITests: MorrowUITestCase {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("clove-phase06-ui-"+UUID().uuidString)
         app = XCUIApplication()
     }
-    private func launchPopover(_ extras: [String]) {
+    private func launchPopover(_ extras: [String], pinned: Bool) {
         app.launchArguments = ["--ui-testing", "--google-test-backend", "--license-unlocked-fixture", "--local-test-backend",
                                "--calendar-denied", "--skip-onboarding", "--data-directory", directory.path,
                                "-attention.statusMode", "iconOnly", "--appearance", "Light"] + extras
-        app.launch()
-        app.openMorrowPopover()
+        app.launchAnchoredPopover(pinned: pinned)
     }
     private func launch(_ extras:[String] = []) {
-        launchPopover(extras)
+        launchPopover(extras, pinned: true)
         let start = app.buttons["google.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 8))
         start.click()
@@ -76,7 +75,7 @@ final class Phase06UITests: MorrowUITestCase {
     }
 
     func testCalendarConsentReturnsToQuickAddDraftOnChosenAccount() {
-        launchPopover(["--google-fixture-readonly"])
+        launchPopover(["--google-fixture-readonly"], pinned: false)
         tap("schedule.quick-add")
         enter("Planning tomorrow at 13:45 for 45m", app.textFields["schedule.quick-text"])
         tap("schedule.parse-quick-add")
@@ -117,7 +116,7 @@ final class Phase06UITests: MorrowUITestCase {
     }
 
     func testCancelCalendarConsentReturnsToSchedule() {
-        launchPopover(["--google-fixture-readonly", "--google-edit-waits"])
+        launchPopover(["--google-fixture-readonly", "--google-edit-waits"], pinned: false)
         tap("schedule.begin")
         tap("schedule.enable-edit.one@example.test")
         tap("provider.reconnect-confirm")
@@ -155,7 +154,7 @@ final class Phase06UITests: MorrowUITestCase {
         ]
         let data = try JSONSerialization.data(withJSONObject: ["records": ["one/owned1": record], "version": 1])
         try data.write(to: directory.appendingPathComponent("controlled-google-events.json"))
-        launchPopover(["--google-fixture-readonly"])
+        launchPopover(["--google-fixture-readonly"], pinned: false)
         tap("TEST Existing event")
         XCTAssertTrue(app.buttons["Back to meetings"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["schedule.edit"].exists)
@@ -170,7 +169,7 @@ final class Phase06UITests: MorrowUITestCase {
     }
 
     func testSettingsEnablesEditingAndMeetOnlyForChosenAccount() {
-        launchPopover(["--google-fixture-readonly"])
+        launchPopover(["--google-fixture-readonly"], pinned: false)
         enableFirstCalendarInSettings()
         tap("schedule.quick-add")
         enter("Planning tomorrow at 13:45 for 45m", app.textFields["schedule.quick-text"])

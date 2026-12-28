@@ -18,7 +18,10 @@ public actor EventKitCalendarSource: CalendarSource {
     }
 
     public func requestAccess() async throws -> CalendarPermission {
-        _ = try await store.requestFullAccessToEvents()
+        if try await store.requestFullAccessToEvents() {
+            store.reset()
+            try await EventKitAccess.waitForAuthorization(of: .event)
+        }
         return authorization()
     }
 

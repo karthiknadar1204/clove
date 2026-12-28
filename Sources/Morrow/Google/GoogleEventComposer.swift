@@ -13,13 +13,13 @@ struct GoogleEventComposer: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
-            if google.accounts.isEmpty {
-                NoteView(text: "Connect a Google account from Meetings first.")
-            } else if google.selected?.health == .reconnect {
+            if google.selected?.requiresReauthorization == true {
                 NoteView(text: "Reconnect the selected account to continue with this Google event.", warning: true)
-                Button("Reconnect Google", systemImage: "arrow.clockwise") { google.requestCapability(.readCalendar) }
+                Button("Reconnect Google", systemImage: "arrow.clockwise") { google.requestCapability(.editOwnedEvents) }
                     .buttonStyle(MorrowButtonStyle(primary: true))
                     .accessibilityIdentifier("google.reconnect")
+            } else if google.accounts.isEmpty {
+                NoteView(text: "Connect a Google account from Meetings first.")
             } else if !google.canWrite {
                 NoteView(text: GoogleCapability.editOwnedEvents.explanation)
                 Button("Enable owned-calendar editing") { google.requestCapability(.editOwnedEvents) }

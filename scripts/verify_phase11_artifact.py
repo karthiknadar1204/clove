@@ -82,6 +82,7 @@ def verify_signing(binary, is_main):
             require(entitlements == {
                 'com.apple.application-identifier': f'{TEAM}.{BUNDLE}',
                 'com.apple.developer.team-identifier': TEAM,
+                'com.apple.security.personal-information.calendars': True,
                 'keychain-access-groups': [],
             }, 'app-entitlements')
 

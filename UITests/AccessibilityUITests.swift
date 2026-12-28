@@ -18,8 +18,7 @@ final class AccessibilityUITests: MorrowUITestCase {
     func testLongTitlesWrapAtLargerText() {
         let app = XCUIApplication()
         app.launchArguments = ["--fixtures", "--ui-testing", "--appearance", "Light", "--large-text", "--long-titles"]
-        app.launch()
-        app.openMorrowPopover()
+        app.launchAnchoredPopover(pinned: false)
         XCTAssertTrue(app.buttons["shell.pin"].waitForExistence(timeout: 5))
         let title = app.staticTexts["Accessibility and international customer onboarding review with the extended design team"]
         XCTAssertTrue(title.exists)

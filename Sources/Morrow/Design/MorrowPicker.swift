@@ -1,22 +1,15 @@
 import SwiftUI
 
-struct MorrowPicker<Value: Hashable>: View {
-    enum Style { case field, row }
+enum MorrowPickerStyle { case field, row }
 
+struct MorrowPicker<Value: Hashable>: View {
     let title: String
     @Binding var selection: Value
     let options: [MorrowOption<Value>]
     let systemImage: String
-    let style: Style
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.isEnabled) private var enabled
-    @Environment(PickerPresentation.self) private var presentation
-    @State private var id = UUID()
-    @State private var hovered = false
-    @FocusState private var focused: Bool
-    private var expanded: Bool { presentation.active == id }
+    let style: MorrowPickerStyle
 
-    init(_ title: String, selection: Binding<Value>, options: [MorrowOption<Value>], systemImage: String, style: Style = .field) {
+    init(_ title: String, selection: Binding<Value>, options: [MorrowOption<Value>], systemImage: String, style: MorrowPickerStyle = .field) {
         self.title = title
         _selection = selection
         self.options = options
@@ -25,8 +18,52 @@ struct MorrowPicker<Value: Hashable>: View {
     }
 
     var body: some View {
+        let index = options.firstIndex { $0.id == selection }
+        let name = index.map { options[$0].name } ?? (options.isEmpty ? "None available" : "Choose…")
+        MorrowPickerControl(title: title, name: name, systemImage: systemImage, style: style,
+                            options: options.map(\.name), selected: [index].compactMap { $0 }, multiple: false) {
+            selection = options[$0].id
+        }
+    }
+}
+
+struct MorrowMultiPicker<Value: Hashable>: View {
+    let title: String
+    @Binding var selection: [Value]
+    let options: [MorrowOption<Value>]
+    let systemImage: String
+    let summary: String
+
+    var body: some View {
+        let indices = selection.compactMap { value in options.firstIndex { $0.id == value } }
+        MorrowPickerControl(title: title, name: summary, systemImage: systemImage, style: .field,
+                            options: options.map(\.name), selected: indices, multiple: true) { index in
+            let value = options[index].id
+            if selection.contains(value) { selection.removeAll { $0 == value } }
+            else { selection.append(value) }
+        }
+    }
+}
+
+private struct MorrowPickerControl: View {
+    let title: String
+    let name: String
+    let systemImage: String
+    let style: MorrowPickerStyle
+    let options: [String]
+    let selected: [Int]
+    let multiple: Bool
+    let choose: @MainActor (Int) -> Void
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.isEnabled) private var enabled
+    @Environment(PickerPresentation.self) private var presentation
+    @State private var id = UUID()
+    @State private var hovered = false
+    @FocusState private var focused: Bool
+    private var expanded: Bool { presentation.active == id }
+
+    var body: some View {
         let palette = Palette(scheme)
-        let name = options.first { $0.id == selection }?.name ?? (options.isEmpty ? "None available" : "Choose…")
         VStack(alignment: .leading, spacing: 4) {
             if style == .field {
                 Text(title).morrowFont(11, weight: .medium).foregroundStyle(palette.muted)
@@ -53,16 +90,16 @@ struct MorrowPicker<Value: Hashable>: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(title).accessibilityValue(name)
-            .accessibilityHint("Show choices")
+            .accessibilityHint(multiple ? "Select or remove multiple choices" : "Show choices")
             .disabled(options.isEmpty)
             .focused($focused)
             .anchorPreference(key: PickerAnchor.self, value: .bounds) { bounds in
                 guard expanded else { return nil }
-                return PickerAnchor(bounds: bounds, title: title, options: options.map(\.name),
-                                    selected: options.firstIndex { $0.id == selection }) { index in
-                    presentation.dismiss()
-                    selection = options[index].id
-                }
+                return PickerAnchor(bounds: bounds, choices: .init(title: title, options: options,
+                                    selected: selected, multiple: multiple) { index in
+                    if !multiple { presentation.dismiss() }
+                    choose(index)
+                })
             }
             .onChange(of: expanded) { if !expanded { focused = true } }
             .onDisappear { if expanded { presentation.dismiss() } }

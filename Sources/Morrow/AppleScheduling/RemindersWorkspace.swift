@@ -7,6 +7,7 @@ import MorrowCore
 final class RemindersWorkspace {
     enum Activity: Equatable { case idle, loading, saving, completing(String) }
     private(set) var permission: ReminderPermission = .notDetermined
+    private(set) var awaitingPermission = false
     private(set) var lists: [ReminderList] = []
     private(set) var items: [ReminderItem] = []
     private(set) var activity: Activity = .idle
@@ -88,7 +89,7 @@ final class RemindersWorkspace {
     var selectedListName: String { lists.first(where: { $0.id == selectedListID }).map { $0.title + " · " + $0.source } ?? "Choose a list" }
 
     func refreshPermission() async {
-        guard permission != .notDetermined else { return }
+        guard permission != .notDetermined || awaitingPermission else { return }
         let access = await service.permission()
         guard access != permission else { return }
         if access == .granted {
@@ -100,6 +101,7 @@ final class RemindersWorkspace {
 
     private func updatePermission(_ access: ReminderPermission) {
         permission = access
+        if access != .notDetermined { awaitingPermission = false }
         guard access != .granted else { return }
         lists = []
         items = []
@@ -150,7 +152,10 @@ final class RemindersWorkspace {
     func requestAccess() async {
         guard !isBusy else { return }
         activity = .loading
-        do { updatePermission(try await service.requestAccess()) }
+        do {
+            updatePermission(try await service.requestAccess())
+            awaitingPermission = permission == .notDetermined
+        }
         catch { report(error); updatePermission(await service.permission()); activity = .idle; return }
         activity = .idle
         await start()

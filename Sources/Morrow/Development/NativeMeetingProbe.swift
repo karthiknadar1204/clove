@@ -62,11 +62,18 @@ enum NativeMeetingProbe {
         catch { checks["missing_profile_requires_fallback"] = false }
         session.model.meetingDraft.title = "Native wake probe draft"
         let draft = session.model.meetingDraft
-        NSWorkspace.shared.notificationCenter.post(name: NSWorkspace.willSleepNotification, object: nil)
-        NSWorkspace.shared.notificationCenter.post(name: NSWorkspace.didWakeNotification, object: nil)
-        await session.local?.refreshAndWait()
-        checks["wake_notification_preserves_draft"] = session.model.meetingDraft == draft
-        checks["wake_notification_refreshes_calendar"] = session.local?.lastRefreshCompleted != nil
+        await session.local?.waitForCurrentRefresh()
+        for (name, suspend, resume) in [
+            ("wake_notification", NSWorkspace.willSleepNotification, NSWorkspace.didWakeNotification),
+            ("session_resume", NSWorkspace.sessionDidResignActiveNotification, NSWorkspace.sessionDidBecomeActiveNotification)
+        ] {
+            NSWorkspace.shared.notificationCenter.post(name: suspend, object: nil)
+            let resumedAt = Date()
+            NSWorkspace.shared.notificationCenter.post(name: resume, object: nil)
+            await session.local?.waitForCurrentRefresh()
+            checks[name + "_preserves_draft"] = session.model.meetingDraft == draft
+            checks[name + "_refreshes_calendar"] = (session.local?.lastRefreshCompleted ?? .distantPast) >= resumedAt
+        }
         let flushed = await session.flushDrafts()
         let persisted = try? await session.local?.store?.meetingDraft()
         checks["wake_draft_persisted"] = flushed && persisted?.title == draft.title

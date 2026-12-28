@@ -53,6 +53,12 @@ final class CompanionWindows {
         window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         window.setAccessibilityIdentifier("window.\(key)")
         window.center()
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--ui-testing"), arguments.contains("--fixed-test-anchor"), let screen = window.screen {
+            window.setFrameOrigin(NSPoint(x: screen.visibleFrame.minX + 12, y: window.frame.minY))
+        }
+        #endif
         windows[key] = window
         return window
     }

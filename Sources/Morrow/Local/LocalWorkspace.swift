@@ -207,6 +207,10 @@ final class LocalWorkspace {
 
     func refreshAndWait() async {
         requestRefresh()
+        await waitForCurrentRefresh()
+    }
+
+    func waitForCurrentRefresh() async {
         await refreshTask?.value
     }
 

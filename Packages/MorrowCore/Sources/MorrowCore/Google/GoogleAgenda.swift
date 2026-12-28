@@ -5,11 +5,22 @@ public enum GoogleAgenda {
     public static func visibleState(_ state: LocalState, applePermission: Bool, connections: [ProviderConnection], associations: [GoogleCalendarAssociation]) -> LocalState {
         var result = state
         let active = Dictionary(uniqueKeysWithValues: connections.filter(\.isActive).map { ($0.id, $0) })
+        let writable = active.mapValues { connection -> Set<String> in
+            guard !connection.requiresReauthorization, connection.scopes.contains(GoogleScopes.ownedEvents) else { return [] }
+            return Set(connection.calendars.lazy.filter { $0.accessRole == "owner" }.map(\.id))
+        }
         result.snapshots = state.snapshots.compactMap { snapshot in
             var copy = snapshot
             if let id = GoogleCalendarIdentity.connectionID(sourceID: snapshot.sourceID) {
-                guard let connection = active[id] else { return nil }
-                copy.calendars = copy.calendars.map { var calendar = $0; calendar.isSelected = connection.selectedCalendarIDs.contains(calendar.id); return calendar }
+                guard let connection = active[id], let editableIDs = writable[id] else { return nil }
+                for index in copy.calendars.indices {
+                    let calendarID = copy.calendars[index].id
+                    copy.calendars[index].isSelected = connection.selectedCalendarIDs.contains(calendarID)
+                    if !editableIDs.contains(calendarID) { copy.calendars[index].allowsModifications = false }
+                }
+                for index in copy.events.indices where copy.events[index].canEdit && !editableIDs.contains(copy.events[index].identity.calendarID) {
+                    copy.events[index].canEdit = false
+                }
                 return copy
             }
             guard applePermission else { return nil }

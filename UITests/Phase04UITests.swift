@@ -6,7 +6,7 @@ final class Phase04UITests: MorrowUITestCase {
     private func directory() -> URL { FileManager.default.temporaryDirectory.appendingPathComponent("clove-phase04-ui-" + UUID().uuidString) }
     private func app(_ data: URL, extras: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--license-unlocked-fixture", "--ui-testing", "--local-test-backend", "--skip-onboarding", "--data-directory", data.path, "--meeting-flow-fixtures", "--appearance", "Light", "--presentation-report", data.appendingPathComponent("presentation.json").path] + extras
+        app.launchArguments = ["--license-unlocked-fixture", "--ui-testing", "--local-test-backend", "--skip-onboarding", "--data-directory", data.path, "--meeting-flow-fixtures", "--fixed-test-anchor", "--appearance", "Light", "--presentation-report", data.appendingPathComponent("presentation.json").path] + extras
         app.launch(); app.activate(); return app
     }
     private func clean(_ app: XCUIApplication, _ data: URL) {
@@ -22,7 +22,8 @@ final class Phase04UITests: MorrowUITestCase {
         let attachment = XCTAttachment(screenshot: element.screenshot()); attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
     }
     private func eventChoices(_ app: XCUIApplication) {
-        app.openMorrowPopover(); app.typeKey("f", modifierFlags: .command)
+        app.activate()
+        app.typeKey("f", modifierFlags: .command)
         enter("TEST Same title", app.textFields["search.query"])
         let event = app.buttons.matching(NSPredicate(format: "label == %@", "TEST Same title")).firstMatch
         XCTAssertTrue(event.waitForExistence(timeout: 6)); event.click()

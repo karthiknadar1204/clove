@@ -227,6 +227,17 @@ final class ShellSession {
         await attention?.start(store: store)
     }
 
+    func resumeAfterSuspension() {
+        attention?.wake()
+        google?.requestRefresh(force: true)
+        meetings?.refreshOptions()
+        local?.requestRefresh()
+        Task { [weak self] in
+            await self?.reminders?.refreshPermission()
+            await self?.license?.refreshIfDue()
+        }
+    }
+
     func browseToday() {
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: .now)
         month = CalendarMonth(year: parts.year ?? 2026, month: parts.month ?? 1)

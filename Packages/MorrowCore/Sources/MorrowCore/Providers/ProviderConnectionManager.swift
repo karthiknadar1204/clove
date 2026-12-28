@@ -69,24 +69,17 @@ public actor ProviderConnectionManager {
                     throw ProviderError.stale
                 }
             }
+            connection.scopes.formIntersection(tokens.scopes)
             guard GoogleScopes.permitsRead(tokens.scopes) else { throw ProviderError.missingPermission }
             let profile = try await client.inspect(accessToken: tokens.accessToken)
             try Task.checkCancellation()
             guard revision == revisions[id, default: 0] else { throw ProviderError.stale }
-            guard profile.subject == connection.subject else { throw ProviderError.wrongAccount }
-            connection.email = profile.email; connection.calendars = profile.calendars
-            connection.selectedCalendarIDs.formIntersection(Set(profile.calendars.map(\.id)))
-            connection.health = .ready; connection.lastChecked = .now
+            try connection.refresh(profile: profile, grantedScopes: tokens.scopes, checkedAt: .now)
             try await store.updateProviderConnection(connection, expected: original)
         } catch {
             guard !Task.isCancelled, revisions[id, default: 0] == revision else { throw ProviderError.stale }
             let safe = error as? ProviderError ?? .offline
-            connection.health = switch safe {
-            case .revoked, .wrongAccount: .reconnect
-            case .missingPermission: .missingPermission
-            case .keychain, .signing: .keychainUnavailable
-            default: .temporarilyUnavailable
-            }
+            connection.recordCheckFailure(safe)
             try await store.updateProviderConnection(connection, expected: original)
             throw safe
         }

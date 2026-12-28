@@ -10,7 +10,7 @@ final class PrivateUpgradeUITests: MorrowUITestCase {
     private var launched = false
 
     private enum Scenario: String {
-        case upgrade, reinstall, automatic, recovery
+        case upgrade, reinstall, automatic, recovery, incompatible
     }
 
     private func stagedApp(_ scenario: Scenario) throws -> XCUIApplication {
@@ -25,7 +25,7 @@ final class PrivateUpgradeUITests: MorrowUITestCase {
         let feed = try XCTUnwrap(settings?["SUFeedURL"] as? String)
         let app = XCUIApplication(url: installedURL)
         app.launchArguments = ["-AppleLanguages", "(en)", "-SUEnableAutomaticChecks", "NO"]
-        if scenario == .reinstall {
+        if scenario == .reinstall || scenario == .incompatible {
             XCTAssertEqual(settings?["CFBundleVersion"] as? String, "4")
             XCTAssertTrue(feed.isEmpty)
         } else {
@@ -121,6 +121,23 @@ final class PrivateUpgradeUITests: MorrowUITestCase {
 
     func testPrivateSignedReinstall() throws {
         _ = try verifyInstalled(stagedApp(.reinstall))
+    }
+
+    func testPrivateIncompatibleLicensePreservesActivationOnCancel() throws {
+        let app = try stagedApp(.incompatible)
+        openSettings(app)
+        press("settings.nav.license-settings", in: app)
+        let status = app.staticTexts["Wrong product"]
+        XCTAssertTrue(status.waitForExistence(timeout: 8))
+        press("license.deactivate-request", in: app)
+        XCTAssertTrue(app.buttons["license.deactivate-confirm"].waitForExistence(timeout: 5))
+        press("Keep this Mac activated", in: app)
+        XCTAssertTrue(status.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["license.deactivate-request"].exists)
+        XCTAssertFalse(app.buttons["license.deactivate-confirm"].exists)
+        press("settings.nav.update", in: app)
+        XCTAssertTrue(app.staticTexts["updates.unavailable"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["updates.check"].exists)
     }
 
     func testPrivateAutomaticCheck() throws {

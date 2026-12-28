@@ -95,29 +95,25 @@ public actor LicenseManager {
             present(previous == .deactivating ? .deactivationUnknown : .wrongProduct)
             return snapshot
         }
-        let now = clock()
-        lastAttempt = now
+        let started = clock()
+        lastAttempt = started
         do {
             // A crash or failed invalidation write cannot restore an older offline grant.
             try await persist(.grant(grant, previous == .deactivating ? .deactivating : .checking))
             let valid: Bool
             do { valid = try await service.validate(grant.key, instanceID: grant.activation.instanceID) }
             catch {
-                let failure = error as? LicenseFailure ?? .unavailable
-                let rollback = now.hasRollback(since: grant.observed)
-                if failure == .network, previous == .verified, !rollback, let last = grant.lastSuccess,
-                   now.wall >= last, now.wall.timeIntervalSince(last) < LicenseConfiguration.offlineGrace {
-                    var offline = grant; offline.observed = now
-                    try await persist(.grant(offline, .verified))
-                    show(offline, status: .offline, failure: .network)
-                } else {
-                    let state: LicenseJournal.State = previous == .deactivating ? .deactivating : failure == .invalidKey ? .invalid : .needsValidation
-                    try await persist(.grant(grant, state))
-                    present(previous == .deactivating ? .deactivationUnknown : rollback ? .clockRollback : failure == .network ? .verificationRequired : failure)
-                }
+                var updated = grant
+                let result = updated.recordFailedValidation(
+                    error as? LicenseFailure ?? .unavailable, previous: previous, started: started, finished: clock()
+                )
+                try await persist(.grant(updated, result.state))
+                if result.state == .verified { show(updated, status: .offline, failure: result.failure) }
+                else { present(result.failure) }
                 return snapshot
             }
             if valid {
+                let now = clock()
                 var verified = grant; verified.lastSuccess = now.wall; verified.observed = now
                 try await persist(.grant(verified, .verified)); show(verified, status: .active)
             } else if previous == .deactivating {

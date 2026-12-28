@@ -18,8 +18,7 @@ final class InterfaceUITests: MorrowUITestCase {
         app.launchArguments = ["--ui-testing", "--local-test-backend", "--google-test-backend",
                                "--skip-onboarding", "--license-unlocked-fixture",
                                "--data-directory", directory.path, "-attention.statusMode", "iconOnly", "--appearance", appearance]
-        app.launch()
-        app.openMorrowPopover()
+        app.launchAnchoredPopover(pinned: false)
         XCTAssertTrue(app.buttons["schedule.begin"].waitForExistence(timeout: 12))
     }
 

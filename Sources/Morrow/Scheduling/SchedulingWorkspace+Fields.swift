@@ -108,9 +108,14 @@ extension SchedulingWorkspace {
         get { form.repeatWeekdays }
         set { form.repeatWeekdays = newValue }
     }
-    var compareZones: String {
-        get { form.compareZones }
-        set { form.compareZones = newValue }
+    var comparisonZoneIDs: [String] {
+        get {
+            var seen: Set<String> = [timeZoneID]
+            return form.compareZones.split(separator: ",")
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty && seen.insert($0).inserted && TimeZone(identifier: $0) != nil }
+        }
+        set { form.compareZones = newValue.joined(separator: ", ") }
     }
     var quickText: String {
         get { form.quickText }

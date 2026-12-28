@@ -36,7 +36,7 @@ final class GoogleWorkspace {
     var onChange: (() -> Void)?
     init(providers: ProviderWorkspace, local: LocalWorkspace, client: (any GoogleWorkspaceClient)? = nil) { self.providers = providers; self.local = local; configuredClient = client }
     var accounts: [ProviderConnection] { providers.connections.filter(\.isActive) }
-    var selected: ProviderConnection? { accounts.first { $0.id == selectedConnectionID } }
+    var selected: ProviderConnection? { providers.connections.first { $0.id == selectedConnectionID && (eventMode || $0.isActive) } }
     var ownedCalendars: [ProviderCalendar] { selected?.calendars.filter { $0.accessRole == "owner" && $0.supportsMeet == true } ?? [] }
     var canCreateMeet: Bool { selected?.scopes.contains(GoogleScopes.meetCreation) == true }
     var canWrite: Bool { selected?.scopes.contains(GoogleScopes.ownedEvents) == true }
@@ -63,8 +63,8 @@ final class GoogleWorkspace {
     }
     func connectionsChanged() {
         local.googleConnections = providers.connections
-        if !accounts.contains(where: { $0.id == selectedConnectionID }) { selectedConnectionID = accounts.first?.id ?? "" }
-        chooseCalendar()
+        if !eventMode { selectAvailableHost() }
+        else { chooseCalendar() }
         Task { [weak self] in
             guard let self else { return }
             local.associations = (try? await local.store?.googleAssociations()) ?? []
@@ -72,7 +72,14 @@ final class GoogleWorkspace {
         }
         onChange?()
     }
-    func chooseCalendar() { if !ownedCalendars.contains(where: { $0.id == calendarID }) { calendarID = ownedCalendars.first?.id ?? "" } }
+    private func selectAvailableHost() {
+        if !accounts.contains(where: { $0.id == selectedConnectionID }) { selectedConnectionID = accounts.first?.id ?? "" }
+        chooseCalendar()
+    }
+    func chooseCalendar() {
+        guard selected?.requiresReauthorization != true else { return }
+        if !ownedCalendars.contains(where: { $0.id == calendarID }) { calendarID = ownedCalendars.first?.id ?? "" }
+    }
     func requestRefresh(force: Bool = false) {
         if syncing { refreshPending = refreshPending || force; return }
         guard !syncing, service != nil, (force || (lastSyncAttempt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true)) else { return }
@@ -101,6 +108,7 @@ final class GoogleWorkspace {
     func begin(event: Bool = false) {
         if eventMode { stashDraft() }
         eventMode = event; reviewing = false; editing = nil; message = nil
+        if !eventMode { selectAvailableHost() }
         if let pending = unresolvedCreation {
             operation = pending
             onRequest?(.creationError)
@@ -120,7 +128,7 @@ final class GoogleWorkspace {
         catch { message = ProviderError.invalidEvent.message }
     }
     func create() {
-        guard !busy, let service, selected != nil else { return }
+        guard !busy, let service, selected?.requiresReauthorization == false else { return }
         busy = true; message = nil
         let chosen = selectedConnectionID; let draft = draft; let eventMode = eventMode; let editing = editing
         onRequest?(.generating)
@@ -219,7 +227,11 @@ final class GoogleWorkspace {
         let captured = draft; savedDraft = captured
         Task { [weak self] in try? await self?.local.store?.saveGoogleDraft(captured) }
     }
-    func returnToInstant() { if eventMode { stashDraft() }; eventMode = false; reviewing = false; editing = nil }
+    func returnToInstant() {
+        if eventMode { stashDraft() }
+        eventMode = false; reviewing = false; editing = nil
+        selectAvailableHost()
+    }
     func finishPendingOperation() async { await task?.value }
     func flushDraft() async throws { if eventMode { let value = draft; savedDraft = value; try await local.store?.saveGoogleDraft(value) } }
 }

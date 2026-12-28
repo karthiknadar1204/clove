@@ -8,7 +8,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var controller: MenuBarController?
     private var session: ShellSession?
     private var lifetime: Task<Void, Never>?
-    private var wakeObserver: NSObjectProtocol?
     private var sleepObserver: NSObjectProtocol?
     private var changeObserver: NSObjectProtocol?
     private var clockObservers: [NSObjectProtocol] = []
@@ -144,18 +143,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 session?.local?.requestRefresh()
             }
         }
-        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak session] _ in
-            MainActor.assumeIsolated {
-                session?.attention?.wake()
-                session?.google?.requestRefresh(force: true)
-                session?.meetings?.refreshOptions()
-                session?.local?.requestRefresh()
-                Task { [weak session] in
-                    await session?.reminders?.refreshPermission()
-                    await session?.license?.refreshIfDue()
-                }
-            }
-        }
         sleepObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak session] _ in
             MainActor.assumeIsolated { session?.attention?.suspend(); session?.shortcuts?.cancelRecording(); Task { _ = await session?.flushDrafts() } }
         }
@@ -174,10 +161,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                                                                   object: nil, queue: .main) { [weak session] _ in
             MainActor.assumeIsolated { session?.attention?.suspend() }
         })
-        sessionObservers.append(NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.sessionDidBecomeActiveNotification,
-                                                                                  object: nil, queue: .main) { [weak session] _ in
-            MainActor.assumeIsolated { session?.attention?.wake() }
-        })
+        for name in [NSWorkspace.didWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification] {
+            let observer = NSWorkspace.shared.notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak session] _ in
+                MainActor.assumeIsolated { session?.resumeAfterSuspension() }
+            }
+            sessionObservers.append(observer)
+        }
         #if DEBUG
         if arguments.contains("--large-text") { session.textScale = 1.35 }
         if preview, arguments.contains("--long-titles") {
@@ -227,7 +216,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     func applicationWillTerminate(_ notification: Notification) {
         lifetime?.cancel(); session?.providers?.stop(); session?.local?.stop()
-        if let wakeObserver { NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver) }
         if let sleepObserver { NSWorkspace.shared.notificationCenter.removeObserver(sleepObserver) }
         if let changeObserver { NotificationCenter.default.removeObserver(changeObserver) }
         for observer in clockObservers { NotificationCenter.default.removeObserver(observer) }
