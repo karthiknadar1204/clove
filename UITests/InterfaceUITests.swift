@@ -35,6 +35,28 @@ final class InterfaceUITests: MorrowUITestCase {
         XCTAssertEqual(field.value as? String, text)
     }
 
+    func testCalendarConnectionsShareOneRowAndOpenTheirSetupScreens() {
+        app.launchArguments = ["--ui-testing", "--local-test-backend", "--provider-test-backend",
+                               "--calendar-undetermined", "--skip-onboarding", "--license-unlocked-fixture",
+                               "--data-directory", directory.path, "--appearance", "Light"]
+        app.launchAnchoredPopover(pinned: false)
+        let apple = app.buttons["calendar.connect"]
+        let google = app.buttons["calendar.connect-google"]
+        XCTAssertTrue(apple.waitForExistence(timeout: 8))
+        XCTAssertTrue(google.waitForExistence(timeout: 8))
+        XCTAssertEqual(apple.frame.midY, google.frame.midY, accuracy: 1)
+        XCTAssertEqual(apple.frame.width, google.frame.width, accuracy: 1)
+        XCTAssertLessThan(apple.frame.maxX, google.frame.minX)
+        capture("calendar-connections", in: app.descendants(matching: .popover).firstMatch)
+
+        google.click()
+        XCTAssertTrue(app.buttons["provider.connect-google"].waitForExistence(timeout: 5))
+        app.buttons["provider.back"].click()
+        XCTAssertTrue(apple.waitForExistence(timeout: 5))
+        apple.click()
+        XCTAssertTrue(app.buttons["calendar.request-access"].waitForExistence(timeout: 5))
+    }
+
     func testTabSwitchesResizeDirectlyToContent() throws {
         let report = directory.appendingPathComponent("presentation.json")
         app.launchArguments = ["--ui-testing", "--local-test-backend", "--calendar-denied", "--skip-onboarding",

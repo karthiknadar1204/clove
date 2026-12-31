@@ -26,9 +26,13 @@ struct LocalAgendaView: View {
                     eventList(events, projection: projection)
                 } else {
                     NoteView(text: "Connect a calendar to see your agenda. You can still use saved links.")
-                    Button("Connect Apple Calendar") { session.request(.permission) }
-                        .buttonStyle(MorrowButtonStyle()).accessibilityIdentifier("calendar.connect")
-                    Button("Connect Google Calendar") { session.request(.providerPicker) }.buttonStyle(MorrowButtonStyle())
+                    HStack(spacing: 8) {
+                        Button("Connect Apple Calendar") { session.request(.permission) }
+                            .accessibilityIdentifier("calendar.connect")
+                        Button("Connect Google Calendar") { session.request(.providerPicker) }
+                            .accessibilityIdentifier("calendar.connect-google")
+                    }
+                    .buttonStyle(MorrowButtonStyle(expands: true))
                 }
             }
         }
